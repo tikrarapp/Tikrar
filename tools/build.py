@@ -33,13 +33,13 @@ head=f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 </head><body>
 '''
 tail='''<script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>{try{r.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,3600e3)}).catch(()=>{})})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 </body></html>'''
 import re as _re
 m=_re.search(r'<script>(.*)</script>',body,_re.S)
-appjs=m.group(1)+"\nif('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}\ntry{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}\n"
+appjs=m.group(1)+"\nif('serviceWorker' in navigator){const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{const chk=()=>{try{r.update()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()});setInterval(chk,3600e3)}).catch(()=>{})})}\ntry{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}\n"
 open(D+'/app.js','w').write(appjs)
 body=body[:m.start()]+'<script src="app.js"></script>'+body[m.end():]
 tail='</body></html>'
@@ -47,7 +47,7 @@ csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; s
 head=head.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+csp)
 open(D+'/index.html','w').write(head+body+tail)
 files=['./','index.html','app.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png']+['fonts/'+f for f in sorted(os.listdir(D+'/fonts'))]
-sw='''const CACHE='tikrar-v40';
+sw='''const CACHE='tikrar-v41';
 const FILES=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='tikrar-mushaf').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -63,7 +63,7 @@ self.addEventListener('fetch',e=>{
 });
 '''%json.dumps(files)
 open(D+'/sw.js','w').write(sw)
-man={"name":"Tikrar Hifz Tracker","short_name":"Tikrar","description":"Daily Quran memorization tracker following the Tikrar method.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0E1412","theme_color":"#1D5A46","shortcuts":[{"name":"Memorize","short_name":"Memorize","url":"./#memorize","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]},{"name":"Connection","short_name":"Connection","url":"./#connection","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]},{"name":"Revision","short_name":"Revision","url":"./#revision","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]}],
+man={"name":"Tikrar Hifz Tracker","short_name":"Tikrar","description":"Daily Quran memorization tracker following the Tikrar method.","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0E1412","theme_color":"#1D5A46","shortcuts":[{"name":"New memorization","short_name":"New","url":"./#memorize","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]},{"name":"Near revision","short_name":"Near","url":"./#connection","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]},{"name":"Long revision","short_name":"Long","url":"./#revision","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]}],
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(D+'/manifest.webmanifest','w').write(json.dumps(man,indent=2))
 # icons: eight-pointed star on green

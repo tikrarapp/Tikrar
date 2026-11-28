@@ -10,8 +10,8 @@
   "theme_color": "#1D5A46",
   "shortcuts": [
     {
-      "name": "Memorize",
-      "short_name": "Memorize",
+      "name": "New memorization",
+      "short_name": "New",
       "url": "./#memorize",
       "icons": [
         {
@@ -21,8 +21,8 @@
       ]
     },
     {
-      "name": "Connection",
-      "short_name": "Connection",
+      "name": "Near revision",
+      "short_name": "Near",
       "url": "./#connection",
       "icons": [
         {
@@ -32,8 +32,8 @@
       ]
     },
     {
-      "name": "Revision",
-      "short_name": "Revision",
+      "name": "Long revision",
+      "short_name": "Long",
       "url": "./#revision",
       "icons": [
         {
