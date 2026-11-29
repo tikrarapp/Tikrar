@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self' https://tikrarapp.github.io; manifest-src 'self'; worker-src 'self'; frame-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tikrar Hifz Tracker</title>
+<title>Tikrar</title>
 <meta name="theme-color" content="#F2F5F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1412" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="icons/icon-192.png">
@@ -59,7 +59,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance
 
 /* header */
 .top{display:flex;align-items:center;gap:12px;padding-block:6px 14px}
-.mark{font-family:var(--f-ar);font-size:30px;line-height:1;color:var(--green)}
+.mark{width:40px;height:40px;flex-shrink:0}.mark svg{width:40px;height:40px;display:block}
 .top-txt{flex:1;min-width:0}
 .top-txt h1{font-size:17px}
 .top-txt .d{font-size:12.5px;color:var(--muted)}
@@ -176,6 +176,15 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance
 .part.on{border-color:var(--ac)}.part.on .part-h span{background:var(--ac-fill);color:var(--ac-on)}
 .mv-cnt{border-color:var(--ac)}.mv-cn,.mv-cp{background:var(--ac-fill);color:var(--ac-on)}.mv-cl b{color:var(--ac)}
 .theme-btn svg{width:20px;height:20px}
+.th{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px -4px}.th h2{font-size:20px}.th .small{color:var(--muted)}
+.lnk{background:none;border:0;padding:10px 0 10px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--ac);cursor:pointer}
+.lad{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.lad span{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.lad span.now{background:var(--ac-fill);color:var(--ac-on)}.lad span.end{background:none;border:1px dashed var(--line)}
+.lad i{font-style:normal;color:var(--muted);font-size:11px}
+.srow.v2{grid-template-columns:1fr}.srow.v2 .sbtns{grid-column:1}
+.qadd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.qadd .flag{font-size:13px;padding:8px 11px;color:var(--ink)}
+.tl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:8px 0 4px}.tl b{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
 .mv-credit{max-width:900px;margin:6px auto 0;text-align:center;font-size:11px;color:var(--muted)}
 .task .bar{display:block;height:4px;border-radius:2px;background:var(--sunk);margin-top:7px;overflow:hidden}
 .task .bar b{display:block;height:100%;background:var(--green);border-radius:2px}
