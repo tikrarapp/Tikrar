@@ -1005,28 +1005,31 @@ function vSettings(){
       item('look','Appearance',thName)
      +item('data','Backup and data','Save or restore your progress')
      +item('progress','Progress',memorizedSet().size+' of '+TOTAL+' pages memorized','tab'))
-   +`<p class="small muted" style="text-align:center;margin:4px 0 0">Tikrar${APPV?' · version '+APPV:''}</p>`;
+   +(typeof navigator!=='undefined'&&/Android/i.test(navigator.userAgent||'')&&!window.AndroidBridge?`<a class="btn block" href="https://tikrarapp.github.io/Tikrar/Tikrar.apk" style="text-align:center;text-decoration:none">Get the Android app (with home-screen widget)</a>`:'')+`<p class="small muted" style="text-align:center;margin:4px 0 0">Tikrar${APPV?' · version '+APPV:''}</p>`;
 }
 function widgetDays(){
-  const out=[],d=fromKey(TODAY()),st=S.settings,wk=Object.keys(S.wk).length;
+  const out=[],d=fromKey(TODAY()),wk=Object.keys(S.wk).length;
+  const fin=rows=>{rows.forEach((r,i)=>{r.n=i+1;if(r.empty)r.done=false});const nw=rows.find(r=>!r.done&&!r.empty);if(nw)nw.now=true;return rows};
+  const longRow=(s,P,k)=>({tab:'revision',label:'Long',empty:!s.rNeed,done:s.rDone,f:P.portion.length?s.rChk/P.portion.length:0,detail:!s.rNeed?'Nothing today':s.rDone?(lastRevPart(P,k)?'Part '+lastRevPart(P,k).replace(' of ','/'):'Done'):s.rChk+'/'+P.portion.length});
+  const recRow=(s,label)=>({tab:'recent',label,empty:!s.yNeed,done:s.yDone,f:s.yT?s.yCount/s.yT:0,detail:!s.yNeed?'Nothing today':s.yDone?'Done':s.yCount+'/'+s.yT+'×'});
   for(let i=0;i<7;i++){const k=dk(d),s=status(k),tp=s.tp,P=s.P;
     const p=tp.pages[0];
-    if(s.pf){const pf=s.pf,pg2=pf.pages;out.push({date:k,page:pg2.length?'p. '+pg2.join(', '):'Range done',sub:'Strengthening Mode'+(pg2.length?' · '+pageMeta(pg2[0]):''),rows:[
-      {tab:'memorize',label:'Strengthening',done:s.newState!=='todo',detail:s.newState!=='todo'?'Done':i===0?Math.round(s.newFrac*100)+'%':'To do'},
-      {tab:'recent',label:'Recent',done:s.yDone,detail:!s.yNeed?'—':s.yDone?'Done':s.yCount+'/'+s.yT},
-      {tab:'revision',label:'Long',done:s.rDone,detail:!s.rNeed?'—':s.rDone?(lastRevPart(P,k)?'part '+lastRevPart(P,k).replace(' of ','/'):'Done'):s.rChk+'/'+P.portion.length}],allDone:s.allDone,weak:wk});d.setDate(d.getDate()+1);continue}
-    const page=tp.finished?'All memorized':s.rest&&!tp.done?'Rest day':p?'p. '+range(tp.pages):'—';
-    const sub=s.paused?'Paused · resumes here':p&&!(s.rest&&!tp.done)?(tp.lines?(tp.lines[0]===tp.lines[1]?'Line ':'Lines ')+tp.lines[0]+(tp.lines[0]===tp.lines[1]?'':'–'+tp.lines[1])+' · ':'')+surahProgress(p,tp.keys&&tp.keys[0]).replace(/^Surahs? /,''):'Review only';
-    const rows=[
-      {tab:'memorize',label:'New',done:s.newState!=='todo',detail:tp.done?'Done':s.paused?'Paused':i===0?(s.newFrac>=1?'mark done':Math.round(s.newFrac*100)+'%'):'To do'},
-      {tab:'recent',label:'Recent',done:s.yDone,detail:!s.yNeed?'—':s.yDone?'Done':s.yCount+'/'+s.yT},
-      {tab:'connection',label:'Near',done:s.cDone===s.cTotal,detail:s.cTotal?s.cDone+'/'+s.cTotal:'—'},
-      {tab:'revision',label:'Long',done:s.rDone,detail:!s.rNeed?'—':s.rDone?(lastRevPart(P,k)?'part '+lastRevPart(P,k).replace(' of ','/'):'Done'):(P.owed.length>1?P.owed.length+' parts due · ':'')+s.rChk+'/'+P.portion.length}];
-    out.push({date:k,page,sub,rows,allDone:s.allDone,weak:wk});d.setDate(d.getDate()+1)}
+    if(s.pf){const pg2=s.pf.pages;out.push({date:k,page:pg2.length?'p. '+range(pg2):'Range done',sub:'Strengthening Mode'+(pg2.length?' · '+ownerSurah(pg2[0]):''),rows:fin([
+      {tab:'memorize',label:'Strengthening',empty:!pg2.length,done:s.newState!=='todo',f:s.newFrac,detail:!pg2.length?'Range done':s.newState!=='todo'?'Done':i===0&&s.newFrac>0?Math.round(s.newFrac*100)+'%':pg2.length+' page'+(pg2.length>1?'s':'')},
+      recRow(s,'Recent'),longRow(s,P,k)]),allDone:s.allDone,weak:wk});d.setDate(d.getDate()+1);continue}
+    const page=tp.finished?'All memorized':p?'p. '+range(tp.pages):'—';
+    const sub=s.paused?'Paused · resumes here':p?(tp.lines?(tp.lines[0]===tp.lines[1]?'Line ':'Lines ')+tp.lines[0]+(tp.lines[0]===tp.lines[1]?'':'–'+tp.lines[1])+' · ':'')+ownerSurah(p,tp.keys&&tp.keys[0]):'';
+    const amt=tp.lines?(tp.lines[1]-tp.lines[0]+1)+' lines':tp.pages.length+' page'+(tp.pages.length>1?'s':'');
+    const np=[...new Set([].concat(...P.conn.map(l=>l.pages)))].length;
+    out.push({date:k,page,sub,allDone:s.allDone,weak:wk,rows:fin([
+      {tab:'memorize',label:'New',empty:tp.finished||s.paused,done:s.newState==='done',f:s.newFrac,detail:s.paused?'Paused':tp.finished?'All memorized':tp.done?'Done':i===0&&s.newFrac>0?Math.round(s.newFrac*100)+'%':amt},
+      recRow(s,'Recent'),
+      {tab:'connection',label:'Near',empty:!s.cTotal,done:s.cTotal>0&&s.cDone===s.cTotal,f:s.cTotal?s.cDone/s.cTotal:0,detail:!s.cTotal?'Nothing today':s.cDone===s.cTotal?'Done':s.cDone+'/'+np},
+      longRow(s,P,k)])});d.setDate(d.getDate()+1)}
   return out;
 }
 let lastWidget='';
-function pushWidget(){if(!window.AndroidBridge||!AndroidBridge.updateWidget)return;try{const j=JSON.stringify({v:1,dayStart:dayStartH(),days:widgetDays()});if(j!==lastWidget){lastWidget=j;AndroidBridge.updateWidget(j)}}catch(e){}}
+function pushWidget(){if(!window.AndroidBridge||!AndroidBridge.updateWidget)return;try{const j=JSON.stringify({v:2,dayStart:dayStartH(),dark:appDark(),days:widgetDays()});if(j!==lastWidget){lastWidget=j;AndroidBridge.updateWidget(j)}}catch(e){}}
 function goBack(){if(ui.mv){mvClose();return'stay'}if(ui.tab==='settings'&&ui.sset){act('sset',{v:''});return'stay'}if(ui.tab!=='today'){act('tab',{v:'today'});return'stay'}return'exit'}
 function render(){
   const v={today:vToday,memorize:rmOn()?vPerfect:vMemorize,recent:vRecent,connection:vConnection,revision:vRevision,progress:vProgress,settings:vSettings}[ui.tab]||vToday;
