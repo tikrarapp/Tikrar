@@ -1,7 +1,11 @@
 import re,os,json,shutil
 from PIL import Image,ImageDraw
 D='/home/claude/tikrar-app'
-shutil.rmtree(D,ignore_errors=True);os.makedirs(D+'/fonts');os.makedirs(D+'/icons')
+shutil.rmtree(D,ignore_errors=True);os.makedirs(D+'/fonts');os.makedirs(D+'/icons');os.makedirs(D+'/mushaf/fonts')
+for _f in os.listdir('/home/claude/mushaf-assets/mushaf-woff2'):
+    if _f.startswith('QCF_P'):shutil.copy('/home/claude/mushaf-assets/mushaf-woff2/'+_f,D+'/mushaf/fonts/'+_f)
+shutil.copy('/home/claude/mushaf-assets/mushaf-v1.json',D+'/mushaf/layout-v1.json')
+open(D+'/mushaf/README.txt','w').write('Mushaf al-Madinah page fonts (QCF_P001-604) by the King Fahd Glorious Quran Printing Complex, Madinah. Used under the Complex\'s terms permitting use in websites and software.\nlayout-v1.json: line layout of the 1405H Madinah print (604 pages, 15 lines).\n')
 src=open('/home/claude/tikrar.html').read()
 title=re.search(r'<title>.*?</title>',src).group(0)
 body=src.replace(title,'')
@@ -43,17 +47,17 @@ appjs=m.group(1)+"\nif('serviceWorker' in navigator){const hadSW=!!navigator.ser
 open(D+'/app.js','w').write(appjs)
 body=body[:m.start()]+'<script src="app.js"></script>'+body[m.end():]
 tail='</body></html>'
-csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' https://verses.quran.foundation; connect-src \'self\' https://api.quran.com https://verses.quran.foundation; manifest-src \'self\'; worker-src \'self\'; frame-src \'none\'">'
+csp='<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data: blob:; connect-src \'self\' https://tikrarapp.github.io; manifest-src \'self\'; worker-src \'self\'; frame-src \'none\'">'
 head=head.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+csp)
 open(D+'/index.html','w').write(head+body+tail)
 files=['./','index.html','app.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png']+['fonts/'+f for f in sorted(os.listdir(D+'/fonts'))]
-sw='''const CACHE='tikrar-v41';
+sw='''const CACHE='tikrar-v42';
 const FILES=%s;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&k!=='tikrar-mushaf').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE&&!k.startsWith('tikrar-mushaf')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const U=new URL(e.request.url);
-  if(e.request.method==='GET'&&(U.host==='api.quran.com'||U.host==='verses.quran.foundation')){e.respondWith(caches.open('tikrar-mushaf').then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r&&r.ok)c.put(e.request,r.clone());return r}));return}
+  if(U.pathname.indexOf('/mushaf/')>=0)return;
   if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
   e.respondWith(caches.open(CACHE).then(async c=>{
     const hit=await c.match(e.request,{ignoreSearch:true})||(e.request.mode==='navigate'?await c.match('index.html'):null);
