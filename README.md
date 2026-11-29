@@ -6,7 +6,7 @@ Web / iPhone version: https://tikrarapp.github.io/Tikrar/
 On iPhone: open that link in Safari, tap Share, then Add to Home Screen. Updates pushed to `main` reach the app automatically the next time it is opened.
 
 - `index.html`, `app.js`, `sw.js`, fonts and icons: the installable web app (GitHub Pages).
-- `android-www/`: the app code the Android app downloads to update itself. Current version: 36.
+- `android-www/`: the app code the Android app downloads to update itself. Current version: 37.
 - `src/tikrar.html`: the single-file source.
 
 The Android signing key is not stored here.

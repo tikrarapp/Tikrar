@@ -139,6 +139,7 @@ function connLabel(l){if(!completesPage(l))return lessonLabel(l);const it=lesson
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
+const APPV=37;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;const c=appDark()?'#0E1412':'#F2F5F2';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)})}catch(e){}}
@@ -280,7 +281,7 @@ function status(t=TODAY()){
   const lg=t===TODAY()?log(t):(S.logs[t]||{pages:{},conn:{},revChk:{},y:0}),st=S.settings,P=plan(t),tp=lessonFor(t),rest=isRest(t);
   const newState=tp.done?'done':(rest?'rest':(tp.finished?'done':'todo'));
   const newFrac=tp.done?1:(t!==TODAY()?0:tp.pages.length?tp.pages.reduce((a,p)=>a+pageFrac(p),0)/tp.pages.length:1);
-  const RMO=rmOn(),rp=RMO?[]:P.recent,near=RMO?nearItems(t,lg):[];const locked=rp.some(x=>x.late)||near.some(x=>x.late);
+  const RMO=rmOn(),rp=RMO?[]:P.recent,near=RMO?nearItems(t,lg):[];const locked=!!S.settings.lockLate&&(rp.some(x=>x.late)||near.some(x=>x.late));
   const yNeed=rp.length+near.length>0;const yDone=rp.every(x=>x.doneToday)&&near.every(x=>x.doneToday);const yT=rp.reduce((a,x)=>a+x.target,0)+near.reduce((a,x)=>a+x.target,0);const yCount=rp.reduce((a,x)=>a+x.count,0)+near.reduce((a,x)=>a+x.count,0);
   const pf=RMO?perfectToday(t):null;let nS=newState,nF=newFrac;const paused=!RMO&&!!(S.pause&&S.pause.on)&&!tp.done&&!tp.finished;if(paused){nS='paused';nF=0}if(pf){const r=S.rm,reps=rmReps();nS=!pf.pages.length||pf.pages.every(p=>r.pass[p])?'done':'todo';nF=pf.pages.length?pf.pages.reduce((a,p)=>a+(r.pass[p]?1:Math.min(1,(r.cnt[p]||0)/reps)),0)/pf.pages.length:1}
   const cov=new Set([...(pf?pf.pages:[]),...near.map(x=>x.p)]);
@@ -613,11 +614,11 @@ function vSettings(){
   const reps=(st.steps.find(z=>z.id==='reps'&&z.on)||{}).count||0,lad=st.ladder||[10,5];
   const ladTxt=a=>a.map(c=>c+'×').join(', ');
   if(sec==='start')return head('Already memorized','What you had memorized before using the app. These pages go straight into revision.')+card('',priorFields(st));
-  if(sec==='plan'){const pz=!!(S.pause&&S.pause.on);return head('Daily plan')+`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Pause new memorization</b><div class="small muted">${pz?'Paused since '+fmt(fromKey(S.pause.since||TODAY()),{month:'short',day:'numeric'})+' · recent memorization and revision continue':'Take a break from new pages. Everything else continues.'}</div></div><button class="sw ${pz?'on':''}" data-act="pauseTog" aria-pressed="${pz}" aria-label="Pause new memorization"></button></section>`+card('',`
+  if(sec==='plan'){const pz=!!(S.pause&&S.pause.on);return head('Daily plan')+card('',`
    <div class="field"><div class="fl"><b>New memorization a day</b><span>${(m=>m>=12?'About '+Math.floor(m/12)+' yr'+(m%12?' '+(m%12)+' mo':''):'About '+m+' months')(Math.round(604/amtPages(st.ppd)/30.4))} for the whole Quran</span></div><select id="set-ppd" data-set="ppd">${['1L','2L','3L','4L','5L','6L','half','1','2','3'].map(k=>`<option value="${k}" ${st.ppd===k?'selected':''}>${amtLabel(k)}</option>`).join('')}</select></div>
    <div class="field"><div class="fl"><b>New day starts at</b><span>Anything you do before this counts for the day before</span></div><select id="set-dayStart" data-set="dayStart">${[0,1,2,3,4,5,6].map(h=>`<option value="${h}" ${dayStartH()===h?'selected':''}>${h===0?'Midnight':h+':00 am'}</option>`).join('')}</select></div>`)
-   +`<p class="small muted" style="margin:0">You can still change the amount for a single day on the New tab.</p>`}
-  if(sec==='steps')return head('New memorization steps','The checklist for each new page. Set a number to 1 for a tick box, or higher for a counter.')+card('',`
+   +`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Pause new memorization</b><div class="small muted">${pz?'Paused since '+fmt(fromKey(S.pause.since||TODAY()),{month:'short',day:'numeric'})+' · recent memorization and revision continue':'Take a break from new pages. Everything else continues.'}</div></div><button class="sw ${pz?'on':''}" data-act="pauseTog" aria-pressed="${pz}" aria-label="Pause new memorization"></button></section><section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Catch up before new pages</b><div class="small muted">If you miss a day, wait to memorize new pages until the late repetitions in Recent are done.</div></div><button class="sw ${st.lockLate?'on':''}" data-act="lockTog" aria-pressed="${!!st.lockLate}" aria-label="Catch up before new pages"></button></section>`+`<p class="small muted" style="margin:0">You can still change the amount for one day on the New tab.</p>`}
+  if(sec==='steps')return head('Steps for a new page','The checklist for each new page. Set a number to 1 for a tick box, or higher for a counter.')+card('',`
    <div class="slist">${st.steps.map((z,k)=>`<div class="srow ${z.on?'':'off'}"><button class="sw ${z.on?'on':''}" data-act="stepOn" data-id="${z.id}" aria-pressed="${z.on}" aria-label="${z.on?'Turn off':'Turn on'} step"></button><input type="text" id="step-${z.id}" data-step-label="${z.id}" value="${esc(z.label||STEP_NAMES[z.id]||'')}" aria-label="Step name"><div class="sbtns"><label class="cnt">×<input type="number" id="cnt-${z.id}" data-stepcount="${z.id}" min="1" max="500" value="${z.count}" inputmode="numeric" aria-label="How many times"></label><button class="mini" data-act="stepMove" data-id="${z.id}" data-dir="-1" ${k?'':'disabled'} aria-label="Move up">↑</button><button class="mini" data-act="stepMove" data-id="${z.id}" data-dir="1" ${k<st.steps.length-1?'':'disabled'} aria-label="Move down">↓</button>${z.custom?`<button class="mini" data-act="stepDel" data-id="${z.id}" aria-label="Remove step">✕</button>`:''}</div></div>`).join('')}</div>
    <div class="row"><input type="text" id="new-step" placeholder="Add a step, e.g. Recite to my teacher" class="txt"><button class="btn" data-act="stepAdd">Add</button></div>`);
   if(sec==='reps'){const pk=st.partKeep|0,pr=st.partReps|0,jr=st.joinReps|0;
@@ -628,7 +629,7 @@ function vSettings(){
     +card('When memorizing in parts',`${num('partReps','Each part, next day','',1,100,'×')}${num('partKeep','First part, the day after','While the next part gets its repetitions · 0 = off',0,100,'×')}${num('joinReps','Whole page (halves joined)','The day after the last part · 0 = off',0,200,'×')}`)}
   if(sec==='conn')return head('Near and long revision','After its repetitions, each page is recited once a day for a while (near revision), then joins your long revision cycle.')+card('',`${num('connTarget','Near revision','Days of reciting once a day',1,60,'days')}${num('cycle','Long revision','Revision pages are split into this many parts, one a day',1,60,'parts')}`);
   if(sec==='weak')return head('Weak pages','Mark a page Shaky, Weak or Very weak with the ··· button. It clears after this many clean recitations, stepping down one level at a time.')+card('',`${num('weakL1','Shaky','',1,200,'×')}${num('weakL2','Weak','',1,200,'×')}${num('weakL3','Very weak','',1,200,'×')}`);
-  if(sec==='look')return head('Appearance','Light or dark. Match my phone follows your phone’s setting. You can also switch with the sun and moon button at the top.')+card('',`<div class="field"><div class="fl"><b>Theme</b></div><select id="set-theme" data-set="theme"><option value="auto" ${(st.theme||'auto')==='auto'?'selected':''}>Match my phone</option><option value="light" ${st.theme==='light'?'selected':''}>Light</option><option value="dark" ${st.theme==='dark'?'selected':''}>Dark</option></select></div>`);
+  if(sec==='look'||sec==='mushaf')return head('Appearance')+card('',`<div class="field"><div class="fl"><b>App theme</b><span>Or tap the sun and moon at the top</span></div><select id="set-theme" data-set="theme"><option value="auto" ${(st.theme||'auto')==='auto'?'selected':''}>Match my phone</option><option value="light" ${st.theme==='light'?'selected':''}>Light</option><option value="dark" ${st.theme==='dark'?'selected':''}>Dark</option></select></div><div class="field"><div class="fl"><b>Mushaf pages</b><span>Madinah mushaf, King Fahd Complex</span></div><select id="set-mvTheme" data-set="mvTheme"><option value="auto" ${(st.mvTheme||'auto')==='auto'?'selected':''}>Match the app</option><option value="light" ${st.mvTheme==='light'?'selected':''}>Light</option><option value="dark" ${st.mvTheme==='dark'?'selected':''}>Dark</option></select></div>`);
   if(sec==='mushaf')return head('Mushaf pages','How a page looks when you tap it. The 15-line Madinah mushaf from the King Fahd Complex.')+card('',`
 
    <div class="field"><div class="fl"><b>Page colors</b></div><select id="set-mvTheme" data-set="mvTheme"><option value="auto" ${(st.mvTheme||'auto')==='auto'?'selected':''}>Match the app</option><option value="light" ${st.mvTheme==='light'?'selected':''}>Light</option><option value="dark" ${st.mvTheme==='dark'?'selected':''}>Dark</option></select></div>`);
@@ -647,12 +648,22 @@ function vSettings(){
   const item=(k,t,sub,act)=>`<button class="mrow" data-act="${act||'sset'}" data-v="${k}"><span><b>${t}</b><span>${sub}</span></span><span class="chev">›</span></button>`;
   const grp=(t,rows)=>`<div class="mgrp">${t?`<div class="mgt">${t}</div>`:''}<div class="mlist">${rows}</div></div>`;
   const prior=st.priorTo>0?'An-Nas → '+surahName(st.priorTo):'Nothing yet';
+  const thName={light:'Light',dark:'Dark'}[st.theme]||'Match my phone';
   return `<h2 style="font-size:22px">Settings</h2>`
-   +grp('',item('progress','Progress',memorizedSet().size+' of '+TOTAL+' pages memorized','tab'))
-   +grp('Your plan',item('plan','Daily plan',(S.pause&&S.pause.on?'Paused · ':'')+amtLabel(st.ppd)+' a day · new day at '+(dayStartH()===0?'midnight':dayStartH()+' am'))+item('start','Already memorized','Memorized before: '+esc(prior))+item('steps','New memorization steps',esc(stepSummary()))+item('reps','Repetitions','Then '+ladTxt(lad)+' · whole page '+(st.joinReps|0)+'×')+item('conn','Near and long revision',(st.connTarget|0)+' days of near revision · long revision in '+(st.cycle|0)+' parts')+item('weak','Weak pages','Clear after '+[st.weakL1,st.weakL2,st.weakL3].join(' / ')+' clean recitations'))
-   +grp('Strengthen mode',item('rm','Strengthen mode',rmOn()?'On · '+esc(rmRangeInfo().name):'Off · strengthen pages you already know'))
-   +grp('Display',item('look','Appearance',({light:'Light',dark:'Dark'}[st.theme]||'Match my phone'))+item('mushaf','Mushaf pages','Madinah mushaf · '+({light:'light',dark:'dark'}[st.mvTheme]||'matches the app')))
-   +grp('Your data',item('data','Backup and data','Save or restore your progress'));
+   +grp('Memorization',
+      item('plan','Daily plan',(S.pause&&S.pause.on?'Paused · ':'')+amtLabel(st.ppd)+' a day')
+     +item('steps','Steps for a new page',esc(stepSummary()))
+     +item('reps','Repetitions','Next days: '+ladTxt(lad))
+     +item('start','Already memorized',esc(prior)))
+   +grp('Revision',
+      item('conn','Near and long revision',(st.connTarget|0)+' days near · long in '+(st.cycle|0)+' parts')
+     +item('weak','Weak pages','Clear after '+[st.weakL1,st.weakL2,st.weakL3].join(' / ')+' recitations')
+     +item('rm','Strengthen mode',rmOn()?'On · '+esc(rmRangeInfo().name):'Off'))
+   +grp('App',
+      item('look','Appearance',thName)
+     +item('data','Backup and data','Save or restore your progress')
+     +item('progress','Progress',memorizedSet().size+' of '+TOTAL+' pages memorized','tab'))
+   +`<p class="small muted" style="text-align:center;margin:4px 0 0">Tikrar${APPV?' · version '+APPV:''}</p>`;
 }
 function widgetDays(){
   const out=[],d=fromKey(TODAY()),st=S.settings,wk=Object.keys(S.wk).length;
@@ -692,7 +703,8 @@ function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 function act(a,d){
   const t=TODAY(),st=S.settings,p=d.p?+d.p:null;let changed=true;
   switch(a){
-    case 'themeTog':S.settings.theme=appDark()?'light':'dark';applyTheme();save();render();return;
+    case 'lockTog':S.settings.lockLate=!S.settings.lockLate;refreshDone();save();render();return;
+case 'themeTog':S.settings.theme=appDark()?'light':'dark';applyTheme();save();render();return;
 case 'sset':ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';render();window.scrollTo(0,0);return;
     case 'tab':ui.sset=null;ui.tab=d.v;ui.menu=null;ui.aheadMem=ui.aheadConn=ui.ahead=false;ui.confirmReset=ui.confirmUndo=false;ui.msg='';ui.pendingImport=null;changed=false;render();window.scrollTo(0,0);return;
     case 'noop':return;
