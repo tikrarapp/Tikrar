@@ -205,7 +205,7 @@ public class MainActivity extends Activity {
     static final String HOST = "tikrar.local";
     static final String ORIGIN = "https://" + HOST + "/";
     static final int REQ_OPEN = 1, REQ_SAVE = 2;
-    static final String UPDATE_BASE = "https://raw.githubusercontent.com/mirwaiss/Tikrar/main/android-www/";
+    static final String UPDATE_BASE = "https://raw.githubusercontent.com/tikrarapp/Tikrar/main/android-www/";
     volatile boolean checking = false;
     WebView web;
     ValueCallback<Uri[]> fileCallback;
