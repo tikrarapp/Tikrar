@@ -187,6 +187,19 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance
 .lad span.now{background:var(--ac-fill);color:var(--ac-on)}.lad span.end{background:none;border:1px dashed var(--line)}
 .lad i{font-style:normal;color:var(--muted);font-size:11px}
 .flow{margin:2px 0 0}.flow span{background:var(--surface);border:1px solid var(--line);color:var(--ink)}.flow span.end{border-style:dashed;color:var(--muted)}
+.qbtn{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-weight:700;font-size:14px;flex-shrink:0;margin-left:auto;align-self:center;cursor:pointer}
+.qbtn[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.info{display:flex;flex-direction:column;gap:6px;margin-top:-4px}
+.nxt{min-height:48px}
+.mvb{display:inline-flex;align-items:center;gap:6px}.mvb svg{width:17px;height:17px;flex-shrink:0}
+.mvb.sm{padding-inline:12px}
+.mvi{display:inline-flex;align-items:center;justify-content:center}.mvi svg{width:16px;height:16px}
+.later{font-size:13px;color:var(--muted);margin:2px 4px 0}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:1000;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);background:#15211C;color:#F3F7F4;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 10px 10px 16px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast.top{top:calc(64px + env(safe-area-inset-top,0px));bottom:auto}
+#toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:none;border:0;color:#E8C77A;font:inherit;font-weight:700;padding:8px 10px;min-height:40px;cursor:pointer}
 .srow.v2{grid-template-columns:1fr}.srow.v2 .sbtns{grid-column:1}
 .qadd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.qadd .flag{font-size:13px;padding:8px 11px;color:var(--ink)}
 .tl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:8px 0 4px}.tl b{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
