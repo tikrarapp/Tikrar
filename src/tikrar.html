@@ -9,6 +9,7 @@
   --bg:#F5F4EE; --surface:#FFFFFF; --sunk:#EDEBE2; --ink:#15211C; --muted:#5A6A62; --line:#E3E0D3;
   --green:#1D5A46; --green-ink:#FFFFFF; --green-soft:#E1EDE6; --gold:#A6761A; --gold-soft:#F5EBD3;
   --pri:#1D5A46; --pri-ink:#FFFFFF; --tick:#1D5A46; --tick-ink:#FFFFFF;
+  --help-bg:#1D5A46; --help-ink:#F3F7F4; --help-muted:#C4D8CD; --help-line:rgba(255,255,255,.2); --help-node:rgba(255,255,255,.08);
   --danger:#B0412D; --danger-soft:#F7E4DF; --ok:#2B7A54;
   --c-none:#E3E0D3; --c-rev:#8DB7A3; --c-conn:#1D5A46; --c-new:#C99A3A;
   --f-display:"Reem Kufi","Trebuchet MS",system-ui,sans-serif;
@@ -22,6 +23,7 @@
   --bg:#0D1511; --surface:#15211B; --sunk:#101A15; --ink:#E4ECE7; --muted:#93A39A; --line:#24342C;
   --green:#E8C77A; --green-ink:#17120A; --green-soft:#1E2B24; --gold:#E8C77A; --gold-soft:#2A2416;
   --pri:#2E7A5D; --pri-ink:#FFFFFF; --tick:#6CC797; --tick-ink:#0B1511;
+  --help-bg:#F5F4EE; --help-ink:#15211C; --help-muted:#5A6A62; --help-line:#E3E0D3; --help-node:#FFFFFF;
   --danger:#E27C64; --danger-soft:#33201B; --ok:#6CC797;
   --c-none:#1E2B24; --c-rev:#3D6B57; --c-conn:#5DB38D; --c-new:#D8AF5C;
   --s1:#C9D3CE; --s1-soft:#1E2B24; --s2:#C9D3CE; --s2-soft:#1E2B24; --s3:#C9D3CE; --s3-soft:#1E2B24; --s4:#C9D3CE; --s4-soft:#1E2B24; --s-on:#0D1511;
@@ -31,6 +33,7 @@
   --bg:#0D1511; --surface:#15211B; --sunk:#101A15; --ink:#E4ECE7; --muted:#93A39A; --line:#24342C;
   --green:#E8C77A; --green-ink:#17120A; --green-soft:#1E2B24; --gold:#E8C77A; --gold-soft:#2A2416;
   --pri:#2E7A5D; --pri-ink:#FFFFFF; --tick:#6CC797; --tick-ink:#0B1511;
+  --help-bg:#F5F4EE; --help-ink:#15211C; --help-muted:#5A6A62; --help-line:#E3E0D3; --help-node:#FFFFFF;
   --danger:#E27C64; --danger-soft:#33201B; --ok:#6CC797;
   --c-none:#1E2B24; --c-rev:#3D6B57; --c-conn:#5DB38D; --c-new:#D8AF5C;
   --s1:#C9D3CE; --s1-soft:#1E2B24; --s2:#C9D3CE; --s2-soft:#1E2B24; --s3:#C9D3CE; --s3-soft:#1E2B24; --s4:#C9D3CE; --s4-soft:#1E2B24; --s-on:#0D1511;
@@ -206,9 +209,17 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance
 .glabel{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 4px 0;display:flex;justify-content:space-between}
 .pbar{height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;margin:10px 0 4px}.pbar b{display:block;height:100%;background:var(--ac-fill)}
 #help{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-#help .sheet{background:var(--bg);color:var(--ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+#help .sheet{background:var(--help-bg);color:var(--help-ink);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 #help .sh-h{display:flex;align-items:center;gap:10px}#help .sh-h h2{flex:1;margin:0;font-size:20px}
-#help p{margin:0;color:var(--ink);line-height:1.55}#help .tip{font-size:13px;color:var(--muted)}
+#help p{margin:0;color:var(--help-ink);line-height:1.55}#help .tip{font-size:13px;color:var(--help-muted);border-top:1px solid var(--help-line);padding-top:10px}
+#help h4{margin:4px 0 -4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--help-muted)}
+#help .mini{background:transparent;border-color:var(--help-line);color:var(--help-ink)}
+#help .fd .nd{background:var(--help-node);border-color:var(--help-line);flex-direction:column;align-items:stretch;gap:2px}
+#help .fd .nd .r{display:flex;justify-content:space-between;gap:10px}#help .fd .nd b{color:var(--help-ink)}#help .fd .nd span{color:var(--help-muted)}
+#help .fd .nd i{font-style:normal;font-size:13px;color:var(--help-muted);line-height:1.4}
+#help .fd .nd.hl{border:2px solid #E8C77A;background:rgba(232,199,122,.16)}#help .fd .nd.hl span{color:var(--help-ink)}
+#help .fd .nd.end{background:none;border-style:dashed}
+#help .fd .ar,#help .fd.cyc .back{color:var(--help-muted)}
 .fd{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:4px 0}
 .fd .nd{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .fd .nd b{font-weight:600}.fd .nd span{color:var(--muted);font-size:13px;white-space:nowrap}
@@ -216,6 +227,19 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance
 .fd .nd.end{border-style:dashed;background:none}
 .fd .ar{text-align:center;color:var(--muted);font-size:14px;line-height:1;padding:4px 0}
 .fd.cyc .back{text-align:center;font-size:13px;color:var(--muted);padding-top:6px}
+.stp{display:flex;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 8px 8px}
+.stp-i{display:flex;flex-direction:column;align-items:center;gap:5px;width:68px;flex-shrink:0;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer}
+.stp-d{position:relative;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--sunk);color:var(--n,var(--s1))}
+.stp-d svg{width:18px;height:18px}
+.stp-i small{font-size:11px;font-weight:600;line-height:1.2;text-align:center}
+.stp-i.done .stp-d{background:var(--tick);color:var(--tick-ink)}
+.stp-i.done small{color:var(--ink)}
+.stp-i.now .stp-d{background:var(--ac-fill);color:var(--ac-on);box-shadow:0 0 0 4px var(--ac-soft)}
+.stp-i.now small{color:var(--ac)}
+.stp-i.empty{opacity:.45}
+.stp-i.here small{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.stp-ck{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--surface);color:var(--tick);font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--tick)}
+.stp-l{flex:1;height:3px;border-radius:2px;margin-top:17px;background:var(--line);min-width:6px}.stp-l.on{background:var(--tick)}
 .srow.v2{grid-template-columns:1fr}.srow.v2 .sbtns{grid-column:1}
 .qadd{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.qadd .flag{font-size:13px;padding:8px 11px;color:var(--ink)}
 .tl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:8px 0 4px}.tl b{color:var(--muted);font-weight:600;font-size:13px;white-space:nowrap}
@@ -805,16 +829,18 @@ function todaySteps(s){const P=s.P,pf=s.pf,tp=s.tp,out=[];
   }
   const cur=out.find(x=>x.st==='todo'&&!x.lock)||out.find(x=>x.st==='todo');if(cur)cur.now=true;return out}
 function stepHead(n,c,t,d,k){return `<div class="shead st${c}"><span class="sq">${n}</span><div style="min-width:0"><div class="n">${t}</div><div class="d">${esc(d)}</div></div>${k?`<button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button>`:''}</div>`}
-function fd(nodes,cyc){return `<div class="fd ${cyc?'cyc':''}">${nodes.map(n=>`<div class="nd ${n.c||''}"><b>${n.t}</b>${n.s?`<span>${n.s}</span>`:''}</div>`).join('<div class="ar" aria-hidden="true">↓</div>')}${cyc?`<div class="back">↻ then back to Part 1</div>`:''}</div>`}
+function fd(nodes,cyc){return `<div class="fd ${cyc?'cyc':''}">${nodes.map(n=>`<div class="nd ${n.c||''}"><div class="r"><b>${n.t}</b>${n.s?`<span>${n.s}</span>`:''}</div>${n.d?`<i>${n.d}</i>`:''}</div>`).join('<div class="ar" aria-hidden="true">↓</div>')}${cyc?`<div class="back">↻ then back to Part 1</div>`:''}</div>`}
 function helpContent(k){const st=S.settings,d1=dayOneReps(),lad=pageLadder(),tgt=Math.max(1,st.connTarget|0),cyc=Math.max(1,st.cycle|0);
-  const steps=st.steps.filter(z=>z.on).map(z=>({t:z.label||STEP_NAMES[z.id]||'Step',s:z.count>1?z.count+'×':''}));
-  if(k==='new')return{t:'Today’s memorization',b:`<p>This is where you learn something new each day: today’s lines or page. Work through your steps in order. When the last one is done, it’s saved automatically.</p>`+fd(steps.map(x=>({...x})).concat([{t:'Saved',s:'automatically',c:'hl'},{t:'Tomorrow: Recent memorization',c:'end'}])),tip:'You can change the steps in Settings → Steps for a new page.'};
-  if(k==='recent')return{t:'Recent memorization',b:`<p>New memorization is fragile, so it comes back for a few days. Recite it from memory each day, a little less each time, until it’s solid.</p>`+fd((d1?[{t:'Day 1',s:d1+'× · the day you memorize it',c:'hl'}]:[]).concat(lad.map((c,i)=>({t:'Day '+(i+2),s:c+'×'}))).concat([{t:'Short revision',c:'end'}])),tip:'Memorizing part of a page? Each part gets its own repetitions first, then you repeat the whole page joined together.'};
-  if(k==='short')return{t:'Short revision',b:`<p>After its repetitions, each page is recited once a day for ${tgt} days. This keeps it fresh and joins it to the pages around it.</p>`+fd([{t:'Finished Recent memorization'},{t:'Recite once a day',s:'for '+tgt+' days',c:'hl'},{t:'Long revision',c:'end'}]),tip:'Missed a day? Nothing piles up. Each page simply continues where it left off.'};
-  if(k==='long'){const n=rmOn()?rmCycle():cyc;const parts=n<=5?Array.from({length:n},(_,i)=>({t:'Part '+(i+1),s:'Day '+(i+1)})):[{t:'Part 1',s:'Day 1'},{t:'Part 2',s:'Day 2'},{t:'…'},{t:'Part '+n,s:'Day '+n}];parts[0].c='hl';
-    return{t:'Long revision',b:`<p>${rmOn()?'While Strengthening Mode is on, all your memorized pages':'Everything that finished Short revision'} is split into ${n} parts in mushaf order. You recite one part a day, so you go over all of it every ${n} days, then start again.</p>`+fd(parts,true),tip:'Missed a day? Just carry on with the same part. Ticking the last page finishes it.'}}
-  if(k==='strength')return{t:'Strengthening',b:`<p>A break from new pages to make what you already know stronger. Each day you recite a few memorized pages ${rmReps()}× from memory.</p>`+fd([{t:'Recite each page',s:rmReps()+'×',c:'hl'}].concat(rmLad().map((c,i)=>({t:'Day '+(i+2),s:c+'× in step 2'}))).concat([{t:'Back to Long revision',c:'end'}])),tip:'Turn it off any time in Settings → Strengthening Mode. Your memorization waits where you left it.'};
-  if(k==='recentRm')return{t:'Recently strengthened',b:`<p>Pages you strengthened come back for a few days, a little less each day.</p>`+fd([{t:'Day 1',s:rmReps()+'× · strengthening'}].concat(rmLad().map((c,i)=>({t:'Day '+(i+2),s:c+'×',c:i===0?'hl':''}))).concat([{t:'Long revision',c:'end'}]))};
+  const HOW={listen:'Listen while following along in the mushaf.',tafsir:'Read what the verses mean, so you understand what you memorize.',memo:'Learn the lines until you can recite them without looking.',rec:'Record yourself from memory, then check it against the mushaf.',reps:'Recite from memory. Tap +1 only when it was without mistakes.'};
+  const steps=st.steps.filter(z=>z.on).map(z=>({t:z.label||STEP_NAMES[z.id]||'Step',s:z.count>1?z.count+'×':'',d:HOW[z.id]||''}));
+  if(!steps.some(x=>x.d)&&steps.length)steps[0].d='Learn the lines, then recite them from memory. Tap +1 only when it was without mistakes.';
+  if(k==='new')return{t:'Today’s memorization',b:`<p>This is where you learn something new each day: a page, or a few lines of one. Today’s portion is shown at the top of the tab.</p><h4>How to do it</h4><p>Work through your steps in order. Tap the book button to open the page in the mushaf, where the same counter works too.</p>`+fd(steps.concat([{t:'Saved',s:'automatically',d:'When the last step is done, it’s saved. You can undo it right away.',c:'hl'},{t:'Tomorrow',d:'It comes back in Recent memorization.',c:'end'}])),tip:'Change your steps in Settings → Steps for a new page. Change how much you memorize in Settings → Daily plan.'};
+  if(k==='recent')return{t:'Recent memorization',b:`<p>New memorization fades quickly, so each page comes back on the next few days. You recite it from memory, a little less each day, until it’s solid.</p><h4>How to do it</h4><p>For each page, recite it from memory and tap +1 after every recitation without mistakes. A page is done for today when its count is full.</p>`+fd((d1?[{t:'Day 1',s:d1+'×',d:'The day you memorize it, in step 1.'}]:[]).concat(lad.map((c,i)=>({t:'Day '+(i+2),s:c+'×',d:i===0?'Here, the next day.':'',c:i===0?'hl':''}))).concat([{t:'Short revision',d:'The page moves on by itself.',c:'end'}])),tip:'Memorizing part of a page? Each part gets its own repetitions first. Once all parts are memorized, you repeat the whole page joined together.'};
+  if(k==='short')return{t:'Short revision',b:`<p>After its repetitions, a page moves here. For ${tgt} days you recite it once a day. This keeps it fresh while it settles, and links it to the pages around it.</p><h4>How to do it</h4><p>Recite each page once from memory, then tick it. If you’ve recited them all, tap Mark all done.</p>`+fd([{t:'Finished Recent memorization'},{t:'Recite once a day',s:'for '+tgt+' days',d:'Each page shows which day it’s on.',c:'hl'},{t:'Long revision',d:'The page moves on by itself.',c:'end'}]),tip:'Missed a day? Nothing piles up. Each page simply continues where it left off.'};
+  if(k==='long'){const n=rmOn()?rmCycle():cyc;const parts=n<=5?Array.from({length:n},(_,i)=>({t:'Part '+(i+1),s:'Day '+(i+1)})):[{t:'Part 1',s:'Day 1'},{t:'Part 2',s:'Day 2'},{t:'…'},{t:'Part '+n,s:'Day '+n}];parts[0].c='hl';parts[0].d='One part each day, in mushaf order.';
+    return{t:'Long revision',b:`<p>${rmOn()?'While Strengthening Mode is on, all your memorized pages are':'Everything that has finished Short revision is'} split into ${n} equal parts in mushaf order. You recite one part each day, so you go over all of it every ${n} days, then start again.</p><h4>How to do it</h4><p>Recite each page in today’s part and tick it. When the last page is ticked, the part is finished.</p>`+fd(parts,true),tip:'Missed a day? Just carry on with the same part. Find a page hard? Tap ⋯ next to it to mark it weak for extra practice.'}}
+  if(k==='strength')return{t:'Strengthening',b:`<p>A break from new pages to make what you already know stronger. Each day you take a few memorized pages and recite them ${rmReps()}× from memory, like a new page.</p><h4>How to do it</h4><p>Recite each page and tap +1 after every recitation without mistakes. On the next days the pages come back in step 2.</p>`+fd([{t:'Recite each page',s:rmReps()+'×',c:'hl'}].concat(rmLad().map((c,i)=>({t:'Day '+(i+2),s:c+'×',d:i===0?'In step 2, Recently strengthened.':''}))).concat([{t:'Back to Long revision',c:'end'}])),tip:'Turn it off any time in Settings → Strengthening Mode. Your memorization waits where you left it.'};
+  if(k==='recentRm')return{t:'Recently strengthened',b:`<p>Pages you strengthened come back for a few days, a little less each day.</p><h4>How to do it</h4><p>Recite each page from memory and tap +1 after every recitation without mistakes.</p>`+fd([{t:'Day 1',s:rmReps()+'×',d:'Strengthening, in step 1.'}].concat(rmLad().map((c,i)=>({t:'Day '+(i+2),s:c+'×',c:i===0?'hl':''}))).concat([{t:'Long revision',c:'end'}]))};
   return null}
 function helpSheet(){const h=ui.help&&helpContent(ui.help);if(!h)return '';return `<div id="help" data-act="helpClose"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(h.t)}" data-stop="1"><div class="sh-h"><h2>${h.t}</h2><button class="mini" data-act="helpClose" aria-label="Close">✕</button></div>${h.b}${h.tip?`<p class="tip">${h.tip}</p>`:''}</div></div>`}
 function stepCards(s){const all=todaySteps(s),hid=all.filter(x=>x.st==='empty'&&!x.emptyTxt),L=all.filter(x=>!hid.includes(x));
@@ -825,6 +851,12 @@ function stepCards(s){const all=todaySteps(s),hid=all.filter(x=>x.st==='empty'&&
   const wn=Object.keys(S.wk).length;if(wn)h+=`<button class="xrow" data-act="goWeak"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--muted)"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg><span style="flex:1;display:flex;flex-direction:column"><span class="xl">Extra · any time</span><b>Weak pages</b></span><span class="small muted">${wn} page${wn>1?'s':''} ›</span></button>`;
   return h}
 function heroCtx(s){const tp=s.tp;if(!tp.done&&!s.paused&&tp.pages.length&&s.st.steps.some(z=>z.id==='reps'&&z.on))return 'inc:'+tp.pages[0]+':reps';const x=s.rp.find(q=>!q.doneToday);return x?'y:'+x.key:''}
+const STP_LBL={memorize:'Memorize',recent:'Recent',connection:'Short',revision:'Long'};
+function stepper(here){const s=status(),L=todaySteps(s);let h='<div class="stp" role="group" aria-label="Today’s steps">';
+  L.forEach((x,i)=>{const cls=x.st==='done'?'done':x.now?'now':x.st==='empty'?'empty':'';
+    if(i)h+=`<span class="stp-l ${L[i-1].st==='done'?'on':''}" aria-hidden="true"></span>`;
+    h+=`<button class="stp-i ${cls} ${x.tab===here?'here':''}" data-act="tab" data-v="${x.tab}" aria-label="${x.n}. ${esc(x.t)}${x.st==='done'?', done':''}" ${x.tab===here?'aria-current="step"':''}><span class="stp-d">${sIcon(x.c)}${x.st==='done'?'<span class="stp-ck" aria-hidden="true">✓</span>':''}</span><small>${x.n} · ${rmOn()&&x.tab==='memorize'?'Strengthen':STP_LBL[x.tab]}</small></button>`});
+  return h+'</div>'}
 function stepsLeft(s){return todaySteps(s).filter(x=>x.st==='todo').length}
 function vToday(){
   const s=status(),st=s.st,pf=s.pf;
@@ -835,7 +867,7 @@ function vToday(){
   else if(s.locked&&!s.tp.done&&!s.paused)h+=waitCard('Today’s memorization is waiting');
   h+=rmToggleRow();
   const left=stepsLeft(s);
-  h+=`<div class="th"><h2>Today <span class="small">· ${left?left+' step'+(left>1?'s':'')+' left':'all done'}</span></h2><button class="lnk" data-act="tab" data-v="progress">Progress ›</button></div>`;
+  h+=`<div class="th"><h2>Today <span class="small">· ${left?left+' step'+(left>1?'s':'')+' left':'all done'}</span></h2><button class="lnk" data-act="tab" data-v="progress">Progress ›</button></div>`+stepper('today');
   h+=stepCards(s);
   if(s.allDone)h+=`<div class="card" style="text-align:center"><h2>Everything for today is done</h2><p class="muted small" style="margin:6px 0 0">See you tomorrow, in sha Allah.</p></div>`;
   return h;
@@ -881,7 +913,7 @@ function workBlock(w,st){
   let h=`<div class="seg-wrap"><span class="small muted">${w.ahead?esc(cap(dayName(w.date))):'Today'}’s amount${w.cont?` · continuing p. ${w.pages[0]} from line ${w.lines[0]}`:''}</span><select id="day-amt" data-dayamt="1">${['1L','2L','3L','4L','5L','6L','half','1','2','3'].map(k=>`<option value="${k}" ${per===k?'selected':''}>${amtLabel(k)}${k===st.ppd?' (usual)':''}</option>`).join('')}</select></div>`;
   w.pages.forEach(p=>{h+=pageCard(p,st,w.lines)});
   const ready=w.pages.length&&w.pages.every(pageReady);const what=w.lines?`${linesTxt(w.lines)} of p. ${w.pages[0]}`:'page '+range(w.pages);
-  return h+(ready?`<button class="btn pri block" data-act="complete">Mark ${what} as memorized${w.ahead?' for '+esc(dayName(w.date)):''}</button>`:`<p class="later" style="text-align:center">Saved automatically when you finish the last step.</p>`);
+  return h+(ready?`<button class="btn pri block" data-act="complete">Mark ${what} as memorized${w.ahead?' for '+esc(dayName(w.date)):''}</button>`:'');
 }
 function flagChoices(p){const cur=S.wk[p]?wkLevel(S.wk[p]):0;return [1,2,3].map(l=>`<button class="flag ${cur===l?'on':''}" data-act="weakSet" data-p="${p}" data-l="${l}">${WK_NAMES[l]}</button>`).join('')+(cur?`<button class="flag" data-act="weakSet" data-p="${p}" data-l="0">Remove</button>`:'')}
 function menuRow(ps){const p=ps.find(q=>ui.menu===q);return p?`<div class="wkmenu">${flagChoices(p)}</div>`:''}
@@ -939,7 +971,7 @@ function vConnection(){
   const sorted=P.conn.slice().sort((a,b)=>Math.min(...a.pages)-Math.min(...b.pages));
   const groups=[];sorted.forEach(l=>{const sn=ownerSurah(Math.min(...l.pages),l.keys&&l.keys[0]);const g=groups[groups.length-1];if(g&&g.s===sn)g.ls.push(l);else groups.push({s:sn,ls:[l]})});
   const row=l=>{const on=!!lg.conn[l.n],day=Math.min(P.tgt,ccBefore(l.n,lg)+1);return `<div class="li"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${range(l.pages)} recited">✓</button><div class="m"><b>${ql(Math.min(...l.pages),'Page '+connLabel(l))}</b><div>Day <span class="num">${day}</span> of ${P.tgt}${day>=P.tgt?' · last day':''}</div></div><span class="rowend">${mvIcon(Math.min(...l.pages))}${l.pages.map(flagMenu).join('')}</span>${menuRow(l.pages)}</div>`};
-  h+=`<div class="sec"><h3>Today <span class="small" style="font-family:var(--f-body);font-weight:500">· ${s.cDone} of ${P.conn.length} done</span></h3><button class="btn" data-act="connAll">${s.cDone===s.cTotal?'Clear all':'Mark all done'}</button></div>${groups.map(g=>{const dn=g.ls.filter(l=>lg.conn[l.n]).length;return `<div class="glabel"><span>${esc(g.s)}</span><span class="num">${dn}/${g.ls.length}</span></div><div class="tiles">${g.ls.map(row).join('')}</div>`}).join('')}<p class="later" style="margin:6px 4px 0">Missed a day? Nothing piles up.</p>`;
+  h+=`<div class="sec"><h3>Today <span class="small" style="font-family:var(--f-body);font-weight:500">· ${s.cDone} of ${P.conn.length} done</span></h3><button class="btn" data-act="connAll">${s.cDone===s.cTotal?'Clear all':'Mark all done'}</button></div>${groups.map(g=>{const dn=g.ls.filter(l=>lg.conn[l.n]).length;return `<div class="glabel"><span>${esc(g.s)}</span><span class="num">${dn}/${g.ls.length}</span></div><div class="tiles">${g.ls.map(row).join('')}</div>`}).join('')}`;
   if(s.cDone===s.cTotal&&!overdue(s)){
     let ad=null,AP=null;const d0=fromKey(t);for(let k=0;k<14;k++){d0.setDate(d0.getDate()+1);const key=dk(d0),pp=plan(key),lg2=S.logs[key]||{conn:{}};if(pp.conn.length&&!pp.conn.every(l=>lg2.conn&&lg2.conn[l.n])){ad=key;AP=pp;break}}
     const doneAhead=Object.keys(S.logs).filter(k=>k>t&&S.logs[k].conn&&Object.keys(S.logs[k].conn).length&&plan(k).conn.every(l=>S.logs[k].conn[l.n])).sort();
@@ -1107,7 +1139,7 @@ function pushWidget(){if(!window.AndroidBridge||!AndroidBridge.updateWidget)retu
 function goBack(){if(ui.mv){mvClose();return'stay'}if(ui.tab==='settings'&&ui.sset){act('sset',{v:''});return'stay'}if(ui.tab!=='today'){act('tab',{v:'today'});return'stay'}return'exit'}
 function render(){
   const v={today:vToday,memorize:rmOn()?vPerfect:vMemorize,recent:vRecent,connection:vConnection,revision:vRevision,progress:vProgress,settings:vSettings}[ui.tab]||vToday;
-  document.getElementById('app').innerHTML=(ui.tab==='today'?header():'')+`<main class="stack">${v()}</main>`+helpSheet();
+  document.getElementById('app').innerHTML=(ui.tab==='today'?header():'')+`<main class="stack">${['memorize','recent','connection','revision'].includes(ui.tab)?stepper(ui.tab):''}${v()}</main>`+helpSheet();
   const s=status();
   const pips={today:!s.allDone,memorize:s.newState==='todo',recent:!s.yDone,connection:s.cDone<s.cTotal,revision:!s.rDone,progress:false};
   const tabs=rmOn()?[['today','Today'],['memorize','Strengthening'],['recent','Recent'],['revision','Long']]:[['today','Today'],['memorize','Memorize'],['recent','Recent'],['connection','Short'],['revision','Long']];const TC={memorize:1,recent:2,connection:3,revision:4};
