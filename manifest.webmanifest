@@ -10,8 +10,8 @@
   "theme_color": "#1D5A46",
   "shortcuts": [
     {
-      "name": "New memorization",
-      "short_name": "New",
+      "name": "Today\u2019s memorization",
+      "short_name": "Memorize",
       "url": "./#memorize",
       "icons": [
         {
@@ -21,8 +21,8 @@
       ]
     },
     {
-      "name": "Near revision",
-      "short_name": "Near",
+      "name": "Short revision",
+      "short_name": "Short",
       "url": "./#connection",
       "icons": [
         {
