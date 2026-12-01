@@ -511,6 +511,21 @@ nav button .pip.todo{background:var(--gold)}
 .rbar span.dn{background:var(--tick)}.rbar span.cur{background:var(--track);box-shadow:inset 0 0 0 1.5px var(--green)}.rbar span.cur b{display:block;height:100%;background:var(--green)}
 .rbar-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px}
 .glabel+.rpcards{margin-top:-6px}
+
+.flow{background:var(--green-soft);border-radius:10px;padding:12px 12px 6px;position:relative}
+.fl-t{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin:0 4px 6px}
+.fl-i{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:0;padding:6px 4px;position:relative;cursor:pointer}
+.fl-i:not(:last-child)::after{content:'';position:absolute;left:15px;top:30px;bottom:-6px;width:2px;background:var(--green);opacity:.25}
+.fl-n{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1.5px solid var(--green);color:var(--green);background:var(--green-soft);position:relative;z-index:1}
+.fl-m,.fl-m *{background:none!important;border:0!important;border-radius:0!important}.fl-m{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;opacity:.6;padding-top:2px}.fl-m b{font-size:14px;font-weight:600}.fl-m span{font-size:12.5px;color:var(--muted)}
+.fl-i.on{background:var(--surface);border-radius:8px;padding:10px 8px;margin:4px 0;box-shadow:inset 0 0 0 1px var(--line)}
+.fl-i.on .fl-n{background:var(--green);color:var(--green-ink)}
+.fl-i.on::after{display:none}
+.fl-b{flex:1;min-width:0}.fl-b>b{font-family:var(--f-display);font-weight:500;font-size:19px;line-height:24px}
+.fl-b ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.fl-b li{position:relative;padding-left:18px;font-size:14px}.fl-b li::before{content:'';position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.fl-b li:not(:last-child)::after{content:'';position:absolute;left:5px;top:16px;width:2px;height:10px;background:var(--green);opacity:.3}
+.fl-b li.end::before{background:none;border:1.5px solid var(--green);box-sizing:border-box}
 </style>
 
 <div class="wrap" id="app"></div>
