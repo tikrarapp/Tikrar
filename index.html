@@ -480,6 +480,24 @@ nav button .pip.todo{background:var(--gold)}
 .tl4 li.empty .nd{border-style:dashed}.tl4>li:last-child .nd{top:calc(50% - 14px)}
 .tl4 .pcard{gap:10px;padding:12px}.tl4 .pcard .pb b{font-size:17px}
 .tl4 .pcard{min-height:72px}.tl4 .pcard .pic{width:42px;height:42px}
+
+/* session frame */
+.wrap{padding-block:12px calc(32px + env(safe-area-inset-bottom,0px))!important}
+.sbar2{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
+.sbar2 .back{background:none;border:0;font:inherit;font-weight:600;color:var(--green);padding:8px 8px 8px 0;cursor:pointer}
+.sbar2 span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.nxbar:not(:empty){position:sticky;bottom:0;margin:14px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 30%)}
+.nxbar .nxt{width:100%}
+.nxq{display:block;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:6px;font:inherit;font-weight:600;color:var(--muted);padding:12px;cursor:pointer}
+.tmr{text-align:center}.tmr-l{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:6px}
+.tmr-l b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.tmr-l div{display:flex;flex-direction:column;font-size:14px;line-height:1.35}.tmr-l div span:first-child{font-weight:600}.tmr-l div .muted{font-size:13px}
+
+.mis{width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:15px;font-weight:700;cursor:pointer;flex-shrink:0}
+.mis.on{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.ext{border:1px solid var(--line);background:var(--surface);color:var(--green);font:inherit;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;height:34px;cursor:pointer;white-space:nowrap}
+.rp-h .wtag{font-family:var(--f-body);font-size:11px;font-weight:700;color:var(--danger);background:var(--danger-soft);border-radius:4px;padding:2px 6px;vertical-align:middle;margin-left:4px}
+.tl4>li:nth-child(2):not(:last-child){padding-bottom:20px}.tl4>li:nth-child(2) .nd{top:calc(50% - 24px)}.tl4>li:nth-child(2)::before{height:calc(50% - 10px)}.tl4>li:nth-child(2)::after{top:calc(50% - 10px)}
 </style>
 
 <div class="wrap" id="app"></div>
