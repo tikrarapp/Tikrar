@@ -691,6 +691,32 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .tc .btn{background:transparent;border-color:rgba(244,241,234,.35);color:#F4F1EA}.tc .btn:hover{background:rgba(244,241,234,.08)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tc{background:#1B4A3B;border-color:#25594A}}
 :root[data-theme="dark"] .tc{background:#1B4A3B;border-color:#25594A}
+/* slim header bar */
+.hb{position:relative;display:flex;align-items:center;gap:10px;overflow:hidden;background:#144234;color:#F4F1EA;border-radius:10px;height:44px;padding:0 10px}
+.hb h2{margin:0;font-family:var(--f-display);font-weight:500;line-height:1.1;white-space:nowrap;flex:1;min-width:0;font-size:21px;color:#F4F1EA;overflow:hidden;text-overflow:ellipsis}
+.hb .n{flex:none;display:inline-grid;place-items:center;border-radius:50%;font-family:var(--f-body);font-weight:700;width:24px;height:24px;font-size:12.5px;background:#C5A059;color:#1A1405}.hb .n svg{width:13px;height:13px}
+.hb .ct{font-size:13px;font-weight:700;white-space:nowrap;color:#E2C98F}
+.hb .qbtn{margin:0;width:26px;height:26px;font-size:12.5px;background:transparent;border:1px solid rgba(244,241,234,.3);color:#F4F1EA;flex:none}
+.hb .all{border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;padding:4px 10px;white-space:nowrap;cursor:pointer;background:transparent;border:1px solid rgba(244,241,234,.3);color:#F4F1EA}
+.hb .amtc{padding:0 8px 0 10px;font-size:12.5px;background:rgba(197,160,89,.18);border-color:rgba(197,160,89,.55);color:#E9D3A0}.hb .amtc select{padding:3px 12px 3px 3px}.hb .amtc select option{color:#1C1C18;background:#FAF9F6}
+.hb .tr{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(244,241,234,.14)}.hb .pl{position:absolute;left:0;bottom:0;height:3px;background:#C5A059;transition:width .25s}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hb{background:#1B4A3B}}
+:root[data-theme="dark"] .hb{background:#1B4A3B}
+.mz-h{margin-top:2px}
+/* pill rows (Lock in, Weak pages) */
+.lxa{display:flex;align-items:center;gap:8px;padding:7px 6px 7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.lxa .pgl{width:16px}
+.lxa .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px;font-weight:600;color:var(--ink)}
+.lxa .t span{font-weight:400;color:var(--muted)}
+.lxa.dn{background:var(--done-bg);border-color:var(--done-line)}
+.lxa .mvi{width:28px;height:32px}
+.pill{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--surface);height:42px;box-sizing:border-box;flex:none}
+.pill .pmn{width:30px;height:30px;border:0;background:none;color:var(--muted);font-size:19px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer}.pill .pmn:disabled{opacity:.35;cursor:default}
+.pill b{font-family:var(--f-body);font-weight:700;font-size:15px;min-width:38px;white-space:nowrap;text-align:center;color:var(--ink)}
+.pill b small{font-weight:500;font-size:12px;color:var(--muted)}
+.pill .ppl{width:36px;height:36px;border:0;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:21px;display:grid;place-items:center;padding:0;line-height:1;cursor:pointer}.pill .ppl:active{transform:scale(.93)}
+.pill.on{border-color:var(--done-line);background:transparent}.pill.on b,.pill.on b small{color:var(--done-ink)}
+.pill.on .ok{width:36px;height:36px;border-radius:50%;background:var(--ring);color:var(--tick-ink);display:grid;place-items:center;font-size:14px;font-weight:700}
 </style>
 
 <div class="wrap" id="app"></div>
