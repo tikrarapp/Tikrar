@@ -1204,7 +1204,7 @@ function stepSummary(){const st=S.settings;return st.steps.filter(z=>z.on).map(z
 function vConnection(){
   const s=status(),P=s.P,st=s.st,lg=s.lg,t=s.t;
   let h=stepHead(3,3,'Recent revision','','short');
-  if(!P.conn.length){h+=`<section class="card"><div class="empty">Nothing today.</div></section>`;return h}
+  if(!P.conn.length){h+=`<section class="card"><div class="empty">Nothing to recite today.</div></section>`;return h}
   const sorted=P.conn.slice().sort((a,b)=>Math.min(...a.pages)-Math.min(...b.pages));
   const groups=[];sorted.forEach(l=>{const sn=ownerSurah(Math.min(...l.pages),l.keys&&l.keys[0]);const g=groups[groups.length-1];if(g&&g.s===sn)g.ls.push(l);else groups.push({s:sn,ls:[l]})});
   const row=l=>{const on=!!lg.conn[l.n],po=partOpen(l),tg=P.tgt,day=Math.min(tg,ccBefore(l.n,lg)+1);return `<div class="li"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${range(l.pages)} recited">✓</button><div class="m"><b>${ql(Math.min(...l.pages),'Page '+(po?l.pages[0]:connLabel(l)),po?[1,l.lines[1]]:null)}</b><div>${po?'Lines 1–'+l.lines[1]+' · page not finished yet':`Day <span class="num">${day}</span> of ${tg}`}</div></div><span class="rowend">${mvIcon(Math.min(...l.pages),po?[1,l.lines[1]]:null)}${misBtn(l.pages)}</span></div>`};
