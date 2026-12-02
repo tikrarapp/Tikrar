@@ -670,6 +670,16 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .mis:not(.on){opacity:.4}.mis:not(.on):hover{opacity:1}
 .cc-t .m span .dy{font-size:13px}
 .cc-t .m .dy.last{color:var(--gold);font-weight:600}
+/* header card · spruce like the app icon */
+.tc{background:#144234;border-color:#144234;color:#F4F1EA}
+.tc-h h2{display:flex;align-items:center;gap:10px;color:#F4F1EA}
+.tc-n{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-family:var(--f-body);font-size:14px;font-weight:700;flex:none;background:#C5A059;color:#1A1405}.tc-n svg{width:15px;height:15px}
+.tc-w{color:#BFD3C9}.tc-b{background:rgba(244,241,234,.18)}.tc-b i{background:#C5A059}
+.tc-l{color:#BFD3C9}.tc-l span:first-child{color:#E2C98F}
+.tc .qbtn{background:transparent;border-color:rgba(244,241,234,.3);color:#F4F1EA}
+.tc .btn{background:transparent;border-color:rgba(244,241,234,.35);color:#F4F1EA}.tc .btn:hover{background:rgba(244,241,234,.08)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tc{background:#1B4A3B;border-color:#25594A}}
+:root[data-theme="dark"] .tc{background:#1B4A3B;border-color:#25594A}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1132,7 +1142,7 @@ function vMemorize(){
   return h;
 }
 function pgGlyph(ln,n,g){n=n||15;let r='';for(let i=1;i<=n;i++){const on=ln&&i>=ln[0]&&i<=ln[1];r+=`<rect x="3" y="${2+i*1.6}" width="12" height="0.9" rx=".45" class="${g===i?'g':on?'on':''}"/>`}return `<svg class="pgl" viewBox="0 0 18 ${n*1.6+5}" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="${n*1.6+3.8}" rx="2" class="fr"/>${r}</svg>`}
-function topCard(t,k,what,done,total,act,right){const f=total?Math.min(1,done/total):0;return `<section class="tc"><div class="tc-h"><h2>${t}</h2><button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button></div>${what||act?`<div class="tc-w"><span>${what||''}</span>${act||''}</div>`:''}${total?`<div class="tc-b"><i style="width:${Math.round(f*100)}%"></i></div><div class="tc-l"><span>${done} of ${total} done</span>${right?`<span>${right}</span>`:''}</div>`:right?`<div class="tc-l"><span></span><span>${right}</span></div>`:''}</section>`}
+function topCard(t,k,what,done,total,act,right){const f=total?Math.min(1,done/total):0;const N={recent:2,short:3,long:4}[k];return `<section class="tc"><div class="tc-h"><h2><span class="tc-n">${N||FLAGSVG}</span>${t}</h2><button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button></div>${what||act?`<div class="tc-w"><span>${what||''}</span>${act||''}</div>`:''}${total?`<div class="tc-b"><i style="width:${Math.round(f*100)}%"></i></div><div class="tc-l"><span>${done} of ${total} done</span>${right?`<span>${right}</span>`:''}</div>`:right?`<div class="tc-l"><span></span><span>${right}</span></div>`:''}</section>`}
 function pgsTxt(ps){return (ps.length>1?'Pages ':'Page ')+nwRange(ps)}
 function nwRange(ps){return range(ps).split(', ').map(x=>`<span class="nw">${x}</span>`).join(', ')}
 function vRecent(){
@@ -1318,7 +1328,7 @@ function vWeakP(){const W=wkItems(TODAY(),true),lad=weakLadder(),t=TODAY();
   if(tm.length)h+=`<div class="glabel"><span>Tomorrow</span></div><div class="lkg"><div class="tiles">${tm.map(x=>`<div class="li">${pgGlyph([1,PL(x.p)],PL(x.p))}<div class="m"><b>${ql(x.p,'Page '+x.p)}</b><div>${esc(surahOf(x.p))} · starts tomorrow</div></div><span class="rowend">${misBtn([x.p])}</span></div>`).join('')}</div></div>`;
   if(later.length)h+=`<p class="small muted" style="margin:0 4px">${later.length} more page${later.length>1?'s':''} queued for the next days.</p>`;
   return h+weakAddCard()}
-function stepBar(tab){const L=todaySteps(status()),me=L.find(x=>x.tab===tab);return `<div class="sbar2"><button class="back" data-act="tab" data-v="today">‹ Today</button>${me?`<div class="sx"><i class="sdash" aria-hidden="true">${L.map(x=>`<i class="${x===me?'on':x.st==='done'?'dn':''}"></i>`).join('')}</i><span>Step ${me.n} of ${L.length}</span></div>`:tab==='weak'?'<div class="sx"><span>Extra</span></div>':''}</div>`}
+function stepBar(tab){const L=todaySteps(status()),me=L.find(x=>x.tab===tab);return `<div class="sbar2"><button class="back" data-act="tab" data-v="today">‹ Today</button>${me?`<div class="sx"><i class="sdash" aria-hidden="true">${L.map(x=>`<i class="${x===me?'on':x.st==='done'?'dn':''}"></i>`).join('')}</i></div>`:tab==='weak'?'<div class="sx"><span>Extra</span></div>':''}</div>`}
 function demoRun(amt){DEMO=true;ui.sim=1;try{S=normalize({settings:{priorTo:34,ppd:amt}});S.setupSeen=1;ITEMS=null;const D=amt==='1'?14:18;TOFF=-D*864e5;
   const fin=()=>{const w=workTarget();if(!w.pages.length)return;for(const p of w.pages)for(const z of stepState(p,S.settings))setCount(pst(p),z.id,z.count);act('complete',{})};
   for(let d=0;d<D;d++){const s=status();s.rp.forEach(x=>{for(let i=0;i<x.target;i++)act('y',{k:x.key})});s.P.conn.forEach(l=>{if(!log().conn[l.n])act('conn',{n:String(l.n)})});if(s.rNeed&&!status().rDone)act('revFinish',{});
