@@ -557,13 +557,14 @@ function onPage(p){const out=[];SURAHS.forEach(([n,st],i)=>{if(st<=p&&SURAH_END[
 function PL(p){return p<=2?8:15}
 function surahName(n){return SURAHS[n-1][0]}
 let ITEMS=null,ITEM_BY_KEY=null,ITEMS_BY_PAGE=null;
-function seqItems(){if(ITEMS)return ITEMS;const out=[];
-  for(let i=SURAHS.length-1;i>=0;i--){const n=i+1,st=SURAHS[i][1],en=SURAH_END[i];
+function fwd(){return !!(S&&S.settings&&S.settings.seqDir==='baqarah')}
+function seqItems(){if(ITEMS&&ITEMS.fwd===fwd())return ITEMS;const out=[];const F=fwd();
+  for(let j=0;j<SURAHS.length;j++){const i=F?j:SURAHS.length-1-j;const n=i+1,st=SURAHS[i][1],en=SURAH_END[i];
     for(let p=st;p<=en;p++){const prev=out[out.length-1];const local=st===en;
       if(local&&prev&&prev.p===p&&prev.local){prev.ss.push(n);continue}
       out.push({p,ss:[n],local})}}
   out.forEach(it=>{it.k=it.p+'|'+it.ss.join(',')});
-  ITEMS=out;ITEM_BY_KEY={};ITEMS_BY_PAGE={};out.forEach((it,i)=>{it.i=i;ITEM_BY_KEY[it.k]=it;(ITEMS_BY_PAGE[it.p]=ITEMS_BY_PAGE[it.p]||[]).push(it)});return out}
+  out.fwd=F;ITEMS=out;ITEM_BY_KEY={};ITEMS_BY_PAGE={};out.forEach((it,i)=>{it.i=i;ITEM_BY_KEY[it.k]=it;(ITEMS_BY_PAGE[it.p]=ITEMS_BY_PAGE[it.p]||[]).push(it)});return out}
 function itemOf(p,k){seqItems();return (k&&ITEM_BY_KEY[k])||(ITEMS_BY_PAGE[p]||[])[0]||null}
 function itemShared(it){seqItems();return !!it&&(ITEMS_BY_PAGE[it.p]||[]).length>1}
 function itemName(it){return it.ss.length>2?surahName(it.ss[0])+' – '+surahName(it.ss[it.ss.length-1]):it.ss.map(surahName).join(', ')}
@@ -650,7 +651,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function surahBlock(n){return seqItems().filter(x=>x.ss.includes(n)).map(x=>x.p)}
 function surahItems(n){return seqItems().filter(x=>x.ss.includes(n))}
 function priorItems(){const out=new Set();const st=S.settings;
-  if(st.priorTo>=1){seqItems().forEach(x=>{if(Math.min(...x.ss)>=st.priorTo)out.add(x.k)});let n=st.priorTo-1;while(n>=1&&!surahItems(n).length)n--;if(n>=1)surahItems(n).slice(0,st.priorPart||0).forEach(x=>out.add(x.k))}
+  if(st.priorTo>=1){const F=fwd();seqItems().forEach(x=>{if(F?Math.max(...x.ss)<=st.priorTo:Math.min(...x.ss)>=st.priorTo)out.add(x.k)});let n=st.priorTo+(F?1:-1);while(n>=1&&n<=114&&!surahItems(n).length)n+=F?1:-1;if(n>=1&&n<=114)surahItems(n).slice(0,st.priorPart||0).forEach(x=>out.add(x.k))}
   (S.settings.prior||'').split(/[,\s]+/).forEach(t=>{const m=t.match(/^(\d+)(?:[-–](\d+))?$/);if(!m)return;let a=+m[1],b=m[2]?+m[2]:a;if(a>b)[a,b]=[b,a];for(let p=Math.max(1,a);p<=Math.min(TOTAL,b);p++)(ITEMS_BY_PAGE[p]||[]).forEach(x=>out.add(x.k))});
   return out}
 function priorSet(){seqItems();const s=new Set();priorItems().forEach(k=>s.add(ITEM_BY_KEY[k].p));return s}
@@ -1013,7 +1014,7 @@ function helpContent(k){const st=S.settings,d1=dayOneReps(),lad=pageLadder(),tgt
   if(k==='recentRm')return{t:'Lock in',b:`<p>Pages you strengthened come back for a few days, a little less each day.</p><h4>How to do it</h4><p>Recite each page from memory and tap the counter after every recitation without mistakes.</p>`+fd([].concat(rmLad().map((c,i)=>({t:i===0?'Next day':i===1?'Day after':'Day '+(i+1),s:c+'×',c:i===0?'hl':''}))).concat([{t:'Full revision',c:'end'}]))};
   return null}
 function helpSheet(){const h=ui.help&&helpContent(ui.help);if(!h)return '';return `<div id="help" data-act="helpClose"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(h.t)}" data-stop="1"><div class="sh-h"><h2>${h.t}</h2><button class="mini" data-act="helpClose" aria-label="Close">✕</button></div>${(t=>t?flowBox(t,1)+h.b.replace(/<div class="fd[\s\S]*$/,''):h.b)({new:'memorize',strength:'memorize',recent:'recent',recentRm:'recent',short:'connection',long:'revision'}[ui.help])}${h.tip?`<p class="tip">${h.tip}</p>`:''}</div></div>`}
-function stepCards(s){const all=todaySteps(s),fresh0=!memorizedSet().size,hid=fresh0?all.filter(x=>x.st==='empty'&&!x.emptyTxt):[],L=all.filter(x=>!hid.includes(x));
+function stepCards(s){const all=todaySteps(s),fresh0=!S.lessons.length,hid=[],L=all;if(fresh0)L.forEach(x=>{if(x.st==='empty'&&!x.emptyTxt)x.emptyTxt=x.tab==='recent'?'Starts the day after you memorize':x.tab==='connection'?'Starts after Lock in':x.tab==='revision'?'Starts after Recent revision':''});
   const li=(x,i,card)=>`<li class="${x.st==='done'?'done':x.now?'now':x.st} ${i&&L[i-1].st==='done'?'pd':''}"><span class="nd" aria-hidden="true">${x.st==='done'?'✓':x.n}</span>${card}</li>`;
   let h='<ol class="tl4">'+L.map((x,i)=>li(x,i,(()=>{
     if(x.st==='done'||x.st==='empty')return `<button class="pcard ${x.st}" data-act="tab" data-v="${x.tab}"><span class="pic">${sIcon(x.c)}</span><span class="pb"><b>${x.t}</b><span>${x.st==='done'?'Done':esc(x.emptyTxt||'Nothing today')}</span></span><span class="pgo" aria-hidden="true">›</span></button>`;
@@ -1026,7 +1027,7 @@ function stepsLeft(s){return todaySteps(s).filter(x=>x.st==='todo').length}
 function vToday(){
   const s=status(),st=s.st,pf=s.pf;
   let h='';
-  if(!S.lessons.length&&!S.setupSeen&&!(st.priorTo>0)&&!pf)h+=`<section class="card"><h2>Welcome</h2><p class="muted" style="margin:6px 0 0">You’ll start at An-Nas and work back toward Al-Baqarah. If you already know some surahs, tell the app first so they go into revision.</p><div class="row"><button class="btn pri" data-act="setupGo">I’ve memorized some already</button><button class="btn" data-act="setupSkip">Start from An-Nas</button></div></section>`;
+  if(!S.lessons.length&&!S.setupSeen&&!(st.priorTo>0)&&!pf)h+=`<section class="card"><h2>Welcome</h2><p class="muted" style="margin:6px 0 0">Where would you like to start? If you already know some surahs, tell the app first so they go into revision.</p><div class="row"><button class="btn pri" data-act="setupSkip" data-v="nas">Start from An-Nas</button><button class="btn pri" data-act="setupSkip" data-v="baqarah">Start from Al-Baqarah</button><button class="btn" data-act="setupGo">I’ve memorized some already</button></div></section>`;
   const waitCard=t=>`<div class="card" style="border-color:var(--gold);background:var(--gold-soft)"><b>${t}</b><div class="small" style="color:var(--ink)">You missed a day, so finish the late repetitions in step 2 first. You can turn this off in Settings → Daily plan → Catch up before new pages.</div></div>`;
   if(pf){if(s.locked&&pf.fresh&&pf.pages.length)h+=waitCard('New pages are waiting')}
   else if(s.locked&&!s.tp.done&&!s.paused)h+=waitCard('Today’s memorization is waiting');
@@ -1214,12 +1215,12 @@ function vProgress(){
   return h;
 }
 function priorFields(st){
-  const opts=['<option value="0">Nothing yet</option>'].concat(SURAHS.map((x,i)=>i+1).reverse().map(n=>`<option value="${n}" ${st.priorTo===n?'selected':''}>An-Nas → ${esc(SURAHS[n-1][0])}</option>`)).join('');
-  let nx=st.priorTo-1;while(nx>=1&&!surahBlock(nx).length)nx--;
-  const blk=st.priorTo>=2&&nx>=1?surahBlock(nx):[];
+  const F=fwd(),ns=SURAHS.map((x,i)=>i+1);const opts=['<option value="0">Nothing yet</option>'].concat((F?ns:ns.reverse()).map(n=>`<option value="${n}" ${st.priorTo===n?'selected':''}>${F?'Al-Fatiha':'An-Nas'} → ${esc(SURAHS[n-1][0])}</option>`)).join('');
+  let nx=st.priorTo+(F?1:-1);while(nx>=1&&nx<=114&&!surahBlock(nx).length)nx+=F?1:-1;
+  const blk=st.priorTo>=1&&nx>=1&&nx<=114?surahBlock(nx):[];
   const part=blk.length>1?`<div class="field"><div class="fl"><b>Plus pages of ${esc(SURAHS[nx-1][0])}</b><span>Counted from its start · ${blk.length} pages</span></div><input type="number" id="set-priorPart" data-set="priorPart" min="0" max="${blk.length-1}" value="${st.priorPart||0}" inputmode="numeric"></div>`:'';
   const tp=todaysPages();const np=tp.done?null:tp.pages[0];const nk=tp.keys&&tp.keys[0];
-  return `<div class="field full"><div class="fl"><b>Memorized so far</b><span>Counting from An-Nas</span></div><select id="set-priorTo" data-set="priorTo" style="width:100%">${opts}</select></div>
+  return `<div class="field"><div class="fl"><b>Order</b><span>Where you start</span></div><select id="set-seqDir" data-set="seqDir"><option value="nas" ${F?'':'selected'}>An-Nas → Al-Baqarah</option><option value="baqarah" ${F?'selected':''}>Al-Baqarah → An-Nas</option></select></div><div class="field full"><div class="fl"><b>Memorized so far</b><span>Counting from ${F?'Al-Fatiha':'An-Nas'}</span></div><select id="set-priorTo" data-set="priorTo" style="width:100%">${opts}</select></div>
    ${part}
    ${np?`<p class="small muted" style="margin:2px 0 4px">Next new page: p. ${np} · ${esc(surahProgress(np,nk))}</p>`:''}`;
 }
@@ -1231,7 +1232,7 @@ function vSettings(){
   const card=(t,body)=>`<section class="card">${t?`<div class="card-h"><h2>${t}</h2></div>`:''}${body}</section>`;
   const reps=(st.steps.find(z=>z.id==='reps'&&z.on)||{}).count||0,lad=st.ladder||[10,5];
   const ladTxt=a=>a.map(c=>c+'×').join(', ');
-  if(sec==='start')return head('Already memorized','Surahs you knew before using the app. They go straight into Full revision, and memorization continues after them.')+card('',priorFields(st));
+  if(sec==='start')return head('Starting point','Surahs you knew before using the app. They go straight into Full revision, and memorization continues after them.')+card('',priorFields(st));
   if(sec==='plan'){const pz=!!(S.pause&&S.pause.on);return head('Daily plan')+card('',`
    <div class="field"><div class="fl"><b>How much to memorize a day</b><span>${(m=>m>=12?'About '+Math.floor(m/12)+' yr'+(m%12?' '+(m%12)+' mo':''):'About '+m+' months')(Math.round(604/amtPages(st.ppd)/30.4))} for the whole Quran</span></div><select id="set-ppd" data-set="ppd">${AMTS.map(k=>`<option value="${k}" ${normAmt(st.ppd)===k?'selected':''}>${amtLabel(k)}${k==='1'?' (15 lines)':''}</option>`).join('')}</select></div>
    <div class="field"><div class="fl"><b>New day starts at</b><span>Anything you do before this counts for the day before</span></div><select id="set-dayStart" data-set="dayStart">${[0,1,2,3,4,5,6].map(h=>`<option value="${h}" ${dayStartH()===h?'selected':''}>${h===0?'Midnight':h+':00 am'}</option>`).join('')}</select></div>`)
@@ -1262,14 +1263,14 @@ function vSettings(){
   // menu
   const item=(k,t,sub,act)=>`<button class="mrow" data-act="${act||'sset'}" data-v="${k==='weakadd'?'weak':k}"><span><b>${t}</b><span>${sub}</span></span><span class="chev">›</span></button>`;
   const grp=(t,rows)=>`<div class="mgrp">${t?`<div class="mgt">${t}</div>`:''}<div class="mlist">${rows}</div></div>`;
-  const prior=st.priorTo>0?'An-Nas → '+surahName(st.priorTo):'Nothing yet';
+  const prior=(fwd()?'From Al-Baqarah · ':'From An-Nas · ')+(st.priorTo>0?(fwd()?'Al-Fatiha':'An-Nas')+' → '+surahName(st.priorTo):'nothing memorized yet');
   const thName={light:'Light',dark:'Dark'}[st.theme]||'Match my phone';
   return `<h2 style="font-size:22px">Settings</h2>`
    +grp('Memorization',
       item('plan','Daily plan',(S.pause&&S.pause.on?'Paused · ':'')+amtLabel(st.ppd)+' a day')
      +item('steps','Steps for a new page',esc(stepSummary()))
      +item('reps','Repetitions',INT_N[intKey()]+' · '+intVals().join(' · '))
-     +item('start','Already memorized',esc(prior)))
+     +item('start','Starting point',esc(prior)))
    +grp('Revision',
       item('conn','Recent and full revision','Recent '+(st.connTarget|0)+' days · full '+revPpd()+' pages a day')
      +item('weakadd','Weak pages','Flag pages or a whole surah','tab'))
@@ -1385,7 +1386,7 @@ case 'rmToggle':{const r=RM();if(!r.on){r.on=true;r.since=t;if(!r.cycle)r.cycle=
     case 'mvReveal':case 'mvTap':if(ui.mv&&ui.mv.test&&ui.mv.shown<(ui.mv.total||0)){ui.mv.shown++;mvRender()}return;
     case 'mvHide':if(ui.mv){ui.mv.shown=0;mvRender()}return;
     case 'setupGo':S.setupSeen=1;ui.tab='settings';ui.sset='start';save();render();window.scrollTo(0,0);return;
-    case 'setupSkip':S.setupSeen=1;break;
+    case 'setupSkip':S.setupSeen=1;if(d.v==='baqarah'){S.settings.seqDir='baqarah';ITEMS=null;if(!(S.settings.priorTo>0))S.settings.priorTo=1}else{S.settings.seqDir='nas';ITEMS=null}break;
     case 'intSet':{const k=d.v;if(k==='custom')S.settings.intensity='custom';else{S.settings.intensity=k;setInt(INT[k])}break}
     case 'pauseTog':{if(S.pause&&S.pause.on)S.pause={on:false};else S.pause={on:true,since:t};ui.aheadMem=false;break}
     case 'rangeTog':ui.rangeOpen=!ui.rangeOpen;changed=false;return;
@@ -1473,6 +1474,7 @@ document.addEventListener('change',e=>{
   if(k==='prior')st.prior=el.value.trim();
   else if(k==='mvTheme')st.mvTheme=['light','dark'].includes(el.value)?el.value:'auto';
   else if(k==='theme'){st.theme=['light','dark'].includes(el.value)?el.value:'auto';applyTheme()}
+  else if(k==='seqDir'){const nv=el.value==='baqarah'?'baqarah':'nas';if(nv!==(st.seqDir||'nas')){const ps=[...priorSet()].sort((x,y)=>x-y),rg=[];ps.forEach(q=>{const r=rg[rg.length-1];if(r&&r[1]===q-1)r[1]=q;else rg.push([q,q])});st.prior=rg.map(r=>r[0]===r[1]?''+r[0]:r[0]+'-'+r[1]).join(', ');st.priorTo=0;st.priorPart=0;st.seqDir=nv;ITEMS=null;if(nv==='baqarah'&&!priorSet().has(1)&&!S.lessons.length)st.priorTo=1}}
   else if(k==='order')st.order=['surah','forward','backward'].includes(el.value)?el.value:'surah';
   else{if(k==='priorTo')st.priorPart=0;
   const lim={partReps:[1,100],partKeep:[0,100],revPpd:[5,200],dayStart:[0,6],joinReps:[0,200],weakClear:[1,60],weakL1:[1,200],weakL2:[1,200],weakL3:[1,200],priorConn:[0,604],priorTo:[0,114],priorPart:[0,300],ppd:[1,5],listen:[1,10],rec:[1,10],reps:[1,200],yreps:[1,50],connTarget:[1,60],cycle:[1,60]}[k];let v=parseInt(el.value,10);if(isNaN(v))v=DEF[k];v=Math.max(lim[0],Math.min(lim[1],v));if(k==='priorConn')v=Math.min(v,priorSet().size);st[k]=v}
