@@ -170,7 +170,7 @@ function connLabel(l){if(!completesPage(l))return lessonLabel(l);const it=lesson
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=59;
+const APPV=60;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -192,7 +192,7 @@ function mvCtxInfo(c){if(!c)return null;const [ty,a,b]=String(c).split(':');try{
   }catch(e){}return null}
 function mvCnt(){const el=document.getElementById('mv-cnt');if(!el||!ui.mv)return;const c=mvCtxInfo(ui.mv.ctx);if(!c){el.hidden=true;el.innerHTML='';return}el.hidden=false;
   const r=17,C=2*Math.PI*r,f=Math.min(1,c.n/Math.max(1,c.t));
-  el.className='mv-cnt';el.innerHTML=`<span class="mv-ring" aria-hidden="true"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="${r}"/><circle class="fg" cx="20" cy="20" r="${r}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}"/></svg><b class="num">${c.done?'✓':c.n}</b></span><span class="mv-cl"><b>${esc(c.label)}</b><span class="num">${c.n} of ${c.t}</span></span><button class="btn" data-act="mvMinus" ${c.n>0?'':'disabled'}>Undo</button><button class="btn pri" data-act="mvPlus" ${c.done?'disabled':''}>+1</button>`}
+  el.className='mv-cnt2';el.innerHTML=`<button class="mvu" data-act="mvMinus" ${c.n>0?'':'disabled'} aria-label="Undo">↶</button><button class="mvt ${c.done?'dn':''}" data-act="mvPlus" ${c.done?'disabled':''} aria-label="Add one, ${c.n} of ${c.t}"><span class="num"><b>${c.done?'✓ ':''}${c.n}</b> / ${c.t}</span><i style="width:${Math.round(f*100)}%"></i></button>`}
 function mvOpen(p,ln,ctx){ui.mv={p,orig:p,ln:ln||null,focus:!!ln,test:false,shown:0,ctx:ctx||null};document.documentElement.style.overflow='hidden';mvRender()}
 function mvClose(){ui.mv=null;document.documentElement.style.overflow='';const el=document.getElementById('mv');if(el){el.hidden=true;el.innerHTML=''}}
 function mvRange(m){return m.p===m.orig&&m.ln&&m.focus?m.ln:null}
@@ -203,7 +203,7 @@ function mvEl(){let el=document.getElementById('mv');if(!el){el=document.createE
 function mvGo(dir){const m=ui.mv;if(!m)return;const np=m.p+dir;if(np<1||np>TOTAL)return;m.p=np;m.test=false;m.shown=0;mvRender()}
 async function mvRender(){const m=ui.mv;if(!m)return;const el=mvEl();el.hidden=false;const p=m.p,rg=mvRange(m);
   el.innerHTML=`<div class="mv-top"><button class="mv-x" data-act="mvClose" aria-label="Close">✕</button><div class="tt"><b>Page ${p}</b><span>${esc(pageMeta(p))}</span></div><button class="mv-z" data-act="mvZoom" aria-label="Text size">${mvZ()===1?'A+':Math.round(mvZ()*100)+'%'}</button></div>
-   <div class="mv-body" data-act="mvTap"><div class="mv-page" id="mv-page"><div class="mv-msg">Loading page ${p}…</div></div><p class="mv-credit">Mushaf al-Madinah · King Fahd Glorious Quran Printing Complex</p></div>
+   <div class="mv-body" data-act="mvTap"><div class="mv-page" id="mv-page"><div class="mv-msg">Loading page ${p}…</div></div></div>
    <div id="mv-cnt" hidden></div>
    <div class="mv-bar"><button class="btn" data-act="mvGo" data-dir="1" ${p>=TOTAL?'disabled':''} aria-label="Next page">‹ ${p<TOTAL?p+1:''}</button>
    ${m.p===m.orig&&m.ln?`<button class="btn ${m.focus?'pri':''}" data-act="mvFocus">${m.focus?linesTxt(m.ln).replace(/^l/,'L'):'Full page'}</button>`:''}
@@ -230,7 +230,7 @@ function mvFit(){const box=document.getElementById('mv-page');if(!box)return;con
   const lw=Math.min(W,ref*fs/base*1.01);
   box.querySelectorAll('.mv-ln').forEach(l=>{l.style.width=lw+'px';l.style.marginInline='auto'});
   ls.forEach((l,k)=>{const nat=ws[k]*fs/base;l.style.transform='';l.style.transformOrigin='';
-    if(center||ws[k]<ref*0.8)l.classList.add('c')});
+    if(center||ws[k]<ref*0.45)l.classList.add('c')});
   box.querySelectorAll('.mv-ln').forEach(l=>l.style.height=(fs*1.85)+'px');const bd=box.parentElement;if(bd&&z>1&&!bd.dataset.z){bd.dataset.z=1;bd.scrollLeft=bd.scrollWidth}}
 
 /* ---------- Strengthening Mode ---------- */
@@ -770,7 +770,9 @@ function render(){
   const s=status();
   const pips={today:!s.allDone,memorize:s.newState==='todo',recent:!s.yDone,connection:s.cDone<s.cTotal,revision:!s.rDone,progress:false};
   const tabs=rmOn()?[['today','Today'],['memorize','Strengthening'],['recent','Recent'],['revision','Long']]:[['today','Today'],['memorize','Memorize'],['recent','Recent'],['connection','Short'],['revision','Long']];const TC={memorize:1,recent:2,connection:3,revision:4};
-  document.getElementById('nav').hidden=true;if(0)document.getElementById('nav').innerHTML=`<div class="in">${tabs.map(([k,l])=>`<button class="${ui.tab===k?'on':''} ${TC[k]?'st'+(rmOn()&&k==='revision'?4:TC[k]):''}" data-act="tab" data-v="${k}" aria-current="${ui.tab===k?'page':'false'}"><span class="ico">${IC[k]}</span>${l}<span class="pip ${pips[k]&&k!=='today'?'todo':''}"></span></button>`).join('')}</div>`;
+  {const nv=document.getElementById('nav'),L=todaySteps(s),T=[['today','Today','<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>']].concat(L.map(x=>[x.tab,{memorize:rmOn()?'Strengthen':'Memorize',recent:'Lock in',connection:'Recent',revision:'Full'}[x.tab],sIcon(x.c),x.st]));nv.hidden=false;
+    nv.innerHTML=`<div class="in" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k,l,ic,stt])=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-v="${k}" aria-current="${ui.tab===k?'page':'false'}"><span class="ico">${ic}${stt==='done'?'<span class="nck">✓</span>':''}</span>${l}</button>`).join('')}</div>`}
+  if(0)document.getElementById('nav').innerHTML=`<div class="in">${tabs.map(([k,l])=>`<button class="${ui.tab===k?'on':''} ${TC[k]?'st'+(rmOn()&&k==='revision'?4:TC[k]):''}" data-act="tab" data-v="${k}" aria-current="${ui.tab===k?'page':'false'}"><span class="ico">${IC[k]}</span>${l}<span class="pip ${pips[k]&&k!=='today'?'todo':''}"></span></button>`).join('')}</div>`;
   pushWidget();
 }
 

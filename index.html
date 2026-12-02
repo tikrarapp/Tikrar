@@ -554,6 +554,19 @@ nav button .pip.todo{background:var(--gold)}
 .intopt.on{border:2px solid var(--green);background:var(--green-soft)}
 .intc{display:flex;flex-direction:column;gap:8px;margin-top:12px}.intc label{display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .wadd{display:flex;gap:8px;flex-wrap:wrap}.wadd select:first-child{flex:1;min-width:0}
+
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+.nxbar:not(:empty){bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+nav button .ico svg{width:20px;height:20px}
+nav .nck{position:absolute;right:-7px;top:-4px;width:13px;height:13px;border-radius:50%;background:var(--tick);color:var(--tick-ink);font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.mv-cnt2{display:flex;gap:8px;align-items:stretch;margin:0 12px 8px}
+.mv-cnt2 .mvu{width:52px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:20px;cursor:pointer}
+.mv-cnt2 .mvu[disabled]{opacity:.4}
+.mv-cnt2 .mvt{flex:1;height:56px;border:0;border-radius:12px;background:var(--green);color:var(--green-ink);font:inherit;font-size:17px;cursor:pointer;position:relative;overflow:hidden}
+.mv-cnt2 .mvt b{font-family:var(--f-display);font-weight:500;font-size:26px}
+.mv-cnt2 .mvt i{position:absolute;left:0;bottom:0;height:4px;background:var(--gold)}
+.mv-cnt2 .mvt.dn{background:var(--done-bg);color:var(--done-ink)}
+#mv-cnt[hidden]{display:none}
 </style>
 
 <div class="wrap" id="app"></div>
