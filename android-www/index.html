@@ -668,6 +668,19 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .jz button.no:not(.on){opacity:.45}
 /* tighter counter */
 .mz-pm{margin-top:14px;gap:20px}.mz-pm .pm.mn{width:40px;height:40px;font-size:22px}.mz-pm .pm.pl{width:52px;height:52px;font-size:28px;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ring)}
+/* steps 2-4 share one frame */
+.tc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px}
+.tc-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.tc-h h2{font-family:var(--f-display);font-weight:500;font-size:26px;line-height:1.15}.tc-h .qbtn{margin:0}
+.tc-w{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:14px;color:var(--muted)}
+.tc-b{height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:10px}.tc-b i{display:block;height:100%;background:var(--ring);border-radius:3px;transition:width .25s}
+.tc-l{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.tc-l span:first-child{color:var(--done-ink);font-weight:600}
+.glabel+.lkg,.glabel+.tiles{margin-top:-6px}
+.tiles .li:has(.cb.on){opacity:1;background:var(--done-bg);border-color:var(--done-line)}
+.pg-r:has(.cb.on){opacity:1;background:var(--done-bg)}.pg.dn{background:var(--done-bg)}.pg.dn .pg-r{border-color:var(--done-line)}
+.mis:not(.on){opacity:.4}.mis:not(.on):hover{opacity:1}
+.cc-t .m span .dy{font-size:13px}
+.cc-t .m .dy.last{color:var(--gold);font-weight:600}
 </style>
 
 <div class="wrap" id="app"></div>
