@@ -1422,7 +1422,7 @@ case 'undoYes':{const L=S.lessons.pop();if(L)delete S.cc[L.n]}ui.confirmUndo=fal
   if(changed){refreshDone();save()}
   // finishing the last step saves the page; ticking the last page finishes the part
   if(['inc','tog','dot'].includes(a)){const w=workTarget();if(!w.done&&w.pages.length&&w.pages.every(pageReady)){const sx=status();if(!(sx.locked||(w.ahead&&!sx.yDone))){const what=w.lines?linesTxt(w.lines).replace(/^l/,'L')+' of p. '+w.pages[0]:'Page '+range(w.pages);act('complete',{});ui.lastDone=S.lessons.reduce((m,l)=>l.at&&(!m||l.at>m.at)?l:m,null);toast(what+' memorized','undoDone');return}}}
-  if(a==='revChk'||a==='revAll'){const P=plan(),cov=status().cov;if(!P.rDone&&P.portion.length&&P.portion.every(q=>S.revTicks[q]||cov.has(q))){const lb='Part '+P.partNo+' of '+P.nParts;act('revFinish',{});toast(lb+' done','revUndo');return}
+  if(a==='revChk'||a==='revAll'){const P=plan();if(!P.rDone&&P.portion.length&&P.portion.every(q=>S.revTicks[q])){const lb='Part '+P.partNo+' of '+P.nParts;act('revFinish',{});toast(lb+' done','revUndo');return}
     if(P.rDone&&ui.ahead&&P.ahead.length&&P.ahead.every(q=>S.revTicks[q])){const lb='Part '+P.partNo+' of '+P.nParts;act('revAheadFinish',{});toast(lb+' done','revUndo');return}}
   render();
 }
