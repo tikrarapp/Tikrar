@@ -56,7 +56,7 @@
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px calc(96px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px calc(56px + env(safe-area-inset-bottom,0px))}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 a{color:var(--green)}
@@ -404,7 +404,7 @@ nav button.on{color:var(--green);font-weight:600}
 
 .wadd{display:flex;gap:8px;flex-wrap:wrap}.wadd select:first-child{flex:1;min-width:0}
 
-.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+.wrap{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
 .nxbar:not(:empty){bottom:calc(58px + env(safe-area-inset-bottom,0px))}
 nav button .ico svg{width:20px;height:20px}
 nav .nck{position:absolute;right:-7px;top:-4px;width:13px;height:13px;border-radius:50%;background:var(--tick);color:var(--tick-ink);font-size:8px;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -717,6 +717,28 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .pill .ppl{width:36px;height:36px;border:0;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-size:21px;display:grid;place-items:center;padding:0;line-height:1;cursor:pointer}.pill .ppl:active{transform:scale(.93)}
 .pill.on{border-color:var(--done-line);background:transparent}.pill.on b,.pill.on b small{color:var(--done-ink)}
 .pill.on .ok{width:36px;height:36px;border-radius:50%;background:var(--ring);color:var(--tick-ink);display:grid;place-items:center;font-size:14px;font-weight:700}
+/* ring hero header */
+.xh{position:relative;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 6px 18px -10px rgba(60,45,10,.22);display:grid;grid-template-columns:72px 1fr;column-gap:14px;row-gap:10px}
+.xh h2{margin:0;font-family:var(--f-display);font-weight:500;line-height:1.05;color:var(--ink);white-space:nowrap;font-size:27px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.xh .ins{margin:-6px 0 0;text-wrap:balance;font-size:13px;line-height:1.38;color:var(--muted)}
+.xh .qbtn{margin:0;width:28px;height:28px;font-size:13px;background:transparent;flex:none}
+.xh .all{border-radius:999px;font:inherit;font-size:12.5px;font-weight:600;padding:4px 11px;white-space:nowrap;cursor:pointer;background:var(--surface);border:1px solid var(--done-line);color:var(--done-ink)}
+.xh .amtc{padding:0 8px 0 10px;font-size:12.5px;margin:0}.xh .amtc select{padding:3px 12px 3px 3px}
+.xh .ct{font-size:13px;color:var(--muted);white-space:nowrap}.xh .ct b{color:var(--ink);font-weight:700}
+.xh .rg{grid-row:1/3;width:72px;height:72px;position:relative;display:grid;place-items:center;align-self:start}
+.xh .rg svg.r{position:absolute;inset:0;transform:rotate(-90deg)}
+.xh .rg b{font-family:var(--f-display);font-weight:500;font-size:34px;color:var(--done-ink);line-height:1}
+.xh .rg b svg{width:24px;height:24px;display:block}
+.xh .hd{display:flex;align-items:center;gap:8px;min-height:30px;min-width:0}
+.xh .ft{grid-column:1/3;display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.xh .ft .sp{flex:1}
+.xh.mz{grid-template-columns:56px 1fr;row-gap:8px;padding:10px 12px}
+.xh.mz .rg{width:56px;height:56px}.xh.mz .rg b{font-size:26px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .xh{box-shadow:none}}
+:root[data-theme="dark"] .xh{box-shadow:none}
+.xh+.mz-h{margin-top:4px}
+.xh.mz{padding:8px 12px}.xh.mz .ins{margin-top:-8px}.xh+.mz-h{margin-top:2px}.mz-c{margin-top:10px}.mz-mv{margin-top:6px}
+.stack:has(>.xh.mz){gap:8px}
 </style>
 
 <div class="wrap" id="app"></div>
