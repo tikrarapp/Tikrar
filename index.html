@@ -547,6 +547,13 @@ nav button .pip.todo{background:var(--gold)}
 .rmrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--ac);border-radius:10px;background:var(--surface)}.rmrow b{flex:1}
 #help .flow{background:var(--help-node);margin:4px 0 6px}#help .fl-t{color:var(--help-muted)}#help .fl-m b,#help .fl-b>b,#help .fl-b li{color:var(--help-ink)}#help .fl-m span{color:var(--help-muted)}#help .fl-i.on{background:transparent;box-shadow:inset 0 0 0 1px var(--help-line)}
 #help .fl-n{background:transparent;border-color:var(--help-muted);color:var(--help-ink)}#help .fl-i.on .fl-n{background:var(--help-ink);color:var(--help-bg);border-color:var(--help-ink)}#help .fl-b li::before{background:var(--help-ink)}#help .fl-b li.end::before{background:none;border-color:var(--help-ink)}#help .fl-i::after,#help .fl-b li::after{background:var(--help-muted)}
+
+.ints{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.intopt{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.intopt b{font-family:var(--f-display);font-weight:500;font-size:18px}.intopt span{font-size:13px;color:var(--muted)}
+.intopt.on{border:2px solid var(--green);background:var(--green-soft)}
+.intc{display:flex;flex-direction:column;gap:8px;margin-top:12px}.intc label{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.wadd{display:flex;gap:8px;flex-wrap:wrap}.wadd select:first-child{flex:1;min-width:0}
 </style>
 
 <div class="wrap" id="app"></div>
