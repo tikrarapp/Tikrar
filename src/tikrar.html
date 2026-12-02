@@ -728,6 +728,8 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .xh+.mz-h{margin-top:4px}
 .xh.mz{padding:8px 12px}.xh.mz .ins{margin-top:-8px}.xh+.mz-h{margin-top:2px}.mz-c{margin-top:10px}.mz-mv{margin-top:6px}
 .stack:has(>.xh.mz){gap:8px}
+.xh h2{font-size:clamp(21px,6.6vw,27px);overflow:visible;text-overflow:clip}
+.mz-mv{gap:8px;align-items:center;flex-wrap:wrap}.mz-mv .amtc{margin:0}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1388,10 +1390,10 @@ function mzHead(w,st,amt){const p0=w.pages[0];const names=[...new Set(w.pages.ma
   const cells=[[w.pages.length>1?'Pages':'Page',range(w.pages)]];if(w.pages.length===1)cells.push(['Lines',w.lines?(w.lines[0]===w.lines[1]?''+w.lines[0]:w.lines[0]+'–'+w.lines[1]):'1–'+PL(p0)]);cells.push(['Juz',[...new Set(w.pages.map(juzOf))].join('–')]);
   const it=w.pages.length===1?itemOf(p0,w.keys&&w.keys[0]):null;const per=amt?dayPpd(w.date):null;
   const z0=stepState(p0,st),zc=z0.reduce((a,z)=>a+z.val,0),zt=z0.reduce((a,z)=>a+z.count,0);
-  return `<section class="xh mz">${heroRing(1,amt?(zt?zc/zt:0):1)}<div class="hd"><h2>Memorize</h2>${amt?`<label class="amtc"><select id="day-amt" aria-label="Amount for ${w.ahead?esc(dayName(w.date)):'today'}">${AMTS.map(k=>`<option value="${k}" ${per===k?'selected':''}>${amtLabel(k)}${k===normAmt(st.ppd)?'':''}</option>`).join('')}</select><i aria-hidden="true">▾</i></label>`:''}<button class="qbtn" data-act="help" data-v="new" aria-label="How Memorize works">?</button></div><p class="ins">${stepIns('new')}</p></section>
+  return `<section class="xh mz">${heroRing(1,amt?(zt?zc/zt:0):1)}<div class="hd"><h2>Memorize</h2><button class="qbtn" data-act="help" data-v="new" aria-label="How Memorize works">?</button></div><p class="ins">${stepIns('new')}</p></section>
   <div class="mz-h"><h2>${esc(names.join(' – '))}</h2>${names.length===1&&SURAH_AR[sn-1]?`<div class="ar" lang="ar" dir="rtl">${SURAH_AR[sn-1]}</div>`:''}</div>
   <div class="mz-meta">${cells.map(c=>`<div><span>${c[0]}</span><b class="num">${c[1]}</b></div>`).join('')}</div>${it&&itemShared(it)?`<p class="mz-note">Only the ${esc(itemName(it))} part of this page.</p>`:''}
-  <div class="mz-mv">${mvBtn(p0,w.lines,'inc:'+p0+':reps')}</div>`}
+  <div class="mz-mv">${amt?`<label class="amtc"><select id="day-amt" aria-label="Amount for ${w.ahead?esc(dayName(w.date)):'today'}">${AMTS.map(k=>`<option value="${k}" ${per===k?'selected':''}>${amtLabel(k)}${k===normAmt(st.ppd)?' (usual)':''}</option>`).join('')}</select><i aria-hidden="true">▾</i></label>`:''}${mvBtn(p0,w.lines,'inc:'+p0+':reps')}</div>`}
 function bigRing(v,c,plus,sm){const r=54,C=2*Math.PI*r,f=Math.min(1,v/Math.max(1,c)),dn=v>=c;
   return `<button class="bring ${dn?'dn':''} ${sm?'sm':''}" ${plus} ${dn?'disabled':''} aria-label="Add one, ${v} of ${c}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="${r}"/><circle class="fg" cx="60" cy="60" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}"/></svg><span class="c"><b class="num">${v}</b><span>${dn?'Done ✓':'of '+c}</span></span></button>`}
 function mzCounter(p,st,multi){const ss=stepState(p,st);if(!ss.length)return '<div class="empty">No steps yet. Add some in Settings → Memorize.</div>';
