@@ -596,8 +596,14 @@ function normalize(o){const f=fresh();if(!o||typeof o!=='object')return f;const 
   if(!o.steps2){s.steps2=1;s.settings.steps=STEP_DEF.map(x=>({...x}));s.settings.priorConn=0}
   if(!s.fixYq){s.fixYq=1;const lim=fromKey(dk());lim.setDate(lim.getDate()-7);const lk=dk(lim);s.lessons.forEach(l=>{if(!l.yDate&&l.date<lk)l.yDate=l.date});const tg=s.logs[dk()];if(tg&&tg.y){const pr=s.lessons.filter(l=>l.date<dk()&&!l.yDate);if(pr.length){tg.yc=tg.yc||{};tg.yc[pr[pr.length-1].n]=tg.y}}}
   if(!s.fix3am&&s.lessons.length){s.fix3am=1;const last=s.lessons[s.lessons.length-1];const td=dk();if(last&&!last.at&&last.date===td){const y=fromKey(td);y.setDate(y.getDate()-1);const yk=dk(y);if(!s.lessons.some(l=>l.date===yk)){last.date=yk;s.updated=Date.now()}}}else if(!s.fix3am)s.fix3am=1;s.lessons.forEach(l=>{if(l.half){l.lines=l.half===1?[1,8]:[9,15];delete l.half}});Object.keys(s.pp||{}).forEach(k=>{const m=k.match(/^(\d+)h([12])$/);if(m){s.pp[m[1]+'L'+(m[2]==='1'?1:9)]=s.pp[k];delete s.pp[k]}});Object.values(s.logs||{}).forEach(g=>{if(g&&g.ppd!=null)g.ppd=normAmt(g.ppd)});if(!s.revLog||typeof s.revLog!=='object')s.revLog={};if(!s.revExtra||typeof s.revExtra!=='object')s.revExtra={};{const td=dk();Object.keys(s.revLog).filter(k=>k>td).sort().forEach(k=>{(s.revExtra[td]=s.revExtra[td]||[]).push(s.revLog[k]);delete s.revLog[k]});(s.revStack||[]).forEach(e=>{if(e.date>td){e.date=td;e.extra=true}})}if(!Array.isArray(s.revStack))s.revStack=[];{const tg=s.logs&&s.logs[dk()];if(tg&&tg.revDone&&tg.revPortion&&!s.revLog[dk()]){s.revLog[dk()]=tg.revPortion;s.revStack.push({date:dk(),prev:tg.revPrev||0})}}if(!Array.isArray(s.recovered))s.recovered=[];if(!o.wk20){s.settings.weakClear=20;s.wk20=1}if(!o.wkLv){s.wkLv=1;s.settings.weakL2=s.settings.weakClear||20;Object.keys(s.wk||{}).forEach(k=>{if(!s.wk[k].level)s.wk[k].level=2})}Object.keys(s.weak).forEach(k=>{if(s.weak[k]&&!s.wk[k])s.wk[k]={since:dk(),reviews:0,clean:0,mistakes:0,last:null,note:''}});s.weak={};Object.keys(s.wk).forEach(k=>s.weak[k]=1);if(!o.pp){const tl=s.logs[dk()];if(tl&&tl.pages)Object.keys(tl.pages).forEach(k=>{s.pp[k]=tl.pages[k]})}s.settings.order='surah';s.settings.startPage=TOTAL;if(!Array.isArray(s.settings.rest))s.settings.rest=[];if(!Array.isArray(s.settings.steps))s.settings.steps=STEP_DEF.map(x=>({...x}));s.settings.steps=s.settings.steps.filter(x=>x&&x.id&&(STEP_NAMES[x.id]||x.custom));STEP_DEF.forEach(d=>{if(!s.settings.steps.some(x=>x.id===d.id))s.settings.steps.push({...d,on:false})});s.settings.steps.forEach(z=>{if(!(z.count>=1))z.count=z.id==='listen'?(o.settings&&o.settings.listen)||3:z.id==='rec'?(o.settings&&o.settings.rec)||3:z.id==='reps'?(o.settings&&o.settings.reps)||40:1});s.settings.ppd=normAmt(s.settings.ppd);return s}
-let S=fresh();
-try{const raw=localStorage.getItem(LS);if(raw)S=normalize(JSON.parse(raw))}catch(e){}
+const AMTS=['1L','2L','3L','4L','5L','6L','7L','8L','9L','10L','11L','12L','13L','14L','1','2','3'];
+let S=fresh();let LOAD_FAIL=false;
+(function(){let raw=null;try{raw=localStorage.getItem(LS)}catch(e){}
+  if(!raw)return;
+  try{const o=JSON.parse(raw);S=normalize(o);try{if((o.lessons||[]).length||(o.settings&&o.settings.priorTo))localStorage.setItem(LS+'-bak',raw)}catch(e){}}
+  catch(e){LOAD_FAIL=true;try{localStorage.setItem(LS+'-rescue',raw)}catch(_){}}
+  if(LOAD_FAIL){try{const b=localStorage.getItem(LS+'-bak');if(b)S=normalize(JSON.parse(b))}catch(e){}}
+})();
 const ui={info:{},openStep:{},tab:'today',confirmReset:false,confirmUndo:false,sync:'device'};
 
 function dayStartH(){const v=S&&S.settings?S.settings.dayStart:3;return v>=0&&v<=6?v:3}
@@ -606,7 +612,6 @@ function dk(d=appNow()){const z=n=>String(n).padStart(2,'0');return d.getFullYea
 const TODAY=()=>dk();
 function fromKey(k){return new Date(k+'T12:00:00')}
 function isRest(k){return false}
-const AMTS=['1L','2L','3L','4L','5L','6L','7L','8L','9L','10L','11L','12L','13L','14L','1','2','3'];
 function normAmt(v){if(v===0.5||v==='0.5'||v==='half')return'8L';v=String(v);if(v==='15L')return'1';return AMTS.includes(v)?v:'1'}
 function amtPages(k){return /L$/.test(k)?parseInt(k)/15:k==='half'?0.5:parseInt(k)}
 function amtLabel(k){return /L$/.test(k)?(parseInt(k)===1?'1 line':parseInt(k)+' lines'):k==='half'?'½ page':(k==='1'?'1 page':k+' pages')}
@@ -896,6 +901,7 @@ function save(){
   // keep only ~70 days of detailed logs
   const cut=appNow();cut.setDate(cut.getDate()-70);const ck=dk(cut);
   Object.keys(S.logs).forEach(k=>{if(k<ck)delete S.logs[k]});Object.keys(S.revLog).forEach(k=>{if(k<ck)delete S.revLog[k]});Object.keys(S.revExtra).forEach(k=>{if(k<ck)delete S.revExtra[k]});if(S.revStack.length>40)S.revStack=S.revStack.slice(-40);
+  if(LOAD_FAIL&&!S.lessons.length)return;
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   if(!docRef)return;
   clearTimeout(timer);timer=setTimeout(flush,700);
