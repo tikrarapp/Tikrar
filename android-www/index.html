@@ -567,7 +567,7 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .mzd .lnk{padding:10px 0 0}
 .gck{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ring);color:var(--tick-ink);font-size:12px;font-weight:800;font-style:normal;flex:none}
 .mzd .gck{width:34px;height:34px;font-size:16px}
-/* Lock in · sections, shared counter card */
+/* Strengthen · sections, shared counter card */
 .lkg{display:flex;flex-direction:column;gap:8px}
 .lkg-h{display:flex;align-items:center;gap:8px;margin:4px 2px 0}
 .lkg-h b{font-family:var(--f-display);font-weight:500;font-size:20px}
@@ -703,7 +703,7 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hb{background:#1B4A3B}}
 :root[data-theme="dark"] .hb{background:#1B4A3B}
 .mz-h{margin-top:2px}
-/* pill rows (Lock in, Weak pages) */
+/* pill rows (Strengthen, Weak pages) */
 .lxa{display:flex;align-items:center;gap:8px;padding:7px 6px 7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .lxa .pgl{width:16px}
 .lxa .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px;font-weight:600;color:var(--ink)}
@@ -741,6 +741,64 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 .stack:has(>.xh.mz){gap:8px}
 .xh h2{font-size:clamp(21px,6.6vw,27px);overflow:visible;text-overflow:clip}
 .mz-mv{gap:8px;align-items:center;flex-wrap:wrap}.mz-mv .amtc{margin:0}
+/* Today · now card + chips */
+.rgx{position:relative;display:grid;place-items:center;flex:none}
+.rgx svg.r{position:absolute;inset:0;transform:rotate(-90deg)}
+.rgx b{position:relative;font-family:var(--f-display);font-weight:500;color:var(--done-ink);line-height:1}
+.rgx b svg{display:block}
+.rgx.dn b{color:var(--done-ink)}
+.rgx.em b{color:var(--muted);opacity:.6}
+.crd{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 0 rgba(0,0,0,.02),0 6px 18px -10px rgba(60,45,10,.22)}
+:root[data-theme=dark] .crd{box-shadow:none}
+.crd.dn{background:linear-gradient(var(--done-bg),var(--done-bg)),var(--surface);border-color:var(--done-line);box-shadow:none}
+.crd.em{background:transparent;box-shadow:none;border-style:dashed}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border-radius:14px;border:0;background:var(--pri);color:var(--pri-ink);font:inherit;font-weight:700;font-size:15px}
+.go span{font-weight:500;opacity:.8}
+.wkx{display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;border:1px dashed var(--done-line);background:none;border-radius:14px;padding:12px 14px;color:var(--ink)}
+.wkx svg{color:var(--ring);flex:none}
+.wkx b{flex:1;font-weight:600;font-size:14.5px}
+.wkx span{font-size:13px;color:var(--muted)}
+.wkx.due span{color:var(--done-ink);font-weight:600}
+.wkx em{font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 7px;margin-right:2px}
+.fin{text-align:center;padding:18px 16px}
+.fin h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:24px}
+.fin p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.tmr2{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:5px;text-align:left}
+.tmr2 b{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--done-ink)}
+.tmr2 div{display:flex;justify-content:space-between;font-size:13px}.tmr2 div span:last-child{color:var(--muted)}
+.itl{display:flex;flex-direction:column}
+.itl>div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.itl>div:first-child{border-top:0}
+.itl span{flex:1}
+.itl em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
+.itl .dn em{color:var(--done-ink)}
+.itl .pgl{width:15px}
+.mhD{text-align:center;position:relative;padding:2px 0 0}
+.mhD .l{position:absolute;left:-6px;top:0}
+.mhD .rr{position:absolute;right:-6px;top:0;display:flex}
+.mhD h1{margin:0;padding-top:40px;font-family:var(--f-display);font-weight:500;font-size:28px;line-height:1.05}
+.mhD .hj{font-size:13px;color:var(--done-ink);margin-top:4px}
+.mhD .orn{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;width:120px;color:var(--ring)}
+.mhD .orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ring))}.mhD .orn i:last-child{background:linear-gradient(90deg,var(--ring),transparent)}
+.hD{padding:16px 16px 14px;display:grid;grid-template-columns:72px 1fr;column-gap:14px;row-gap:10px}
+.hD .rgx{grid-row:1/3}
+.hD .hd{display:flex;align-items:center;gap:8px;min-height:30px}
+.hD .hd .nx{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pri)}
+.hD h2{margin:0;font-family:var(--f-display);font-weight:500;font-size:27px;line-height:1.05;flex:1}
+.hD .ins{margin:-6px 0 0;font-size:13px;line-height:1.38;color:var(--muted)}
+.hD .bd{grid-column:1/3;border-top:1px solid var(--line);padding-top:4px}
+.hD .go{grid-column:1/3}
+.chD{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chD .c{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 9px;font:inherit;color:var(--ink);border-radius:16px}
+.chD .c span{font-size:12px;font-weight:600;white-space:nowrap}.chD .c i{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap;margin-top:-5px}.chD .c.dn i{color:var(--done-ink)}
+.chD .c.now{border:1.5px solid var(--pri)}
+.chD .c.em span{opacity:.55}
+.lbD{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:-6px;padding:0 2px}
+.mhD .icon-btn{width:34px;height:34px;border:0;background:none;border-radius:50%}.mhD .icon-btn svg{width:20px;height:20px;stroke:var(--muted)}
+.mhD .rr{display:flex}
+.hD .qbtn{margin:0;width:28px;height:28px;font-size:13px;background:transparent}
+.hD .go{margin-top:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .crd{box-shadow:none}}
 </style>
 
 <div class="wrap" id="app"></div>
