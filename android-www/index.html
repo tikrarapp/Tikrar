@@ -883,6 +883,10 @@ nav button.on{position:relative}nav button.on::before{content:'';position:absolu
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--help-bg:var(--bg);--help-ink:var(--ink);--help-muted:var(--muted);--help-line:var(--line);--help-node:var(--hx-bg)}}
 :root[data-theme="dark"]{--help-bg:var(--bg);--help-ink:var(--ink);--help-muted:var(--muted);--help-line:var(--line);--help-node:var(--hx-bg)}
 #help .sh-h h2{font-family:var(--f-display);font-weight:500;font-size:24px}
+/* one typeface everywhere: Newsreader, like the step titles */
+:root{--f-body:"Newsreader",Georgia,"Times New Roman",serif}
+body{font-size:16px}
+button,input,select,textarea,option{font-family:inherit}
 </style>
 
 <div class="wrap" id="app"></div>
