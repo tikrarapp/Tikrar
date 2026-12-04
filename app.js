@@ -43,7 +43,7 @@ function repairLessons(s){let n=0;const td=dk();
   const ends={};s.lessons.forEach(l=>{if(!l.lines)return;const key=(l.keys&&l.keys[0])||String(l.pages[0]);const prev=ends[key]||0;if(l.lines[0]<=prev&&prev<PL(l.pages[0])){const len=l.lines[1]-l.lines[0];const a=prev+1;l.lines=[a,Math.min(PL(l.pages[0]),a+len)];n++}ends[key]=Math.max(prev,l.lines[1])});
   let li=-1;s.lessons.forEach((l,i)=>{if(l.date<td&&l.st>0)li=i});s.lessons.forEach((l,i)=>{if(i<li&&!(l.st>0)){l.st=99;l.sd=l.date;n++}});
   if(n)s.updated=Date.now();return n}
-function normalize(o){const f=fresh();if(!o||typeof o!=='object')return f;const s={...f,...o};if(o.settings&&!o.v51){o.settings.partKeep=0;o.settings.joinReps=0;if(!o.settings.revPpd)o.settings.revPpd=20;o.settings.lockLate=false;const W=o.wk||{};Object.keys(W).forEach(k=>{W[k]={since:W[k].since||dk(),k:0,c:0,cd:null,dn:null}})}s.v51=1;if(!s.ext)s.ext={};if(!o.v55){if(s.settings){if(s.settings.ppd!=null)s.settings.ppd=normAmt(s.settings.ppd);if(s.settings.ladder&&s.settings.ladder.length>2)s.settings.ladder=s.settings.ladder.slice(0,2)}if(s.rm&&s.rm.on)s.rm={...s.rm,on:false}}s.v55=1;if(!o.v58h){if(o.v55&&s.settings&&s.settings.ppd==='8L')s.settings.ppd='half'}s.v58h=1;if(o.lessons&&!o.fixJ4){s.fixJ4=1;if(o.settings&&o.settings.joinReps===30)o.settings.joinReps=20;const yd=fromKey(dk());yd.setDate(yd.getDate()-1);const ydk=dk(yd);(o.lessons||[]).forEach(l=>{if(l.lines&&!l.virtual&&!(l.lines[0]<=1&&l.lines[1]>=PL(l.pages[0]))&&!(l.lines[0]>1&&l.lines[1]>=PL(l.pages[0]))&&(l.st||0)>=1&&l.sd&&l.sd<ydk)l.st=99})}else s.fixJ4=1;s.rm=o.rm&&typeof o.rm==='object'?{...rmFresh(),...o.rm}:null;s.settings={...DEF,...(o.settings||{})};if(o.settings&&!o.settings.order)s.settings.order=o.settings.dir===-1?'backward':'forward';['logs','done','weak','miss','cc','pp','wk','wkNo','revExtra','revNum','revTicks'].forEach(k=>{if(!s[k]||typeof s[k]!=='object')s[k]={}});if(!Array.isArray(s.lessons))s.lessons=[];s.lessons.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.n-b.n));if(!s.fixLad){s.fixLad=1;const td=dk();s.lessons.forEach(l=>{if(l.st!=null)return;if(l.yDate){if(l.yDate===td){l.st=1;l.sd=td}else{l.st=99;l.sd=l.yDate}}else l.st=0})}if(!Array.isArray(s.settings.ladder)||!s.settings.ladder.length)s.settings.ladder=[10,5];if(!s.fixLad2){s.fixLad2=1;if(s.settings.joinReps===40)s.settings.joinReps=30;s.lessons.forEach(l=>{if(l.lines&&l.lines[0]>1&&l.lines[1]>=PL(l.pages[0])&&l.qt==null&&(l.st||0)>0){l.qt=1;l.qd=l.sd||l.date}})}repairLessons(s);
+function normalize(o){const f=fresh();if(!o||typeof o!=='object')return f;const s={...f,...o};if(o.settings&&!o.v51){o.settings.partKeep=0;o.settings.joinReps=0;if(!o.settings.revPpd)o.settings.revPpd=20;o.settings.lockLate=false;const W=o.wk||{};Object.keys(W).forEach(k=>{W[k]={since:W[k].since||dk(),k:0,c:0,cd:null,dn:null}})}s.v51=1;if(!s.ext)s.ext={};if(!o.v55){if(s.settings){if(s.settings.ppd!=null)s.settings.ppd=normAmt(s.settings.ppd);if(s.settings.ladder&&s.settings.ladder.length>2)s.settings.ladder=s.settings.ladder.slice(0,2)}if(s.rm&&s.rm.on)s.rm={...s.rm,on:false}}s.v55=1;if(!o.v58h){if(o.v55&&s.settings&&s.settings.ppd==='8L')s.settings.ppd='half'}s.v58h=1;if(o.lessons&&!o.fixJ4){s.fixJ4=1;if(o.settings&&o.settings.joinReps===30)o.settings.joinReps=20;const yd=fromKey(dk());yd.setDate(yd.getDate()-1);const ydk=dk(yd);(o.lessons||[]).forEach(l=>{if(l.lines&&!l.virtual&&!(l.lines[0]<=1&&l.lines[1]>=PL(l.pages[0]))&&!(l.lines[0]>1&&l.lines[1]>=PL(l.pages[0]))&&(l.st||0)>=1&&l.sd&&l.sd<ydk)l.st=99})}else s.fixJ4=1;s.rm=null;s.settings={...DEF,...(o.settings||{})};if(o.settings&&!o.settings.order)s.settings.order=o.settings.dir===-1?'backward':'forward';['logs','done','weak','miss','cc','pp','wk','wkNo','revExtra','revNum','revTicks'].forEach(k=>{if(!s[k]||typeof s[k]!=='object')s[k]={}});if(!Array.isArray(s.lessons))s.lessons=[];s.lessons.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.n-b.n));if(!s.fixLad){s.fixLad=1;const td=dk();s.lessons.forEach(l=>{if(l.st!=null)return;if(l.yDate){if(l.yDate===td){l.st=1;l.sd=td}else{l.st=99;l.sd=l.yDate}}else l.st=0})}if(!Array.isArray(s.settings.ladder)||!s.settings.ladder.length)s.settings.ladder=[10,5];if(!s.fixLad2){s.fixLad2=1;if(s.settings.joinReps===40)s.settings.joinReps=30;s.lessons.forEach(l=>{if(l.lines&&l.lines[0]>1&&l.lines[1]>=PL(l.pages[0])&&l.qt==null&&(l.st||0)>0){l.qt=1;l.qd=l.sd||l.date}})}repairLessons(s);
   if(!o.steps2){s.steps2=1;s.settings.steps=STEP_DEF.map(x=>({...x}));s.settings.priorConn=0}
   if(!s.fixYq){s.fixYq=1;const lim=fromKey(dk());lim.setDate(lim.getDate()-7);const lk=dk(lim);s.lessons.forEach(l=>{if(!l.yDate&&l.date<lk)l.yDate=l.date});const tg=s.logs[dk()];if(tg&&tg.y){const pr=s.lessons.filter(l=>l.date<dk()&&!l.yDate);if(pr.length){tg.yc=tg.yc||{};tg.yc[pr[pr.length-1].n]=tg.y}}}
   if(!s.fix3am&&s.lessons.length){s.fix3am=1;const last=s.lessons[s.lessons.length-1];const td=dk();if(last&&!last.at&&last.date===td){const y=fromKey(td);y.setDate(y.getDate()-1);const yk=dk(y);if(!s.lessons.some(l=>l.date===yk)){last.date=yk;s.updated=Date.now()}}}else if(!s.fix3am)s.fix3am=1;s.lessons.forEach(l=>{if(l.half){l.lines=l.half===1?[1,8]:[9,15];delete l.half}});Object.keys(s.pp||{}).forEach(k=>{const m=k.match(/^(\d+)h([12])$/);if(m){s.pp[m[1]+'L'+(m[2]==='1'?1:9)]=s.pp[k];delete s.pp[k]}});Object.values(s.logs||{}).forEach(g=>{if(g&&g.ppd!=null)g.ppd=normAmt(g.ppd)});if(!s.revLog||typeof s.revLog!=='object')s.revLog={};if(!s.revExtra||typeof s.revExtra!=='object')s.revExtra={};{const td=dk();Object.keys(s.revLog).filter(k=>k>td).sort().forEach(k=>{(s.revExtra[td]=s.revExtra[td]||[]).push(s.revLog[k]);delete s.revLog[k]});(s.revStack||[]).forEach(e=>{if(e.date>td){e.date=td;e.extra=true}})}if(!Array.isArray(s.revStack))s.revStack=[];{const tg=s.logs&&s.logs[dk()];if(tg&&tg.revDone&&tg.revPortion&&!s.revLog[dk()]){s.revLog[dk()]=tg.revPortion;s.revStack.push({date:dk(),prev:tg.revPrev||0})}}if(!Array.isArray(s.recovered))s.recovered=[];if(!o.wk20){s.settings.weakClear=20;s.wk20=1}if(!o.wkLv){s.wkLv=1;s.settings.weakL2=s.settings.weakClear||20;Object.keys(s.wk||{}).forEach(k=>{if(!s.wk[k].level)s.wk[k].level=2})}Object.keys(s.weak).forEach(k=>{if(s.weak[k]&&!s.wk[k])s.wk[k]={since:dk(),reviews:0,clean:0,mistakes:0,last:null,note:''}});s.weak={};Object.keys(s.wk).forEach(k=>s.weak[k]=1);if(!o.pp){const tl=s.logs[dk()];if(tl&&tl.pages)Object.keys(tl.pages).forEach(k=>{s.pp[k]=tl.pages[k]})}s.settings.order='surah';s.settings.startPage=TOTAL;if(!Array.isArray(s.settings.rest))s.settings.rest=[];if(!Array.isArray(s.settings.steps))s.settings.steps=STEP_DEF.map(x=>({...x}));s.settings.steps=s.settings.steps.filter(x=>x&&x.id&&(STEP_NAMES[x.id]||x.custom));STEP_DEF.forEach(d=>{if(!s.settings.steps.some(x=>x.id===d.id))s.settings.steps.push({...d,on:false})});s.settings.steps.forEach(z=>{if(!(z.count>=1))z.count=z.id==='listen'?(o.settings&&o.settings.listen)||3:z.id==='rec'?(o.settings&&o.settings.rec)||3:z.id==='reps'?(o.settings&&o.settings.reps)||40:1});s.settings.ppd=normAmt(s.settings.ppd);return s}
@@ -56,21 +56,20 @@ let S=fresh();let LOAD_FAIL=false;
   catch(e){LOAD_FAIL=true;try{localStorage.setItem(LS+'-rescue',raw)}catch(_){}}
   if(LOAD_FAIL){try{const b=localStorage.getItem(LS+'-bak');if(b)S=normalize(JSON.parse(b))}catch(e){}}
 })();
-const ui={info:{},openStep:{},tab:'today',confirmReset:false,confirmUndo:false,sync:'device'};
+const ui={openStep:{},tab:'today',confirmReset:false,confirmUndo:false,sync:'device'};
 
 function dayStartH(){const v=S&&S.settings?S.settings.dayStart:3;return v>=0&&v<=6?v:3}
 function appNow(){return new Date(Date.now()+TOFF-dayStartH()*3600e3)}
 function dk(d=appNow()){const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
 const TODAY=()=>dk();
 function fromKey(k){return new Date(k+'T12:00:00')}
-function isRest(k){return false}
 function normAmt(v){if(v===0.5||v==='0.5'||v==='8L')return'half';v=String(v);if(v==='15L')return'1';return AMTS.includes(v)?v:'1'}
 function amtPages(k){return /L$/.test(k)?parseInt(k)/15:k==='half'?0.5:parseInt(k)}
 function amtLabel(k){return /L$/.test(k)?(parseInt(k)===1?'1 line':parseInt(k)+' lines'):k==='half'?'½ page':(k==='1'?'1 page':k+' pages')}
 function linesTxt(ln){return ln[0]===ln[1]?'line '+ln[0]:'lines '+ln[0]+'–'+ln[1]}
 function dayPpd(t=TODAY()){const lg=S.logs[t];return normAmt((lg&&lg.ppd)||S.settings.ppd)}
 function log(day=TODAY()){return S.logs[day]||(S.logs[day]={pages:{},conn:{},revChk:{},y:0})}
-function aheadMemDate(){let m=TODAY();S.lessons.forEach(l=>{if(l.date>m)m=l.date});const d=fromKey(m);for(let i=0;i<30;i++){d.setDate(d.getDate()+1);const k=dk(d);if(!isRest(k))return k}return dk(d)}
+function aheadMemDate(){let m=TODAY();S.lessons.forEach(l=>{if(l.date>m)m=l.date});const d=fromKey(m);d.setDate(d.getDate()+1);return dk(d)}
 function workTarget(){const tp=todaysPages();if(tp.done&&ui.aheadMem){const d=aheadMemDate();return{...lessonFor(d),date:d,ahead:true}}return{...tp,date:TODAY()}}
 function pkey(p){const tp=workTarget();const i=tp.pages.indexOf(p);const it=i>=0&&tp.keys?itemOf(p,tp.keys[i]):null;const sfx=it&&it!==itemOf(p)?'S'+it.ss[0]:'';return (tp.lines&&tp.pages[0]===p?p+'L'+tp.lines[0]:''+p)+sfx}
 function pst(p){const k=pkey(p);return S.pp[k]||(S.pp[k]={n:{},recReset:0,miss:0})}
@@ -89,7 +88,6 @@ function mvIcon(p,ln,ctx){return `<button class="mini mvi" ${mvAttrs(p,ln,ctx)} 
 function toast(msg,undo){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el)}
   el.innerHTML=`<span>${esc(msg)}</span>${undo?`<button data-act="${undo}">Undo</button>`:''}`;el.className='show'+(ui.mv?' top':'');clearTimeout(toast.t);toast.t=setTimeout(()=>{el.className=''},7000)}
 function hideToast(){const el=document.getElementById('toast');if(el)el.className=''}
-function infoOpen(k){if(ui.info[k]==null){const seen=S.seenInfo||(S.seenInfo={});ui.info[k]=!seen[k];if(!seen[k]){seen[k]=1;setTimeout(save,0)}}return ui.info[k]}
 function nextStep(tab){const s=status(),L=todaySteps(s),me=L.find(x=>x.tab===tab);if(!me)return '';const i=L.indexOf(me);
   if(me.st==='todo'){const nx=L.slice(i+1).find(x=>x.st!=='empty');return nx?`<button class="nxq" data-act="tab" data-v="${nx.tab}">Next: ${esc(nx.t)} ›</button>`:''}
   const nx=me.st==='empty'?L.slice(i+1).find(x=>x.st==='todo'):L.slice(i+1).concat(L.slice(0,i)).find(x=>x.st==='todo');
@@ -117,19 +115,25 @@ function pageLadder(){return (S.settings.ladder||[10,5]).map(x=>Math.max(1,x|0))
 function isPartial(l){return !!(l&&l.lines)&&!(l.lines[0]<=1&&l.lines[1]>=PL(l.pages[0]))&&!(l.keys&&itemShared(lessonItem(l)))}
 function tracks(l){if(!l||l.virtual)return[];return[{id:'m',lad:pageLadder(),kind:isPartial(l)?'part':'page'}]}
 function joinLines(l){return l.lines?[Math.max(1,l.lines[0]-1),l.lines[1]]:null}
-function tSt(l,tr){return Math.min((tr.id==='q'?l.qt:l.st)||0,tr.lad.length)}
-function tSd(l,tr){return (tr.id==='q'?l.qd:l.sd)||null}
+function tSt(l,tr){return Math.min(l.st||0,tr.lad.length)}
+function tSd(l,tr){return l.sd||null}
 function tDone(l,tr){return tSt(l,tr)>=tr.lad.length}
 function ladderComplete(l){return !!l.virtual||tracks(l).every(tr=>tDone(l,tr))}
 function lastStep(l){let m=l.date;tracks(l).forEach(tr=>{const d=tSd(l,tr);if(d&&d>m)m=d});return m}
 function inConn(l,t){return !!l.virtual||(ladderComplete(l)&&lastStep(l)<t)}
+/* Whether a portion has finished Strengthen, and finished Seal, is otherwise worked out from the
+   current settings, so adding a Strengthen day or raising the Seal days would pull every finished
+   page back into those steps. freezeGraduates() records it on the lesson; call it before either
+   setting changes. */
+function sealOver(l,lg,tgt){return !!l.sealed||ccBefore(l.n,lg)>=tgt}
+function freezeGraduates(){const t=TODAY(),lg=S.logs[t]||{},tgt=Math.max(1,S.settings.connTarget|0);
+  S.lessons.forEach(l=>{if(!inConn(l,t))return;l.st=99;if(ccBefore(l.n,lg)>=tgt)l.sealed=1})}
 function nextDay(k){const d=fromKey(k);d.setDate(d.getDate()+1);return dk(d)}
 function recentItems(t,lg){const out=[];S.lessons.filter(l=>l.date<t).slice().reverse().forEach(l=>{const trs=tracks(l);trs.forEach(tr=>{const sd=tSd(l,tr),dt=sd===t;if(tDone(l,tr)&&!dt)return;
-  const k=dt?Math.max(0,tSt(l,tr)-1):tSt(l,tr);const target=tr.lad[k]||1;const key=l.n+(tr.id==='q'?'q':'');const prev=dt?((tr.id==='q'?l.qpd:l.psd)||l.date):(sd||l.date);
+  const k=dt?Math.max(0,tSt(l,tr)-1):tSt(l,tr);const target=tr.lad[k]||1;const key=l.n+'';const prev=dt?(l.psd||l.date):(sd||l.date);
   out.push({l,tr,k,key,target,count:dt?target:Math.min(target,(lg.yc&&lg.yc[key])||0),doneToday:dt,late:!dt&&nextDay(prev)<t})})});return out}
 function itemTitle(x){const l=x.l,p=l.pages[0];if(x.tr.kind==='part')return `Page ${p} · ${linesTxt(l.lines)}`;
   return 'Page '+lessonLabel(l)}
-function flow(a,end,cur){return `<div class="lad flow">${a.map((x,i)=>`<span class="${i===cur?'now':''}">${x}${i===cur?' · today':''}</span>`).join('<i>→</i>')}<i>→</i><span class="end">${end}</span></div>`}
 function dayOneReps(){const z=S.settings.steps.find(q=>q.id==='reps'&&q.on);return z?Math.max(1,z.count|0):0}
 
 function lessonLabel(l){const it=l.pages.length===1?lessonItem(l):null;const part=it&&itemShared(it)?surahName(it.ss[0])+' part':'';const bits=[part,l.lines&&!part?linesTxt(l.lines):''].filter(Boolean);return range(l.pages)+(bits.length?' · '+bits.join(' · '):'')}
@@ -157,7 +161,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=80;
+const APPV=81;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -234,6 +238,14 @@ function mvFit(){const box=document.getElementById('mv-page');if(!box)return;
 /* ---------- Strengthening Mode ---------- */
 function revPpd(){return Math.max(1,S.settings.revPpd|0||20)}
 function revCyc(n){return Math.max(1,Math.ceil(n/revPpd()))}
+/* reviseReset(): the cycle must be cut into parts again (pages added, juz chosen, pages a day changed).
+   A cycle that is already complete needs nothing: the next one is cut fresh when it starts. One in
+   progress is cut again and carries on after the last page done (see plan()).
+   reviseReplan(): the same when pages-a-day changes, then tidy today's ticks: ticks for pages outside
+   the new part are dropped, and if the new part is already all ticked it is finished. */
+function reviseReset(){if(S.round&&S.round.done>=S.round.parts.length)return;S.round=null}
+function reviseReplan(){reviseReset();const P=plan();Object.keys(S.revTicks).forEach(q=>{if(!P.portion.includes(+q))delete S.revTicks[q]});
+  if(!P.rDone&&P.portion.length&&P.portion.every(q=>S.revTicks[q]))act('revFinish',{})}
 function plan(t=TODAY()){
   const st=S.settings,lg=S.logs[t]||{};
   const tgt=Math.max(1,st.connTarget|0);
@@ -241,16 +253,18 @@ function plan(t=TODAY()){
   const virt=recentPrior().map(p=>({n:'v'+p,pages:[p],date:'',virtual:true}));
   const all=virt.concat(prior);
   const recent=recentItems(t,lg);
-  const conn=all.filter(l=>inConn(l,t)&&ccBefore(l.n,lg)<tgt).reverse();
+  const conn=all.filter(l=>inConn(l,t)&&!sealOver(l,lg,tgt)).reverse();
   const vset=new Set(virt.map(l=>l.pages[0]));
-  const busy=new Set();S.lessons.forEach(l=>{if(l.manual&&!l.lines&&!(inConn(l,t)&&ccBefore(l.n,lg)>=tgt))l.pages.forEach(p=>busy.add(p))});const rj=Array.isArray(st.revJuz)?st.revJuz:null;
+  const busy=new Set();S.lessons.forEach(l=>{if(l.manual&&!l.lines&&!(inConn(l,t)&&sealOver(l,lg,tgt)))l.pages.forEach(p=>busy.add(p))});const rj=Array.isArray(st.revJuz)?st.revJuz:null;
   const old=[...priorSet()].filter(p=>!vset.has(p)&&!busy.has(p)&&(!rj||rj.includes(juzOf(p))));const oln=new Map();const full=new Set(old);
-  all.forEach(l=>{if(inConn(l,t)&&ccBefore(l.n,lg)>=tgt){l.pages.forEach(p=>{old.push(p);if(!l.lines||full.has(p)){full.add(p);oln.delete(p)}else{const r=oln.get(p);oln.set(p,r?[Math.min(r[0],l.lines[0]),Math.max(r[1],l.lines[1])]:l.lines.slice())}})}});
+  all.forEach(l=>{if(inConn(l,t)&&sealOver(l,lg,tgt)){l.pages.forEach(p=>{old.push(p);if(!l.lines||full.has(p)){full.add(p);oln.delete(p)}else{const r=oln.get(p);oln.set(p,r?[Math.min(r[0],l.lines[0]),Math.max(r[1],l.lines[1])]:l.lines.slice())}})}});
   oln.forEach((r,p)=>{if(r[0]<=1&&r[1]>=PL(p))oln.delete(p)});
   const oldU=[...new Set(old)].sort((a,b)=>a-b);
   const cyc=revCyc(oldU.length);
-  const chunk=arr=>{const out=[];for(let i=0;i<cyc;i++){const c=arr.slice(Math.floor(i*arr.length/cyc),Math.floor((i+1)*arr.length/cyc));if(c.length)out.push(c)}return out};
-  if(!S.round&&oldU.length){const parts=chunk(oldU),ptr=S.revLast||0;S.round={pages:oldU.slice(),parts,done:ptr?parts.filter(c=>c[c.length-1]<=ptr).length:0}}
+  const chunk=arr=>{const n=revCyc(arr.length),out=[];for(let i=0;i<n;i++){const c=arr.slice(Math.floor(i*arr.length/n),Math.floor((i+1)*arr.length/n));if(c.length)out.push(c)}return out};
+  /* A cycle that is cut again part-way (pages a day, start page, chosen juz or added pages changed) carries on
+     exactly after the last page done, S.revLast: the pages up to it are cut as done parts, the rest as the parts to come. */
+  if(!S.round&&oldU.length){const ptr=S.revLast||0,dn=chunk(oldU.filter(p=>p<=ptr)),rest=chunk(oldU.filter(p=>p>ptr));S.round={pages:oldU.slice(),parts:dn.concat(rest),done:dn.length}}
   const live=S.round&&S.round.done<S.round.parts.length?S.round:null;
   const R=live||(oldU.length?{pages:oldU.slice(),parts:chunk(oldU),done:0,fresh:true}:{pages:[],parts:[],done:0,fresh:true});
   const nParts=R.parts.length||1;
@@ -266,14 +280,14 @@ function getCount(x,id){if(x.n&&x.n[id]!=null)return x.n[id];
 function setCount(x,id,v){if(!x.n)x.n={};x.n[id]=Math.max(0,v)}
 function overdue(s){return !!s.locked}
 function lastRevPart(P,t){const ex=S.revExtra[t]||[];const e=ex.length?ex[ex.length-1]:null;const n=e&&e.no?e:S.revNum[t];return n?n.no+' of '+n.of:null}
-function stepState(p,st){const x=S.pp[pkey(p)]||{};const tp=workTarget();
+function stepState(p,st){const x=S.pp[pkey(p)]||{};
   const list=st.steps.filter(z=>z.on);
   return list.map(z=>{const c=Math.max(1,z.count|0),v=Math.min(getCount(x,z.id),c);return{...z,count:c,val:v,frac:v/c,done:v>=c}})}
 function pageReady(p){return stepState(p,S.settings).every(z=>z.done)}
 function pageFrac(p){const ss=stepState(p,S.settings);if(!ss.length)return 0;return ss.reduce((a,z)=>a+z.frac*(z.id==='reps'?2:1),0)/ss.reduce((a,z)=>a+(z.id==='reps'?2:1),0)}
 function status(t=TODAY()){
-  const lg=t===TODAY()?log(t):(S.logs[t]||{pages:{},conn:{},revChk:{},y:0}),st=S.settings,P=plan(t),tp=lessonFor(t),rest=isRest(t);
-  const newState=tp.done?'done':(rest?'rest':(tp.finished?'done':'todo'));
+  const lg=t===TODAY()?log(t):(S.logs[t]||{pages:{},conn:{},revChk:{},y:0}),st=S.settings,P=plan(t),tp=lessonFor(t);
+  const newState=tp.done||tp.finished?'done':'todo';
   const newFrac=tp.done?1:(t!==TODAY()?0:tp.pages.length?tp.pages.reduce((a,p)=>a+pageFrac(p),0)/tp.pages.length:1);
   const rp=P.recent;const locked=!!S.settings.lockLate&&rp.some(x=>x.late);
   const wkI=wkItems(t),Y=rp;const yNeed=Y.length>0;const yDone=Y.every(x=>x.doneToday);const yT=Y.reduce((a,x)=>a+x.target,0);const yCount=Y.reduce((a,x)=>a+x.count,0);
@@ -281,9 +295,9 @@ function status(t=TODAY()){
   const cTotal=P.conn.length,cDone=P.conn.filter(l=>lg.conn[l.n]).length;
   const rNeed=P.old.length>0;const rDone=!rNeed||P.rDone;const rChk=rDone?P.portion.length:P.portion.filter(p=>S.revTicks[p]).length;
   const allDone=(nS!=='todo')&&yDone&&cDone===cTotal&&rDone;
-  return{t,lg,st,P,tp,rest,yT,rp,wkI,paused,locked,newState:nS,newFrac:nF,yNeed,yDone,yCount,cTotal,cDone,rNeed,rDone,rChk,allDone};
+  return{t,lg,st,P,tp,yT,rp,wkI,paused,locked,newState:nS,newFrac:nF,yNeed,yDone,yCount,cTotal,cDone,rNeed,rDone,rChk,allDone};
 }
-function refreshDone(){wkPrune();const d=fromKey(TODAY());for(let i=0;i<10;i++){const k=dk(d);const s=status(k);if(s.allDone)S.done[k]=1;else delete S.done[k];d.setDate(d.getDate()+1)}}
+function refreshDone(){wkPrune()}
 function projection(){
   const st=S.settings;let rem=TOTAL-memorizedSet().size;if(rem<=0)return'Complete';
   
@@ -338,26 +352,16 @@ async function initStore(){
 }
 
 /* ---------- Icons ---------- */
-const LOGO='<svg viewBox="0 0 160 160" aria-hidden="true"><rect width="160" height="160" rx="36" fill="#144234"/><circle cx="80" cy="80" r="52" fill="none" stroke="rgba(244,241,234,0.18)" stroke-width="7"/><circle cx="80" cy="80" r="52" fill="none" stroke="#C5A059" stroke-width="7" stroke-linecap="round" stroke-dasharray="228 327" transform="rotate(-90 80 80)"/><path fill="#F4F1EA" transform="translate(46.000 97.920) scale(0.08 -0.08)" d="M25 0 109 140H685V0ZM605 0V140H685V309L825 340V23Q825 11 815.0 6.0Q805 1 795.0 0.5Q785 0 785 0ZM496 332Q472 332 455.0 349.0Q438 366 438 390Q438 414 455.0 431.0Q472 448 496 448Q520 448 537.0 431.0Q554 414 554 390Q554 366 537.0 349.0Q520 332 496 332ZM323 332Q299 332 282.0 349.0Q265 366 265 390Q265 414 282.0 431.0Q299 448 323 448Q347 448 364.0 431.0Q381 414 381 390Q381 366 364.0 349.0Q347 332 323 332Z"/></svg>';
 const FLAGSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg>';
 const HELPSVG='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17.3v.2" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const IC={
   sun:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   moon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-  today:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
-  recent:'<svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7"/><path d="M17 14l3 3-3 3"/><path d="M20 17h-6"/></svg>',
-  memorize:'<svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>',
-  connection:'<svg viewBox="0 0 24 24"><path d="M9.5 14.5l5-5"/><path d="M11 6.5l1.5-1.5a4 4 0 0 1 5.7 5.7L16.5 12.5"/><path d="M13 17.5l-1.5 1.5a4 4 0 0 1-5.7-5.7L7.5 11.5"/></svg>',
-  revision:'<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>',
   progress:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>'
 };
 
 /* ---------- Rendering ---------- */
-function ring(count,target,act,data){
-  const r=46,c=2*Math.PI*r,f=Math.min(1,count/Math.max(1,target));
-  return `<button class="ring" data-act="${act}" ${data} aria-label="Add one"><svg viewBox="0 0 112 112"><circle class="bg" cx="56" cy="56" r="${r}"/><circle class="fg" cx="56" cy="56" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}"/></svg><span class="c"><b class="num">${count}</b><span class="num">of ${target}</span></span></button>`;
-}
 function header(){const h=hijri();return `<header class="tb"><div class="dl"><b>${fmt(appNow(),{weekday:'short',month:'short',day:'numeric'})}</b>${h?` · <span>${h}</span>`:''}</div><button class="icon-btn" data-act="help" data-v="all" aria-label="How it works">${HELPSVG}</button><button class="icon-btn" data-act="tab" data-v="progress" aria-label="Progress">${IC.progress}</button><button class="icon-btn theme-btn" data-act="themeTog" aria-label="${appDark()?'Switch to light mode':'Switch to dark mode'}">${appDark()?IC.sun:IC.moon}</button><button class="icon-btn" data-act="tab" data-v="settings" aria-label="Settings">${IC.gear}</button></header>`}
 function chipFor(state,text){return `<span class="chip ${state}">${text}</span>`}
 
@@ -378,50 +382,60 @@ function todaySteps(s){const P=s.P,tp=s.tp,t=s.t,out=[];
     out.push({n:4,c:4,tab:'revision',t:'Revise',d:s.rDone&&rl.length?'Pages '+range(rl):P.old.length&&!s.rDone?P.portion.length+' page'+(P.portion.length>1?'s':'')+' · '+range(P.portion):'~'+revPpd()+' pages a day',st:!s.rNeed?'empty':s.rDone?'done':'todo',f:P.portion.length?s.rChk/P.portion.length:0,items:[],prog:P.portion.length&&!s.rDone&&s.rChk?s.rChk+' of '+P.portion.length+' done':''});
   }
   const cur=out.find(x=>x.st==='todo'&&!x.lock)||out.find(x=>x.st==='todo');if(cur)cur.now=true;return out}
-function fd(nodes,cyc){return `<div class="fd ${cyc?'cyc':''}">${nodes.map(n=>`<div class="nd ${n.c||''}"><div class="r"><b>${n.t}</b>${n.s?`<span>${n.s}</span>`:''}</div>${n.d?`<i>${n.d}</i>`:''}</div>`).join('<div class="ar" aria-hidden="true">↓</div>')}${cyc?`<div class="back">↻ then back to Part 1</div>`:''}</div>`}
 function isPartAmt(){const a=normAmt(S.settings.ppd);return /L$/.test(a)||a==='half'}
 function helpData(){const st=S.settings,lad=pageLadder(),P=plan(),tgt=P.tgt,N=P.old.length,cyc=revCyc(N),pa=isPartAmt();
-  const ms=st.steps.filter(z=>z.on).map(z=>z.id==='reps'?'Recite '+z.count+'× from memory':(z.label||STEP_SHORT[z.id]||'Step')+(z.count>1?' '+z.count+'×':''));
+  const ms=st.steps.filter(z=>z.on).map(z=>z.id==='reps'?'Recite '+z.count+'× from memory':esc(z.label||STEP_SHORT[z.id]||'Step')+(z.count>1?' '+z.count+'×':''));
   return{lad,tgt,N,cyc,pa,ms,full:N<=revPpd()?'daily':'every '+cyc+' days'}}
-function helpContent(k){const D=helpData(),lad=D.lad,ld=lad.map((c,i)=>'Day '+(i+1)+' · '+c+'×');
-  const tap='Tap the counter after each recitation with no mistakes.';
+function helpContent(k){const D=helpData(),lad=D.lad,ld=lad.map((c,i)=>'Day '+(i+1)+': '+c+' times');
+  const tap='Tap + after each recitation with no mistakes. If you slip, recite it again before you tap.';
   if(k==='all')return{t:'How it works',all:1};
-  if(k==='new')return{t:'Memorize',step:'Step 1 of 4',badge:'Day 1',sub:D.ms,why:'Get today’s portion into memory.',how:'Read today’s portion until you can say it without looking. Then recite from memory. '+tap,tip:'Stuck? Learn it line by line, then join the lines.'};
-  if(k==='recent')return{t:'Strengthen',step:'Step 2 of 4',badge:lad.length+' days',sub:ld.concat(D.pa?['Starts one line early to join on']:[]),why:'Make new portions stick before they fade.',how:'Recite each portion from memory. '+tap,tip:D.pa?'“Lines 8–15” includes line 8 from the part before, so the parts join smoothly.':''};
-  if(k==='short')return{t:'Seal',step:'Step 3 of 4',badge:D.tgt+' days',sub:['Each portion once a day','For '+D.tgt+' days'],why:'Keep new portions fresh while they settle.',how:'Recite each one once and tick ✓. Made mistakes? Tap ⚑.',tip:D.pa?'A part page shows its lines inside the page card. Each part keeps its own '+D.tgt+' days.':''};
-  if(k==='long')return{t:'Revise',step:'Step 4 of 4',badge:D.full==='daily'?'Daily':'↻ '+D.full,sub:['~'+revPpd()+' pages a day, in mushaf order','All '+D.N+' pages '+(D.full==='daily'?'each day':D.full),'Then start again'],why:'Never lose what you’ve memorized.',how:'Recite each page and tick ✓, or tap Mark all done. Made mistakes? Tap ⚑.',tip:'Missed a day? Carry on from the same pages.'};
-  if(k==='weak'){const wl=weakLadder();return{t:'Weak pages',step:'Extra · alongside the 4 steps',badge:wl.length+' days',sub:wl.map((c,i)=>'Day '+(i+1)+' · '+c+'×').concat(['Then off the list']),why:'Extra repetition for pages that slipped.',how:'Tap ⚑ on a page in Seal or Revise, and it shows up here from tomorrow, up to 2 new a day. To strengthen a whole surah, use Add a whole surah.',tip:'Weak pages are extra. They never hold up your 4 steps.'}}
+  if(k==='new')return{t:'Memorize',step:'Step 1 of 4',badge:'Day 1',sub:D.ms,why:'Learn today’s new portion.',how:'Read it, or listen to it, until you can say it without looking. Then close the mushaf and recite it from memory. '+tap,tip:'Finding it hard? Learn one line at a time, then join the lines together.'};
+  if(k==='recent')return{t:'Strengthen',step:'Step 2 of 4',badge:lad.length+' days',sub:ld.concat(D.pa?['Each part starts one line early, to join the part before']:[]),why:'Go back over what you learned in the last '+lad.length+' days, so it stays.',how:'Recite each portion from memory the number of times shown. '+tap,tip:D.pa?'Example: “Lines 8–15” starts at line 8, the last line of the part before, so the two parts join smoothly.':''};
+  if(k==='short')return{t:'Seal',step:'Step 3 of 4',badge:D.tgt+' days',sub:['Each portion once a day','For '+D.tgt+' days'],why:'A new portion fades quickly. Reciting it once a day for '+D.tgt+' days keeps it.',how:'Recite each one once from memory, then tick it. If you made mistakes, tap the flag ⚑. The page goes to Weak pages for extra practice.',tip:D.pa?'When a page was learned in parts, each part has its own tick and its own '+D.tgt+' days.':''};
+  if(k==='long')return{t:'Revise',step:'Step 4 of 4',badge:D.full==='daily'?'Daily':'↻ '+D.full,sub:['About '+revPpd()+' pages a day, in mushaf order','All '+D.N+' pages '+(D.full==='daily'?'every day':D.full),'Then it starts again from the first page'],why:'Keep everything you have memorized, for good.',how:'Recite today’s pages from memory and tick each one, or tap Mark all when you finish. If a page had mistakes, tap the flag ⚑.',tip:'Missed a day? Nothing is lost. You carry on from the same pages.'};
+  if(k==='weak'){const wl=weakLadder();return{t:'Weak pages',step:'Extra · alongside the 4 steps',badge:wl.length+' days',sub:wl.map((c,i)=>'Day '+(i+1)+': '+c+' times').concat(['Then it leaves the list']),why:'Extra practice for pages where you made mistakes.',how:'Tap the flag ⚑ on a page in Seal or Revise. From tomorrow it appears here, at most 2 new pages a day. Recite it the number of times shown. To practise a whole surah, use Add a whole surah.',tip:'Weak pages are extra. They never block your 4 steps.'}}
   return null}
 function helpAll(){const D=helpData(),lad=D.lad;
   const node=(n,t,b,sub)=>`<div class="hf-n"><span class="hf-k">${n}</span><div class="hf-b"><div class="hf-h"><b>${t}</b><span class="hf-badge">${b}</span></div>${sub.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
   const arr=t=>`<div class="hf-a"><i>↓</i>${t}</div>`;
-  return `<p class="hf-intro">Each new portion moves down these steps. Every day, do what’s due in each one.</p><div class="hf">`
+  return `<p class="hf-intro">Everything you memorize goes through these 4 steps, one after the other. Each day, open the app and do what each step shows. A “portion” is the amount you memorize in one day.</p><div class="hf">`
    +node(1,'Memorize','Day 1',[D.ms.join(' · ')])+arr('next day')
    +node(2,'Strengthen',lad.length+' days',lad.map((c,i)=>'Day '+(i+1)+' · '+c+'×'))+arr('then')
    +node(3,'Seal',D.tgt+' days',['Once a day'])+arr('after '+D.tgt+' days')
    +node(4,'Revise',D.full==='daily'?'Daily':'↻ '+D.full,['~'+revPpd()+' pages a day, in order','All '+D.N+' pages, then start again'])
-   +`<div class="hf-w"><b>⚑ Weak pages</b><span class="hf-badge">extra</span><span>Flag a page in step 3 or 4 → ${weakLadder().map(c=>c+'×').join(' → ')} → off the list</span></div></div><p class="tip">Tap the counter only after a recitation with no mistakes.</p>`}
+   +`<div class="hf-w"><b>⚑ Weak pages</b><span class="hf-badge">extra</span><span>Tap ⚑ on a page in step 3 or 4 → ${weakLadder().map(c=>c+'×').join(' → ')} → off the list</span></div></div><p class="tip">Only count a recitation if you made no mistakes.</p>`}
 function helpSheet(){const h=ui.help&&helpContent(ui.help);if(!h)return '';
-  const D=helpData(),wl=weakLadder(),SUM=[['Memorize',D.ms.join(' · ')],['Strengthen',D.lad.map(c=>c+'×').join(' → ')],['Seal','once a day · '+D.tgt+' days'],['Revise','~'+revPpd()+' pages a day']];const cur=['Memorize','Strengthen','Seal','Revise'].indexOf(h.t);
+  const D=helpData(),SUM=[['Memorize',D.ms.join(' · ')],['Strengthen',D.lad.map(c=>c+'×').join(' → ')],['Seal','once a day · '+D.tgt+' days'],['Revise','~'+revPpd()+' pages a day']];const cur=['Memorize','Strengthen','Seal','Revise'].indexOf(h.t);
   const node=h.all?'':`<div class="hs-node"><div class="hf-h"><b>${h.t}</b><span class="hf-badge">${h.badge}</span></div><ul>${h.sub.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  const flow=cur<0?node:`<div class="hs-flow">${SUM.map((x,i)=>i===cur?`<div class="hs-cur"><span class="hf-k">${i+1}</span>${node}</div>`:`<div class="hs-oth"><span class="hf-k">${i+1}</span><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`;
+  const flow=cur<0?node:`<div class="hs-flow">${SUM.map((x,i)=>i===cur?`<div class="hs-cur"><span class="hf-k">${i+1}</span>${node}</div>`:`<div class="hs-oth"><span class="hf-k">${i+1}</span><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
   const body=h.all?helpAll():`<div class="hs-step">${h.step}</div>${flow}<p class="hs-why">${h.why}</p><h4>How to do it</h4><p>${h.how}</p>${h.tip?`<p class="tip">${h.tip}</p>`:''}`;
   return `<div id="help" data-act="helpClose"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(h.t)}" data-stop="1"><div class="sh-h"><h2>${h.t}</h2><button class="mini" data-act="helpClose" aria-label="Close">✕</button></div>${body}</div></div>`}
 function P0(){return plan()}
+/* First run: where to start, what is already known, how much a day. Then Today. */
+function needsSetup(){return !DEMO&&!S.setupSeen&&!S.lessons.length&&(!!ui.ob||!(S.settings.priorTo>0))}
+function amtTime(k){const m=Math.round(604/amtPages(k)/30.4);return m>=12?'about '+Math.floor(m/12)+' year'+(m>=24?'s':'')+(m%12?' '+(m%12)+' months':''):'about '+m+' months'}
+function vSetup(){const st=S.settings,n=ui.ob||1,F=fwd(),amt=normAmt(st.ppd);
+  const opt=(a,v,on,t,sub)=>`<button class="ob-o ${on?'on':''}" data-act="${a}" data-v="${v}" aria-pressed="${on}"><b>${t}</b><span>${sub}</span></button>`;
+  const nav=(label,a)=>`<div class="ob-n">${n>1?`<button class="btn" data-act="obGo" data-v="${n-1}">Back</button>`:''}<button class="btn pri" data-act="${a}" data-v="${n+1}">${label}</button></div>`;
+  const k=`<div class="ob-k">Question ${n} of 3</div>`;
+  if(n===1)return `<section class="ob">${k}<h2>Where do you want to start?</h2><p>You memorize one surah after another from here. You can change this later in Settings.</p>${opt('obDir','nas',!F,'From An-Nas','The short surahs at the end of the mushaf first. Most people start here.')}${opt('obDir','baqarah',F,'From Al-Baqarah','From the beginning of the mushaf.')}${nav('Continue','obGo')}</section>`;
+  if(n===2){const ns=SURAHS.map((x,i)=>i+1);const opts=[`<option value="0">${F?'Only Al-Fatihah':'Nothing yet'}</option>`].concat((F?ns.slice(1):ns.reverse()).map(q=>`<option value="${q}" ${st.priorTo===q?'selected':''}>${F?'Al-Fatihah':'An-Nas'} to ${esc(SURAHS[q-1][0])}</option>`)).join('');
+    return `<section class="ob">${k}<h2>What have you already memorized?</h2><p>Choose the last surah you know, counting from ${F?'Al-Fatihah':'An-Nas'}. The app puts what you know into daily revision and starts you on the next surah.</p><select id="set-priorTo" data-set="priorTo" aria-label="Memorized so far">${opts}</select><p style="margin-top:4px">Know only part of the next surah? You can add those pages later in Settings → Starting point.</p>${nav('Continue','obGo')}</section>`}
+  return `<section class="ob">${k}<h2>How much will you memorize each day?</h2><p>Start small. You can change it any day.</p><div class="ob-g">${[['3L','3 lines'],['5L','5 lines'],['half','Half a page'],['1','1 page']].map(([v,t])=>opt('obAmt',v,amt===v,t,'Whole Quran in '+amtTime(v))).join('')}</div><select id="set-ppd" data-set="ppd" aria-label="Another amount">${AMTS.map(v=>`<option value="${v}" ${amt===v?'selected':''}>${['3L','5L','half','1'].includes(v)?'':'Another amount: '}${amtLabel(v)} a day</option>`).join('')}</select>${nav('Start','obDone')}</section>`}
 function vToday(){
   const s=status(),st=s.st;
   let h='';
-  if(!S.lessons.length&&!S.setupSeen&&!(st.priorTo>0))h+=`<section class="card"><h2>Welcome</h2><p class="muted" style="margin:6px 0 0">Where would you like to start? If you already know some surahs, tell the app first so they go into revision.</p><div class="row"><button class="btn pri" data-act="setupSkip" data-v="nas">Start from An-Nas</button><button class="btn pri" data-act="setupSkip" data-v="baqarah">Start from Al-Baqarah</button><button class="btn" data-act="setupGo">I’ve memorized some already</button></div></section>`;
+  if(needsSetup())return vSetup();
   if(s.locked&&!s.tp.done&&!s.paused)h+=`<div class="card" style="border-color:var(--done-line);background:var(--done-bg)"><b>Memorize is waiting</b><div class="small">You missed a day, so finish the late repetitions in Strengthen first. You can turn this off in Settings → Daily plan → Catch up first.</div></div>`;
   const L=todaySteps(s),fresh0=!S.lessons.length,cur=L.find(x=>x.now);
   L.forEach(x=>{if(x.st==='empty')x.d=fresh0&&x.n>1?'Not yet':'Nothing today'});
   const K=['new','recent','short','long'],SH=['Memorize','Strengthen','Seal','Revise'];
   const items=x=>{const it=x.items||[];return `<div class="itl">${it.length?it.map(o=>`<div class="${o.dn?'dn':''}">${pgGlyph(o.gl,o.pl,o.g)}<span>${esc(o.t)}</span><em>${o.r}</em></div>`).join(''):`<div><span>${esc(x.lock?'Waiting · catch up on Strengthen first':x.d)}</span></div>`}</div>`};
-  if(cur)h+=`<section class="crd hD">${miniRing(72,4.5,cur,34)}<div class="hd"><h2>${cur.t}</h2><button class="qbtn" data-act="help" data-v="${K[cur.n-1]}" aria-label="How ${esc(cur.t)} works">?</button></div><p class="ins">${stepIns(K[cur.n-1])}</p><div class="bd">${items(cur)}</div><button class="go" data-act="tab" data-v="${cur.tab}">${cur.f>0?'Continue':'Start'}</button></section>`;
+  if(cur)h+=`<section class="crd hD">${miniRing(72,4.5,cur,28)}<div class="hd"><h2>${cur.t}</h2><button class="qbtn" data-act="help" data-v="${K[cur.n-1]}" aria-label="How ${esc(cur.t)} works">?</button></div><p class="ins">${stepIns(K[cur.n-1])}</p><div class="bd">${items(cur)}</div><button class="go" data-act="tab" data-v="${cur.tab}">${cur.f>0?'Continue':'Start'}</button></section>`;
   else{const tm=fromKey(TODAY());tm.setDate(tm.getDate()+1);const T=todaySteps(status(dk(tm))).filter(x=>x.st!=='empty');
     h+=`<section class="crd fin"><h3>All done for today</h3><p>See you tomorrow, in sha Allah.</p>${T.length?`<div class="tmr2"><b>Tomorrow</b>${T.map(x=>`<div><span>${esc(x.t)}</span><span>${esc(x.d)}</span></div>`).join('')}</div>`:''}</section>`}
   const on=L.filter(x=>x.st!=='empty');
-  h+=`<div class="lbD"><span>Today</span><span>${on.filter(x=>x.st==='done').length} of ${on.length}</span></div><div class="chD">${L.map(x=>{const c=x.st==='done'?'dn':x.st==='empty'?'em':x.now?'now':'';return `<button class="crd c ${c}" data-act="tab" data-v="${x.tab}" aria-label="${esc(x.t)}">${miniRing(52,3.5,x,24)}<span>${SH[x.n-1]}</span><i>${x.st==='empty'?'—':x.st==='done'?'Done':esc((x.d||'').split(' · ')[0].replace(/^Pages /,'p. '))}</i></button>`}).join('')}</div>`;
+  h+=`<div class="lbD"><span>Today</span><span>${on.filter(x=>x.st==='done').length} of ${on.length}</span></div><div class="chD">${L.map(x=>{const c=x.st==='done'?'dn':x.st==='empty'?'em':x.now?'now':'';return `<button class="crd c ${c}" data-act="tab" data-v="${x.tab}" aria-label="${esc(x.t)}">${miniRing(52,3.5,x,20)}<span>${SH[x.n-1]}</span><i>${x.st==='empty'?'—':x.st==='done'?'Done':esc((x.d||'').split(' · ')[0].replace(/^Pages /,'p. '))}</i></button>`}).join('')}</div>`;
   {const W=wkItems(TODAY(),true),due=W.filter(x=>!x.pending&&!x.doneToday);const txt=due.length===1?'p. '+due[0].p+' · '+due[0].target+'×':due.length?due.length+' today':W.length?(W.some(x=>!x.pending)?'Done':'Tomorrow'):'None';
     h+=`<button class="wkx ${due.length?'due':''}" data-act="tab" data-v="weak">${FLAGSVG}<b>Weak pages</b><em>Extra</em><span>${txt} ›</span></button>`}
   return h;
@@ -451,18 +465,25 @@ function vMemorize(){
 function pgGlyph(ln,n,g){n=n||15;let r='';for(let i=1;i<=n;i++){const on=ln&&i>=ln[0]&&i<=ln[1];r+=`<rect x="3" y="${2+i*1.6}" width="12" height="0.9" rx=".45" class="${g===i?'g':on?'on':''}"/>`}return `<svg class="pgl" viewBox="0 0 18 ${n*1.6+5}" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="${n*1.6+3.8}" rx="2" class="fr"/>${r}</svg>`}
 function topCard(t,k,what,done,total,act,right){const N={new:1,recent:2,short:3,long:4}[k];const f=total?Math.min(1,done/total):0;
   const btn=act!=null&&act!==''?act:total?`<button class="all" data-act="${k}All">${done>=total?'Clear all':'Mark all ✓'}</button>`:'';
-  return `<section class="xh">${heroRing(N||FLAGSVG,f)}<div class="hd"><h2>${t}</h2><button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button></div><p class="ins">${stepIns(k)}</p><div class="ft"><span class="ct"><b>${done}</b> of ${total} done</span><span class="sp"></span>${btn}</div></section>`}
+  return `<section class="xh">${heroRing(N||FLAGSVG,f)}<div class="hd"><h2>${t}</h2><button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button></div><p class="ins">${stepIns(k)}</p><div class="ft"><span class="ct"><b>${done}</b> of ${total} done${right?` · <i>${right}</i>`:''}</span><span class="sp"></span>${btn}</div></section>`}
 function pgsTxt(ps){return (ps.length>1?'Pages ':'Page ')+nwRange(ps)}
 function nwRange(ps){return range(ps).split(', ').map(x=>`<span class="nw">${x}</span>`).join(', ')}
 function vRecent(){const s=status();
   let h=topCard('Strengthen','recent','',s.rp.filter(x=>x.doneToday).length,s.rp.length);
   if(!s.rp.length)return h+`<section class="card"><div class="empty">Nothing to recite today.</div></section>`+addLink('lock');
-  const G=[];s.rp.slice().sort((a,b)=>b.target-a.target||Math.min(...a.l.pages)-Math.min(...b.l.pages)||((a.l.lines||[0])[0]-(b.l.lines||[0])[0])).forEach(x=>{let g=G.find(q=>q.t===x.target);if(!g)G.push(g={t:x.target,xs:[]});g.xs.push(x)});
-  h+=G.map(g=>{const sn=[...new Set(g.xs.map(x=>ownerSurah(x.l.pages[0],x.l.keys&&x.l.keys[0])))].join(' · ');
-    const P=[];g.xs.forEach(x=>{const k=x.tr.kind==='part'?String(x.l.pages[0]):range(x.l.pages);let u=P.find(q=>q.k===k);if(!u)P.push(u={k,p:x.l.pages[0],ps:x.l.pages,xs:[]});u.xs.push(x)});
-    return `<div class="rgp"><div class="rgp-h"><span class="rep">${g.t}×</span><span class="sn">${esc(sn)}</span><span class="num">${g.xs.filter(x=>x.doneToday).length}/${g.xs.length}</span></div><div class="tiles">${P.map(u=>{const all=u.xs.every(x=>x.doneToday);
-      return `<div class="pg ${all?'dn':''}"><div class="pg-h"><b>${ql(u.p,(u.ps.length>1?'Pages ':'Page ')+u.k)}</b>${all?'<span class="ok">✓ Done</span>':''}<span class="rowend">${mvIcon(u.p,null)}${misBtn(u.ps)}</span></div>${u.xs.map(x=>{const l=x.l,pt=x.tr.kind==='part',jl=pt?joinLines(l):[1,PL(u.p)];
-        return `<div class="pg-r ${x.doneToday?'on':''}"><button class="cb ${x.doneToday?'on':''}" data-act="yFill" data-k="${x.key}" aria-label="Mark ${pt?linesTxt(jl):'page'} done">✓</button>${pgGlyph(jl,PL(u.p),pt&&jl[0]<l.lines[0]?jl[0]:0)}<span class="t">${pt?cap(linesTxt(jl)):'Whole page'}</span>${splPill(x.count,x.target,x.doneToday,`data-act="yUndo" data-k="${x.key}"`,`data-act="y" data-k="${x.key}"`)}</div>`}).join('')}</div>`}).join('')}</div></div>`}).join('');
+  const R=s.rp.slice().sort((a,b)=>b.target-a.target||Math.min(...a.l.pages)-Math.min(...b.l.pages)||((a.l.lines||[0])[0]-(b.l.lines||[0])[0]));
+  const name=x=>{const l=x.l,pt=x.tr.kind==='part';return (l.pages.length>1?'Pages ':'Page ')+range(l.pages)+(pt?' · '+linesTxt(joinLines(l)):'')};
+  const sur=x=>ownerSurah(x.l.pages[0],x.l.keys&&x.l.keys[0]);
+  const cur=R.find(x=>x.key===ui.strOpen)||R.find(x=>!x.doneToday);
+  if(cur){const l=cur.l,p=l.pages[0],ln=cur.tr.kind==='part'?joinLines(l):null,at=`data-k="${cur.key}"`;
+    const sn=SURAHS.findIndex(q=>q[0]===sur(cur))+1,cells=[[l.pages.length>1?'Pages':'Page',range(l.pages)]];if(l.pages.length===1)cells.push(['Lines',ln?(ln[0]===ln[1]?''+ln[0]:ln[0]+'–'+ln[1]):'1–'+PL(p)]);cells.push(['Juz',[...new Set(l.pages.map(juzOf))].join('–')]);
+    /* same blocks, in the same order, as Memorize (mzHead + mzCounter) */
+    h+=`<div class="mz-h"><h2>${esc(sur(cur))}</h2>${SURAH_AR[sn-1]?`<div class="ar" lang="ar" dir="rtl">${SURAH_AR[sn-1]}</div>`:''}</div>
+  <div class="mz-meta">${cells.map(c=>`<div><span>${c[0]}</span><b class="num">${c[1]}</b></div>`).join('')}</div>
+  <div class="mz-mv"><span class="amtc st">Day ${cur.k+1} of ${cur.tr.lad.length}${cur.late?' · late':''}</span>${mvBtn(p,ln,'y:'+cur.key)}${misBtn(l.pages)}</div>
+  <div class="mz-c">${bigRing(cur.count,cur.target,`data-act="y" ${at}`)}<div class="mz-pm"><button class="pm mn" data-act="yUndo" ${at} ${cur.count?'':'disabled'} aria-label="One less">−</button><button class="pm pl" data-act="y" ${at} ${cur.doneToday?'disabled':''} aria-label="One more">+</button></div></div>`}
+  const rest=R.filter(x=>x!==cur);
+  if(rest.length)h+=`<div class="glabel"><span>${cur?'Also today':'Today'}</span><span class="num">${R.filter(x=>x.doneToday).length}/${R.length}</span></div><div class="rws">${rest.map(x=>`<button class="rw ${x.doneToday?'dn':''}" data-act="strOpen" data-k="${x.key}"><span class="rw-t"><b>${esc(name(x))}</b><span>${esc(sur(x))}</span></span><span class="dy ${x.doneToday?'last':''}">${x.doneToday?'✓ Done':x.count+' of '+x.target}</span></button>`).join('')}</div>`;
   return h+addLink('lock')}
 function workBlock(w,st){
   let h=mzHead(w,st,true);
@@ -480,11 +501,11 @@ function vConnection(){
   const sorted=P.conn.slice().sort((a,b)=>Math.min(...a.pages)-Math.min(...b.pages)||((a.lines||[0])[0]-(b.lines||[0])[0]));
   const groups=[];sorted.forEach(l=>{const sn=ownerSurah(Math.min(...l.pages),l.keys&&l.keys[0]);const g=groups[groups.length-1];if(g&&g.s===sn)g.ls.push(l);else groups.push({s:sn,ls:[l]})});
   const dayTag=l=>{const tg=P.tgt,day=Math.min(tg,ccBefore(l.n,lg)+1);return day>=tg?'<span class="dy last">Last day</span>':`<span class="dy">Day <span class="num">${day}</span> of ${tg}</span>`};
-  const one=l=>{const on=!!lg.conn[l.n],p=Math.min(...l.pages);return `<div class="pg ${on?'dn':''}"><div class="pg-h"><b>${ql(p,'Page '+range(l.pages),l.lines||null)}</b>${on?'<span class="ok">✓ Done</span>':''}<span class="rowend">${mvIcon(p,l.lines||null)}${misBtn(l.pages)}</span></div><div class="pg-r"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${range(l.pages)} recited">✓</button>${pgGlyph(l.lines||[1,PL(p)],PL(p))}<span class="t">${l.lines?cap(linesTxt(l.lines)):'Whole page'}</span>${dayTag(l)}</div></div>`;return `<div class="li"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${range(l.pages)} recited">✓</button><div class="m"><b>${ql(p,'Page '+range(l.pages)+(l.lines?' · '+linesTxt(l.lines):''),l.lines||null)}</b><div>${dayTag(l)}</div></div><span class="rowend">${mvIcon(p,l.lines||null)}${misBtn(l.pages)}</span></div>`};
+  const one=l=>{const on=!!lg.conn[l.n],p=Math.min(...l.pages);return `<div class="rw ${on?'dn':''}"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${range(l.pages)} recited">✓</button><span class="rw-t"><b>${ql(p,'Page '+range(l.pages),l.lines||null)}</b>${l.lines?`<span>${linesTxt(l.lines)}</span>`:''}</span>${dayTag(l)}<span class="rowend">${mvIcon(p,l.lines||null)}${misBtn(l.pages)}</span></div>`};
   const units=ls=>{const U=[];ls.forEach(l=>{const p=Math.min(...l.pages);if(l.lines){let u=U.find(q=>q.p===p&&q.part);if(!u)U.push(u={p,part:true,ls:[]});u.ls.push(l)}else U.push({p,ls:[l]})});
     return U.map(u=>{if(!u.part||u.ls.length===1)return one(u.ls[0]);const all=u.ls.every(l=>lg.conn[l.n]);
-      return `<div class="pg ${all?'dn':''}"><div class="pg-h"><b>${ql(u.p,'Page '+u.p)}</b>${all?'<span class="ok">✓ Done</span>':''}<span class="rowend">${mvIcon(u.p,null)}${misBtn([u.p])}</span></div>${u.ls.map(l=>{const on=!!lg.conn[l.n];return `<div class="pg-r"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${u.p} ${linesTxt(l.lines)} recited">✓</button>${pgGlyph(l.lines,PL(u.p))}<span class="t">${cap(linesTxt(l.lines))}</span>${dayTag(l)}</div>`}).join('')}</div>`}).join('')};
-  h+=`${groups.map(g=>{const dn=g.ls.filter(l=>lg.conn[l.n]).length;return `<div class="glabel"><span>${esc(g.s)}</span><span class="num">${dn}/${g.ls.length}</span></div><div class="tiles">${units(g.ls)}</div>`}).join('')}`+addLink('recent');
+      return `<div class="rw-h"><b>${ql(u.p,'Page '+u.p)}</b>${all?'<span class="ok">✓ Done</span>':''}<span class="rowend">${mvIcon(u.p,null)}${misBtn([u.p])}</span></div>${u.ls.map(l=>{const on=!!lg.conn[l.n];return `<div class="rw sub ${on?'dn':''}"><button class="cb ${on?'on':''}" data-act="conn" data-n="${l.n}" aria-label="Mark page ${u.p} ${linesTxt(l.lines)} recited">✓</button><span class="rw-t"><span>${cap(linesTxt(l.lines))}</span></span>${dayTag(l)}</div>`}).join('')}`}).join('')};
+  h+=`${groups.map(g=>{const dn=g.ls.filter(l=>lg.conn[l.n]).length;return `<div class="glabel"><span>${esc(g.s)}</span><span class="num">${dn}/${g.ls.length}</span></div><div class="rws">${units(g.ls)}</div>`}).join('')}`+addLink('recent');
   if(s.cDone===s.cTotal&&!overdue(s)){
     let ad=null,AP=null;const d0=fromKey(t);for(let k=0;k<14;k++){d0.setDate(d0.getDate()+1);const key=dk(d0),pp=plan(key),lg2=S.logs[key]||{conn:{}};if(pp.conn.length&&!pp.conn.every(l=>lg2.conn&&lg2.conn[l.n])){ad=key;AP=pp;break}}
     const doneAhead=Object.keys(S.logs).filter(k=>k>t&&S.logs[k].conn&&Object.keys(S.logs[k].conn).length&&plan(k).conn.every(l=>S.logs[k].conn[l.n])).sort();
@@ -497,7 +518,6 @@ function vConnection(){
   }
   return h;
 }
-const WK_NAMES=['','Shaky','Weak','Very weak'];
 function wkK(w,t){return (w.k|0)+(w.dn&&w.dn<t?1:0)}
 function wkItems(t=TODAY(),all){const lad=weakLadder();return Object.keys(S.wk).map(Number).sort((a,b)=>a-b).map(p=>{const w=S.wk[p],k=wkK(w,t);if(k>=lad.length)return null;if(w.since&&w.since>=t)return all?{p,k:0,target:lad[0],count:0,doneToday:false,pending:true}:null;const dn=w.dn===t,target=lad[k];return{p,k,target,doneToday:dn,count:dn?target:(w.cd===t?Math.min(w.c|0,target):0)}}).filter(Boolean)}
 function wkPrune(){const t=TODAY(),n=weakLadder().length;Object.keys(S.wk).forEach(p=>{if(wkK(S.wk[p],t)>=n){delete S.wk[p];delete S.weak[p]}})}
@@ -506,12 +526,12 @@ function dayName(k){const tm=fromKey(TODAY());tm.setDate(tm.getDate()+1);return 
 function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
 function vRevision(){
   const s=status(),P=s.P,t=s.t;
-  const dayTxt='Day '+(s.rDone?Math.max(1,P.partNo-1):P.partNo)+' of '+P.nParts+' · '+P.old.length+' pages';
+  const dayTxt=P.nParts>1?'Day '+(s.rDone?Math.max(1,P.partNo-1):P.partNo)+' of '+P.nParts:'';
   let h='';
   if(!P.old.length){h+=topCard('Revise','long','',0,0)+`<section class="card"><div class="empty">Nothing here yet.</div><div class="row" style="justify-content:center"><button class="btn" data-act="addOpen" data-v="full">Add pages you already know</button></div></section>`;return h}
   const top=S.revStack[S.revStack.length-1];const canUndo=top&&(top.date>=t||top.doneOn===t);
-  const row=(p,on,act)=>{const ol=P.oln.get(p)||null;return `<div class="pg ${on?'dn':''}"><div class="pg-h"><b>${ql(p,'Page '+p,ol)}</b>${on?'<span class="ok">✓ Done</span>':''}<span class="rowend">${mvIcon(p,ol)}${misBtn([p])}</span></div><div class="pg-r"><button class="cb ${on?'on':''}" data-act="${act}" data-p="${p}" aria-label="Mark page ${p} recited">✓</button>${pgGlyph(ol||[1,PL(p)],PL(p))}<span class="t">${ol?cap(linesTxt(ol)):'Whole page'}</span></div></div>`;return `<div class="li"><button class="cb ${on?'on':''}" data-act="${act}" data-p="${p}" aria-label="Mark page ${p} recited">✓</button><div class="m"><b>${ql(p,'Page '+p+(ol?' · '+linesTxt(ol):''),ol)}</b></div><span class="rowend">${mvIcon(p,ol)}${misBtn([p])}</span></div>`};
-  const grouped=(ps,act,tk)=>{const G=[];ps.forEach(p=>{const sn=surahOf(p),g=G[G.length-1];if(g&&g.s===sn)g.ps.push(p);else G.push({s:sn,ps:[p]})});return G.map(g=>{const dn=g.ps.filter(p=>tk[p]).length,all=dn===g.ps.length,key=act+':'+g.ps[0],open=!all||(ui.gOpen||{})[key];return `<button class="glabel gtog ${all?'all':''}" data-act="gTog" data-v="${key}" aria-expanded="${open}"><span>${esc(g.s)}</span><span class="num">${dn}/${g.ps.length}${all?' ✓':''}${all?`<i aria-hidden="true">${open?'▴':'▾'}</i>`:''}</span></button>${open?`<div class="tiles">${g.ps.map(p=>row(p,!!tk[p],act)).join('')}</div>`:''}`}).join('')};
+  const row=(p,on,act)=>{const ol=P.oln.get(p)||null;return `<div class="rw ${on?'dn':''}"><button class="cb ${on?'on':''}" data-act="${act}" data-p="${p}" aria-label="Mark page ${p} recited">✓</button><span class="rw-t"><b>${ql(p,'Page '+p,ol)}</b>${ol?`<span>${linesTxt(ol)}</span>`:''}</span><span class="rowend">${mvIcon(p,ol)}${misBtn([p])}</span></div>`};
+  const grouped=(ps,act,tk)=>{const G=[];ps.forEach(p=>{const sn=surahOf(p),g=G[G.length-1];if(g&&g.s===sn)g.ps.push(p);else G.push({s:sn,ps:[p]})});return G.map(g=>{const dn=g.ps.filter(p=>tk[p]).length,all=dn===g.ps.length,key=act+':'+g.ps[0],open=!all||(ui.gOpen||{})[key];return `<button class="glabel gtog ${all?'all':''}" data-act="gTog" data-v="${key}" aria-expanded="${open}"><span>${esc(g.s)}</span><span class="num">${dn}/${g.ps.length}${all?' ✓':''}${all?`<i aria-hidden="true">${open?'▴':'▾'}</i>`:''}</span></button>${open?`<div class="rws">${g.ps.map(p=>row(p,!!tk[p],act)).join('')}</div>`:''}`}).join('')};
   if(s.rDone){const ex=S.revExtra[t]||[];const lastEx=ex.length?ex[ex.length-1]:null;const lp=lastEx?(lastEx.pages||lastEx):(S.revLog[t]||[]);
     h+=topCard('Revise','long',pgsTxt(lp),lp.length,lp.length,canUndo?`<button class="all" data-act="revUndo">Undo</button>`:'',dayTxt);
   }else{
@@ -563,15 +583,15 @@ function vSettings(){
    +card('Repetitions',`<p class="small muted" style="margin:-4px 0 10px">Memorize · Strengthen days</p><div class="ints">${opt('light','Light')}${opt('standard','Standard')}${opt('strong','Strong')}${opt('custom','Custom')}</div>${ui.intHint||k==='custom'?`<p class="small muted" style="margin:10px 0 0">Set your own counts in <button class="lnk" data-act="sset" data-v="steps">Memorize</button> and <button class="lnk" data-act="sset" data-v="lock">Strengthen</button>.</p>`:''}`)
    +`<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Pause Memorize</b><div class="small muted">${pz?'Paused since '+fmt(fromKey(S.pause.since||TODAY()),{month:'short',day:'numeric'})+' · revision continues':'Stop new portions for a while. Strengthen, Seal and Revise continue.'}</div></div><button class="sw ${pz?'on':''}" data-act="pauseTog" aria-pressed="${pz}" aria-label="Pause Memorize"></button></section><section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Catch up first</b><div class="small muted">Missed a day? Memorize waits until Strengthen is caught up.</div></div><button class="sw ${st.lockLate?'on':''}" data-act="lockTog" aria-pressed="${!!st.lockLate}" aria-label="Catch up first"></button></section>`}
   if(sec==='steps'){const add=STEP_STD.filter(q=>!st.steps.some(z=>z.id===q[0]));
-    return head('Memorize','The steps for today’s portion, in order. 1× is a tick, more is a counter.','new')+card('',`<div class="slist">${st.steps.length?st.steps.map((z,k)=>`<div class="srow v2"><input type="text" id="step-${z.id}" data-step-label="${z.id}" value="${esc(z.label||STEP_NAMES[z.id]||'')}" aria-label="Step name"><div class="sbtns"><label class="cnt">×<input type="number" id="cnt-${z.id}" data-stepcount="${z.id}" min="1" max="500" value="${z.count}" inputmode="numeric" aria-label="How many times"></label><button class="mini" data-act="stepMove" data-id="${z.id}" data-dir="-1" ${k?'':'disabled'} aria-label="Move up">↑</button><button class="mini" data-act="stepMove" data-id="${z.id}" data-dir="1" ${k<st.steps.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="mini" data-act="stepDel" data-id="${z.id}" aria-label="Remove step" ${st.steps.length<=1?'disabled':''}>✕</button></div></div>`).join(''):'<div class="empty">No steps. Add one below.</div>'}</div>`)
+    return head('Memorize','What you do to memorize a portion, in order. A step set to 1 shows as a tick. More than 1 shows as a counter.','new')+card('',`<div class="slist">${st.steps.length?st.steps.map((z,k)=>`<div class="srow v2"><input type="text" id="step-${z.id}" data-step-label="${z.id}" value="${esc(z.label||STEP_NAMES[z.id]||'')}" aria-label="Step name"><div class="sbtns"><label class="cnt">×<input type="number" id="cnt-${z.id}" data-stepcount="${z.id}" min="1" max="500" value="${z.count}" inputmode="numeric" aria-label="How many times"></label><button class="mini" data-act="stepMove" data-id="${z.id}" data-dir="-1" ${k?'':'disabled'} aria-label="Move up">↑</button><button class="mini" data-act="stepMove" data-id="${z.id}" data-dir="1" ${k<st.steps.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="mini" data-act="stepDel" data-id="${z.id}" aria-label="Remove step" ${st.steps.length<=1?'disabled':''}>✕</button></div></div>`).join(''):'<div class="empty">No steps. Add one below.</div>'}</div>`)
     +card('Add a step',`${add.length?`<div class="qadd">${add.map(q=>`<button class="flag" data-act="stepAddStd" data-id="${q[0]}">+ ${q[1]}${q[2]>1?' '+q[2]+'×':''}</button>`).join('')}</div>`:''}<div class="row" style="margin-top:0"><input type="text" id="new-step" placeholder="Your own, e.g. Recite to my teacher" class="txt"><button class="btn" data-act="stepAdd">Add</button></div>`)}
-  if(sec==='lock'){const l=pageLadder();return head('Strengthen','Change the counts, or add a day.','recent')+card('',l.map((c,i)=>`<div class="field"><div class="fl"><b>Day ${i+1}</b></div><label class="cnt"><input type="number" data-lad="${i}" min="1" max="500" value="${c}" inputmode="numeric">×</label></div>`).join('')+`<div class="row"><button class="btn" data-act="ladAdd" ${l.length>=7?'disabled':''}>+ Add a day</button><button class="btn" data-act="ladDel" ${l.length<=1?'disabled':''}>Remove last day</button></div>`)}
-  if(sec==='weakset'){const l=weakLadder();return head('Weak pages','','weak')+card('',l.map((c,i)=>`<div class="field"><div class="fl"><b>Day ${i+1}</b></div><label class="cnt"><input type="number" data-wlad="${i}" min="1" max="500" value="${c}" inputmode="numeric">×</label></div>`).join('')+`<div class="row"><button class="btn" data-act="wladAdd" ${l.length>=7?'disabled':''}>+ Add a day</button><button class="btn" data-act="wladDel" ${l.length<=1?'disabled':''}>Remove last day</button></div>`)+`<button class="btn block" data-act="tab" data-v="weak">Open Weak pages</button>`}
-  if(sec==='recent')return head('Seal','','short')+card('',num('connTarget','Days','Once a day for this many days',1,60,'days'));
-  if(sec==='full')return head('Revise','Set one, the other follows.','long')+card('',`${(()=>{const N=plan().old.length,pp=revPpd(),d=revCyc(N);return `<div class="calc" data-n="${N}"><label><input type="number" id="calc-ppd" data-calc="ppd" min="1" max="604" value="${pp}" inputmode="numeric"><span>pages a day</span></label><span class="calc-x" aria-hidden="true">⇄</span><label><input type="number" id="calc-days" data-calc="days" min="1" max="604" value="${d}" inputmode="numeric"><span>days for all ${N} pages</span></label></div>`})()}`)+card('',revRange(st));
+  if(sec==='lock'){const l=pageLadder();return head('Strengthen','How many times you recite a new portion on each of the days after you memorize it.','recent')+card('',l.map((c,i)=>`<div class="field"><div class="fl"><b>Day ${i+1}</b></div><label class="cnt"><input type="number" data-lad="${i}" min="1" max="500" value="${c}" inputmode="numeric">×</label></div>`).join('')+`<div class="row"><button class="btn" data-act="ladAdd" ${l.length>=7?'disabled':''}>+ Add a day</button><button class="btn" data-act="ladDel" ${l.length<=1?'disabled':''}>Remove last day</button></div>`)}
+  if(sec==='weakset'){const l=weakLadder();return head('Weak pages','How many times you recite a weak page on each day.','weak')+card('',l.map((c,i)=>`<div class="field"><div class="fl"><b>Day ${i+1}</b></div><label class="cnt"><input type="number" data-wlad="${i}" min="1" max="500" value="${c}" inputmode="numeric">×</label></div>`).join('')+`<div class="row"><button class="btn" data-act="wladAdd" ${l.length>=7?'disabled':''}>+ Add a day</button><button class="btn" data-act="wladDel" ${l.length<=1?'disabled':''}>Remove last day</button></div>`)+`<button class="btn block" data-act="tab" data-v="weak">Open Weak pages</button>`}
+  if(sec==='recent')return head('Seal','How many days a new portion stays in Seal before it moves to Revise.','short')+card('',num('connTarget','Days','Once a day for this many days',1,60,'days'));
+  if(sec==='full')return head('Revise','Choose how many pages to revise a day, or how many days a full round takes. Changing one sets the other.','long')+card('',`${(()=>{const N=plan().old.length,pp=revPpd(),d=revCyc(N);return `<div class="calc" data-n="${N}"><label><input type="number" id="calc-ppd" data-calc="ppd" min="1" max="604" value="${pp}" inputmode="numeric"><span>pages a day</span></label><span class="calc-x" aria-hidden="true">⇄</span><label><input type="number" id="calc-days" data-calc="days" min="1" max="604" value="${d}" inputmode="numeric"><span>days for all ${N} pages</span></label></div>`})()}`)+card('',revRange(st));
   if(sec==='look'||sec==='mushaf')return head('Appearance')+card('',`<div class="field"><div class="fl"><b>App theme</b><span>Or tap the sun and moon at the top</span></div><select id="set-theme" data-set="theme"><option value="auto" ${(st.theme||'auto')==='auto'?'selected':''}>Match my phone</option><option value="light" ${st.theme==='light'?'selected':''}>Light</option><option value="dark" ${st.theme==='dark'?'selected':''}>Dark</option></select></div><div class="field"><div class="fl"><b>Mushaf pages</b><span>Madinah mushaf · page images from the quran.com images project, as used by Quran for Android</span></div><select id="set-mvTheme" data-set="mvTheme"><option value="auto" ${(st.mvTheme||'auto')==='auto'?'selected':''}>Match the app</option><option value="light" ${st.mvTheme==='light'?'selected':''}>Light</option><option value="dark" ${st.mvTheme==='dark'?'selected':''}>Dark</option></select></div>`);
   if(sec==='demo')return head('Try a demo','Fills the app with about 2–3 weeks of sample pages so you can see how every step looks. Your own progress isn’t touched, and nothing is saved.')+card('',`<div class="row" style="margin-top:0;flex-direction:column;align-items:stretch"><button class="btn pri" data-act="demo" data-v="half">½ page a day</button><button class="btn" data-act="demo" data-v="3L">3 lines a day</button><button class="btn" data-act="demo" data-v="1">1 page a day</button></div>`);
-  if(sec==='data')return head('Backup and data','Your progress is saved on this device. Save a backup now and then so you never lose it.')+card('Backup',`
+  if(sec==='data')return head('Backup and data','Your progress is saved on this device. Save a backup now and then so you never lose it.')+(rescueInfo()?card('Earlier progress found',`<p class="small muted" style="margin:-4px 0 10px">A copy with ${rescueInfo().pages} pages memorized was kept on this device when an update could not load it.</p><div class="row" style="margin-top:0"><button class="btn pri" data-act="rescueUse">Restore it</button></div>`):'')+card('Backup',`
    <div class="row" style="margin-top:0"><button class="btn pri" data-act="exportBk">Save a backup</button><button class="btn" data-act="importPick">Restore from backup</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
    ${ui.pendingImport?`<div class="confirm" style="margin-top:10px">Replace everything here with the backup from ${esc(ui.pendingImport.when)} (${ui.pendingImport.pages} pages memorized)?<div class="row"><button class="btn warn" data-act="importYes">Replace with backup</button><button class="btn" data-act="importNo">Cancel</button></div></div>`:''}
    ${ui.msg?`<p class="small" style="margin:10px 0 0">${esc(ui.msg)}</p>`:''}`)
@@ -625,7 +645,7 @@ function weakAddCard(){const mem=memorizedSet();const ss=[];SURAHS.forEach((x,i)
   return `<section class="card"><div class="card-h"><h2>Add a whole surah</h2></div><div class="wadd"><select id="wk-s" aria-label="Surah">${ss.reverse().map(([n,nm,c])=>`<option value="${n}">${esc(nm)} · ${c} page${c>1?'s':''}</option>`).join('')}</select><select id="wk-n" aria-label="Pages a day">${[1,2,3,4,5].map(n=>`<option value="${n}" ${n===2?'selected':''}>${n} a day</option>`).join('')}</select><button class="btn" data-act="wkRange">Add</button></div></section>`}
 function vWeakP(){const W=wkItems(TODAY(),true),t=TODAY(),now=W.filter(x=>!x.pending);
   let h=topCard('Weak pages','weak','',now.filter(x=>x.doneToday).length,now.length);
-  if(!W.length)return h+`<section class="card"><div class="empty">No weak pages. Tap ⚑ on a page in Seal or Revise, or add a surah below.</div></section>`+weakAddCard();
+  if(!W.length)return h+`<section class="card"><div class="empty">No weak pages. When you make mistakes on a page in Seal or Revise, tap its flag ⚑ and it will appear here.</div></section>`+weakAddCard();
   const tm=W.filter(x=>x.pending&&S.wk[x.p].since<=t),later=W.filter(x=>x.pending&&S.wk[x.p].since>t);
   const G=[];now.slice().sort((a,b)=>b.target-a.target||a.p-b.p).forEach(x=>{let g=G.find(q=>q.t===x.target);if(!g)G.push(g={t:x.target,xs:[]});g.xs.push(x)});
   h+=G.map(g=>`<div class="rgp"><div class="rgp-h"><span class="rep">${g.t}×</span><span class="sn">${esc([...new Set(g.xs.map(x=>surahOf(x.p)))].join(' · '))}</span><span class="num">${g.xs.filter(x=>x.doneToday).length}/${g.xs.length}</span></div><div class="tiles">${g.xs.map(x=>`<div class="pg ${x.doneToday?'dn':''}"><div class="pg-h"><b>${ql(x.p,'Page '+x.p)}</b>${x.doneToday?'<span class="ok">✓ Done</span>':''}<span class="rowend">${mvIcon(x.p,null,'wk:'+x.p)}${misBtn([x.p])}</span></div><div class="pg-r"><button class="cb ${x.doneToday?'on':''}" data-act="wkFill" data-p="${x.p}" aria-label="Mark page ${x.p} done">✓</button>${pgGlyph([1,PL(x.p)],PL(x.p))}<span class="t">Whole page</span>${splPill(x.count,x.target,x.doneToday,`data-act="wkUndo" data-p="${x.p}"`,`data-act="wkClean" data-p="${x.p}"`)}</div></div>`).join('')}</div></div>`).join('');
@@ -657,7 +677,7 @@ function mzCounter(p,st,multi){const ss=stepState(p,st);if(!ss.length)return '<d
   return `<div class="mz-c">${h}</div>`}
 function wkSlot(t){let s=t;while(Object.values(S.wk).filter(w=>w.since===s).length>=2)s=nextDay(s);return s}
 /* called by the Android app for the back button */
-function goBack(){if(ui.mv){mvClose();return'stay'}if(ui.tab==='settings'&&ui.sset){act('sset',{v:''});return'stay'}if(ui.tab!=='today'){act('tab',{v:'today'});return'stay'}return'exit'}
+function goBack(){if(ui.mv){mvClose();return'stay'}if(ui.help){act('helpClose',{});return'stay'}if(ui.add){act('addClose',{});return'stay'}if(ui.tab==='settings'&&ui.sset){act('sset',{v:''});return'stay'}if(ui.tab!=='today'){act('tab',{v:'today'});return'stay'}return'exit'}
 function addUnits(a){const U=[];
   if(a.by==='surah'){const n=+a.s;if(!(n>=1&&n<=114))return U;seqItems().filter(x=>x.ss.includes(n)).forEach(x=>U.push({pages:[x.p],keys:itemShared(x)?[x.k]:null}))}
   else if(a.by==='pages'){let p=parseInt(a.a,10),q=parseInt(a.b,10);if(!(p>=1&&p<=TOTAL))return U;if(!(q>=1))q=p;if(p>q)[p,q]=[q,p];q=Math.min(q,TOTAL,p+199);for(let i=p;i<=q;i++)U.push({pages:[i]})}
@@ -694,11 +714,11 @@ function revRange(st){const P=plan(),rj=st.revJuz,on=!!(rj&&rj.length>=0&&Array.
   h+=`<div class="field"><div class="fl"><b>Next part starts at page</b><span>${sp?esc(surahOf(sp))+' · Juz '+juzOf(sp):''}</span></div><label class="cnt"><input type="number" id="rev-start" min="1" max="${TOTAL}" value="${sp}" inputmode="numeric"></label></div>`;
   return h}
 function stepIns(k){const lad=pageLadder(),tg=Math.max(1,S.settings.connTarget|0);
-  if(k==='new')return `Learn today’s portion, then recite it ${dayOneReps()||20}× from memory.`;
-  if(k==='recent')return lad.length===2?`Recite yesterday’s portion ${lad[0]}×, and the day before’s ${lad[1]}×.`:`Recite each new portion ${lad.map(c=>c+'×').join(', then ')} on the days after.`;
-  if(k==='short')return `Recite each portion once a day for ${tg} days.`;
-  if(k==='long'){const N=plan().old.length,c=revCyc(N);return N?`Recite a part each day. All ${N} pages every ${c} day${c>1?'s':''}.`:'Recite a part each day, in mushaf order.'}
-  if(k==='weak'){const w=weakLadder(),d=['today','tomorrow'];return `Extra: ${w.map((c,i)=>c+'× '+(d[i]||'the next day')).join(', ')}, then it’s off the list.`}
+  if(k==='new')return `Learn today’s portion until you can say it without looking. Then recite it ${dayOneReps()||20} times from memory.`;
+  if(k==='recent')return lad.length===2?`Recite yesterday’s portion ${lad[0]} times and the day before’s ${lad[1]} times, from memory.`:`Recite each recent portion from memory. The count goes ${lad.join(', then ')} over ${lad.length} days.`;
+  if(k==='short')return `Recite each of these once today, from memory. Each one stays here for ${tg} days.`;
+  if(k==='long'){const N=plan().old.length,c=revCyc(N);return N?(c>1?`Recite today’s pages from memory. You go through all ${N} pages every ${c} days.`:`Recite all ${N} page${N>1?'s':''} from memory every day.`):'Pages you have finished sealing come here to be revised, a few each day.'}
+  if(k==='weak'){const w=weakLadder(),d=['today','tomorrow'];return `Extra practice for pages with mistakes: ${w.map((c,i)=>c+' times '+(d[i]||'the day after')).join(', ')}. Then the page leaves this list.`}
   return ''}
 function heroRing(n,f,sm){const r=33,C=2*Math.PI*r;return `<span class="rg"><svg class="r" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--track)" stroke-width="4"/>${f>0?`<circle cx="36" cy="36" r="${r}" fill="none" stroke="var(--ring)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*Math.min(1,f)).toFixed(1)} ${C.toFixed(1)}"/>`:''}</svg><b>${n}</b></span>`}
 function miniRing(sz,sw,x,fs){const r=(sz-sw)/2-1,C=2*Math.PI*r,f=x.st==='done'?1:x.st==='empty'?0:Math.min(1,x.f||0);const cls=x.st==='done'?'dn':x.st==='empty'?'em':'';
@@ -708,9 +728,9 @@ function splPill(count,target,done,minus,plus){return `<span class="spl ${done?'
 function render(){if(ui.sim)return;
   const isStep=['memorize','recent','connection','revision'].includes(ui.tab);
   const v={weak:vWeakP,today:vToday,memorize:vMemorize,recent:vRecent,connection:vConnection,revision:vRevision,progress:vProgress,settings:vSettings}[ui.tab]||vToday;
-  document.getElementById('app').innerHTML=(DEMO?`<div class="demo-bar"><span><b>Demo</b> · ${esc(amtLabel(ui.demo))} a day · nothing is saved</span><button data-act="demoExit">Exit demo</button></div>`:'')+(ui.tab==='today'?header():isStep||ui.tab==='weak'||ui.tab==='progress'||(ui.tab==='settings'&&!ui.sset)?stepBar(ui.tab):'')+`<main class="stack">${v()}</main>`+(isStep?`<div class="nxbar">${nextStep(ui.tab)}</div>`:'')+helpSheet()+addSheet();
+  document.getElementById('app').innerHTML=(DEMO?`<div class="demo-bar"><span><b>Demo</b> · ${esc(amtLabel(ui.demo))} a day · nothing is saved</span><button data-act="demoExit">Exit demo</button></div>`:'')+(ui.tab==='today'?(needsSetup()?'':header()):isStep||ui.tab==='weak'||ui.tab==='progress'||(ui.tab==='settings'&&!ui.sset)?stepBar(ui.tab):'')+`<main class="stack">${v()}</main>`+(isStep?`<div class="nxbar">${nextStep(ui.tab)}</div>`:'')+helpSheet()+addSheet();
   const s=status();
-  {const nv=document.getElementById('nav'),L=todaySteps(s),T=[['today','Today','<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>']].concat(L.map(x=>[x.tab,{memorize:'Memorize',recent:'Strengthen',connection:'Seal',revision:'Revise'}[x.tab],sIcon(x.c),x.st]));nv.hidden=false;
+  {const nv=document.getElementById('nav'),L=todaySteps(s),T=[['today','Today','<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>']].concat(L.map(x=>[x.tab,{memorize:'Memorize',recent:'Strengthen',connection:'Seal',revision:'Revise'}[x.tab],sIcon(x.c),x.st]));nv.hidden=ui.tab==='today'&&needsSetup();
     nv.innerHTML=`<div class="in" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k,l,ic,stt])=>`<button class="${ui.tab===k?'on':''}" data-act="tab" data-v="${k}" aria-current="${ui.tab===k?'page':'false'}"><span class="ico">${ic}${stt==='done'?'<span class="nck">✓</span>':''}</span>${l}</button>`).join('')}</div>`}
   pushWidget();
 }
@@ -726,19 +746,17 @@ function act(a,d){
 case 'themeTog':S.settings.theme=appDark()?'light':'dark';applyTheme();save();render();return;
 case 'sset':ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';render();window.scrollTo(0,0);return;
     case 'tab':ui.help=null;ui.sset=null;ui.tab=d.v;ui.menu=null;ui.aheadMem=ui.aheadConn=ui.ahead=false;ui.confirmReset=ui.confirmUndo=false;ui.msg='';ui.pendingImport=null;changed=false;render();window.scrollTo(0,0);return;
-    case 'noop':return;
     case 'openStep':ui.openStep[p]=+d.i;render();return;
     case 'dayPpd':{const wd=workTarget().date,lg=log(wd),v=normAmt(d.v),b=workTarget(),p0=b.pages[0],k0=p0?pkey(p0):null;if(v===st.ppd)delete lg.ppd;else lg.ppd=v;const a2=workTarget();if(p0&&a2.pages[0]===p0){const k1=pkey(p0);if(k1!==k0&&S.pp[k0]&&!S.pp[k1]){S.pp[k1]=S.pp[k0];delete S.pp[k0]}}ui.openStep={};break}
     case 'exportBk':exportBackup();return;
     case 'importPick':{const f=document.getElementById('importFile');if(f){f.value='';f.click()}return}
     case 'importNo':ui.pendingImport=null;render();return;
-    case 'importYes':{if(!ui.pendingImport)return;S=normalize(ui.pendingImport.state);ui.pendingImport=null;ui.msg='Backup restored.';ui.openStep={};break}
+    case 'rescueUse':{const r=rescueInfo();if(!r)return;ui.pendingImport={state:r.state,when:'before the failed update',pages:r.pages,rescue:1};ui.msg='';render();return}
+    case 'importYes':{if(!ui.pendingImport)return;S=normalize(ui.pendingImport.state);if(ui.pendingImport.rescue){try{localStorage.removeItem(LS+'-rescue')}catch(e){}ui.rescue=null}ui.pendingImport=null;ui.msg='Backup restored.';ui.openStep={};break}
     case 'inc':{const x=pst(p),z=st.steps.find(q=>q.id===d.id);if(!z)return;setCount(x,d.id,Math.min(z.count,getCount(x,d.id)+1));buzz();if(z.count>10)keepAwake();break}
     case 'dec':{const x=pst(p);setCount(x,d.id,getCount(x,d.id)-1);break}
     case 'tog':{const x=pst(p);setCount(x,d.id,getCount(x,d.id)?0:1);break}
-    case 'dot':{const x=pst(p),i=+d.i;setCount(x,d.id,getCount(x,d.id)>=i?i-1:i);break}
     case 'recBad':{const x=pst(p);setCount(x,'rec',0);break}
-    case 'stepOn':{const z=st.steps.find(q=>q.id===d.id);if(z)z.on=!z.on;break}
     case 'stepMove':{const k=st.steps.findIndex(q=>q.id===d.id),m=k+(+d.dir);if(k<0||m<0||m>=st.steps.length)return;const t2=st.steps[k];st.steps[k]=st.steps[m];st.steps[m]=t2;break}
     case 'stepDel':st.steps=st.steps.filter(q=>q.id!==d.id);break;
     case 'stepAddStd':{const sd=STEP_STD.find(q=>q[0]===d.id);if(!sd||st.steps.some(z=>z.id===d.id))return;const z={id:d.id,on:true,req:true,count:sd[2]},ord=STEP_STD.map(q=>q[0]),oi=ord.indexOf(d.id),at=st.steps.findIndex(q=>ord.indexOf(q.id)>oi);if(at>=0)st.steps.splice(at,0,z);else st.steps.push(z);break}
@@ -746,12 +764,13 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'aheadMemOpen':ui.aheadMem=true;ui.openStep={};render();return;
     case 'aheadMemClose':ui.aheadMem=false;ui.openStep={};render();return;
     case 'complete':{const tp=workTarget();if(tp.done||!tp.pages.length)return;{const sx=status();if(sx.locked||(tp.ahead&&!sx.yDone))return}ui.aheadMem=false;const L={n:Math.max(0,...S.lessons.map(l=>+l.n||0))+1,pages:tp.pages.slice(),date:tp.date,at:Date.now()};if(tp.keys&&tp.keys.length)L.keys=tp.keys.slice();if(tp.lines)L.lines=tp.lines.slice();S.lessons.push(L);S.lessons.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.n-b.n));break}
+    case 'strOpen':ui.strOpen=d.k;render();return;
     case 'y':{const x=plan().recent.find(q=>q.key===d.k);if(!x||x.doneToday)return;const lg=log();if(!lg.yc)lg.yc={};lg.yc[x.key]=Math.min(x.target,(lg.yc[x.key]||0)+1);
-      if(lg.yc[x.key]>=x.target){const l=x.l;if(x.tr.id==='q'){l.qpd=l.qd||null;l.qt=tSt(l,x.tr)+1;l.qd=t}else{l.psd=l.sd||null;l.st=tSt(l,x.tr)+1;l.sd=t}}buzz();keepAwake();break}
+      if(lg.yc[x.key]>=x.target){const l=x.l;l.psd=l.sd||null;l.st=tSt(l,x.tr)+1;l.sd=t;ui.strOpen=null}buzz();keepAwake();break}
     case 'yUndo':{const x=plan().recent.find(q=>q.key===d.k);if(!x)return;const lg=log();if(!lg.yc)lg.yc={};const l=x.l;
-      if(x.doneToday){if(x.tr.id==='q'){l.qt=Math.max(0,tSt(l,x.tr)-1);l.qd=l.qpd||null;delete l.qpd}else{if(l.ccAdded){S.cc[l.n]=Math.max(0,(S.cc[l.n]||0)-1);delete l.ccAdded}l.st=Math.max(0,tSt(l,x.tr)-1);l.sd=l.psd||null;delete l.psd}lg.yc[x.key]=x.target-1;break}
+      if(x.doneToday){if(l.ccAdded){S.cc[l.n]=Math.max(0,(S.cc[l.n]||0)-1);delete l.ccAdded}l.st=Math.max(0,tSt(l,x.tr)-1);l.sd=l.psd||null;delete l.psd;lg.yc[x.key]=x.target-1;break}
       lg.yc[x.key]=Math.max(0,(lg.yc[x.key]||0)-1);break}
-    case 'ladAdd':{const a=st.ladder||(st.ladder=[10,5]);if(a.length<7)a.push(Math.max(1,Math.ceil(a[a.length-1]/2)));break}
+    case 'ladAdd':{freezeGraduates();const a=st.ladder||(st.ladder=[10,5]);if(a.length<7)a.push(Math.max(1,Math.ceil(a[a.length-1]/2)));break}
     case 'ladDel':{if(st.ladder&&st.ladder.length>1)st.ladder.pop();break}
     case 'wladAdd':{const a=st.weakLad||(st.weakLad=[10,5]);if(a.length<7)a.push(Math.max(1,Math.ceil(a[a.length-1]/2)));break}
     case 'wladDel':{if(st.weakLad&&st.weakLad.length>1)st.weakLad.pop();break}
@@ -761,7 +780,6 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'connAheadClose':ui.aheadConn=false;render();return;
     case 'conn':{const lg=log();const n=d.n;if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}else{lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}break}
     case 'connAll':{const lg=log(),P=plan();const all=P.conn.every(l=>lg.conn[l.n]);P.conn.forEach(l=>{const n=l.n;if(all){if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}}else if(!lg.conn[n]){lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}});break}
-    case 'info':ui.info[d.v]=!infoOpen(d.v);render();return;
 case 'help':ui.help=d.v;render();return;
 case 'helpClose':ui.help=null;render();return;
     case 'yFill':{const x=plan().recent.find(q=>q.key===d.k);if(!x)return;if(x.doneToday){for(let i=0;i<x.target&&(plan().recent.find(q=>q.key===d.k)||{}).count>0;i++)act('yUndo',{k:d.k})}else{for(let i=x.count;i<x.target;i++)act('y',{k:d.k})}return}
@@ -781,11 +799,11 @@ case 'helpClose':ui.help=null;render();return;
         else{const dd=Math.max(1,Math.min(tgt,+ad.day||1));L.date=back(lad.length+dd);L.st=lad.length;L.sd=back(dd);S.cc[L.n]=dd-1}
         S.lessons.push(L);rec.ns.push(L.n)});
       S.lessons.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:(x.n-y.n));
-      ui.lastAdd=rec;ui.add=null;S.round=null;refreshDone();save();render();
+      ui.lastAdd=rec;ui.add=null;reviseReset();refreshDone();save();render();
       toast((U.length===1&&U[0].lines?cap(linesTxt(U[0].lines))+' of p. '+U[0].pages[0]:ps.length+' page'+(ps.length>1?'s':''))+' added to '+({lock:'Strengthen',recent:'Seal',full:'Revise'})[ad.to],'addUndo');return}
-    case 'addUndo':{const r=ui.lastAdd;if(!r)return;S.lessons=S.lessons.filter(l=>!r.ns.includes(l.n));r.ns.forEach(n=>delete S.cc[n]);st.prior=r.prior;ui.lastAdd=null;S.round=null;hideToast();refreshDone();save();render();return}
-    case 'revJuzMode':{if(d.v==='all')delete st.revJuz;else if(!Array.isArray(st.revJuz)){const mem=memorizedSet();st.revJuz=JUZ.map((_,i)=>i+1).filter(j=>[...mem].some(p=>juzOf(p)===j))}S.round=null;refreshDone();save();render();return}
-    case 'revJuzTog':{const j=+d.v;if(!Array.isArray(st.revJuz))return;st.revJuz=st.revJuz.includes(j)?st.revJuz.filter(x=>x!==j):st.revJuz.concat(j).sort((x,y)=>x-y);S.round=null;refreshDone();save();render();return}
+    case 'addUndo':{const r=ui.lastAdd;if(!r)return;S.lessons=S.lessons.filter(l=>!r.ns.includes(l.n));r.ns.forEach(n=>delete S.cc[n]);st.prior=r.prior;ui.lastAdd=null;reviseReset();hideToast();refreshDone();save();render();return}
+    case 'revJuzMode':{if(d.v==='all')delete st.revJuz;else if(!Array.isArray(st.revJuz)){const mem=memorizedSet();st.revJuz=JUZ.map((_,i)=>i+1).filter(j=>[...mem].some(p=>juzOf(p)===j))}reviseReset();refreshDone();save();render();return}
+    case 'revJuzTog':{const j=+d.v;if(!Array.isArray(st.revJuz))return;st.revJuz=st.revJuz.includes(j)?st.revJuz.filter(x=>x!==j):st.revJuz.concat(j).sort((x,y)=>x-y);reviseReset();refreshDone();save();render();return}
 case 'goSet':ui.tab='settings';ui.sset=d.v||null;ui.menu=null;render();window.scrollTo(0,0);return;
     case 'mv':{const ln=d.ln?d.ln.split('-').map(Number):null;mvOpen(p,ln&&ln.length===2&&!(ln[0]<=1&&ln[1]>=PL(p))?ln:null,d.ctx||null);return}
     case 'mvPlus':case 'mvMinus':{const c=ui.mv&&mvCtxInfo(ui.mv.ctx);if(!c)return;const [aa,dd]=a==='mvPlus'?c.plus:c.minus;if(a==='mvPlus'&&c.done)return;act(aa,dd);mvCnt();return}
@@ -797,22 +815,19 @@ case 'goSet':ui.tab='settings';ui.sset=d.v||null;ui.menu=null;render();window.sc
     case 'mvTest':if(ui.mv){ui.mv.test=!ui.mv.test;ui.mv.shown=0;mvRender()}return;
     case 'mvReveal':case 'mvTap':if(ui.mv&&ui.mv.test&&ui.mv.shown<(ui.mv.total||0)){ui.mv.shown++;mvRender()}return;
     case 'mvHide':if(ui.mv){ui.mv.shown=0;mvRender()}return;
-    case 'setupGo':S.setupSeen=1;ui.tab='settings';ui.sset='start';save();render();window.scrollTo(0,0);return;
-    case 'setupSkip':S.setupSeen=1;if(d.v==='baqarah'){S.settings.seqDir='baqarah';ITEMS=null;if(!(S.settings.priorTo>0))S.settings.priorTo=1}else{S.settings.seqDir='nas';ITEMS=null}break;
-    case 'intSet':{const k=d.v;if(k==='custom'){ui.intHint=1}else{ui.intHint=0;setInt(INT[k])}break}
+    case 'obGo':ui.ob=Math.max(1,Math.min(3,+d.v||1));render();window.scrollTo(0,0);return;
+    case 'obDir':{const v=d.v==='baqarah'?'baqarah':'nas';if(v!==(st.seqDir||'nas')){st.seqDir=v;st.priorTo=0;st.priorPart=0;ITEMS=null}ui.ob=ui.ob||1;break}
+    case 'obAmt':st.ppd=normAmt(d.v);ui.ob=3;break;
+    case 'obDone':S.setupSeen=1;if(fwd()&&!(st.priorTo>0))st.priorTo=1;ui.ob=0;S.round=null;window.scrollTo(0,0);break;
+    case 'intSet':{const k=d.v;if(k==='custom'){ui.intHint=1}else{ui.intHint=0;freezeGraduates();setInt(INT[k])}break}
     case 'demo':demoRun(d.v);return;
     case 'demoExit':DEMO=false;location.reload();return;
     case 'pauseTog':{if(S.pause&&S.pause.on)S.pause={on:false};else S.pause={on:true,since:t};ui.aheadMem=false;break}
-    case 'rangeTog':ui.rangeOpen=!ui.rangeOpen;changed=false;return;
-    case 'weak':ui.menu=null;if(S.wk[p]){delete S.wk[p];delete S.weak[p]}else{S.wk[p]={since:t,reviews:0,clean:0,last:null,level:2};S.weak[p]=1}break;
     case 'wkClean':{const w=S.wk[p];if(!w)return;const x=wkItems().find(q=>q.p===p);if(!x||x.doneToday)return;if(w.dn&&w.dn<t){w.k=(w.k|0)+1;w.dn=null}if(w.cd!==t){w.cd=t;w.c=0}w.c++;buzz();if(w.c>=x.target)w.dn=t;break}
     case 'wkUndo':{const w=S.wk[p];if(!w)return;if(w.dn===t){w.dn=null;w.cd=t;w.c=Math.max(0,(wkItems().find(q=>q.p===p)||{target:1}).target-1);break}if(w.cd===t&&w.c>0){w.c--;break}return}
     case 'wkRange':{const n=+document.getElementById('wk-s').value,per=Math.max(1,+document.getElementById('wk-n').value||2),mem=memorizedSet();const ps=surahBlock(n).filter(p=>mem.has(p)&&!S.wk[p]);ps.forEach((q,i)=>{const d=fromKey(t);d.setDate(d.getDate()+Math.floor(i/per));S.wk[q]={since:dk(d),k:0,c:0,cd:null,dn:null};S.weak[q]=1});save();render();toast(ps.length?ps.length+' page'+(ps.length>1?'s':'')+' added · '+per+' a day':'Already on the list');return}
     case 'mis':{const ps=String(d.ps).split(',').map(Number);const on=ps.some(q=>S.wk[q]);ps.forEach(q=>{if(on){delete S.wk[q];delete S.weak[q]}else{S.wk[q]={since:wkSlot(t),k:0,c:0,cd:null,dn:null};S.weak[q]=1}});
       if(!on){if(ui.tab==='connection'){const lg=log();P0().conn.filter(l=>l.pages.some(q=>ps.includes(q))).forEach(l=>{if(!lg.conn[l.n]){lg.conn[l.n]=1;S.cc[l.n]=(S.cc[l.n]||0)+1}})}else if(ui.tab==='revision')ps.forEach(q=>{S.revTicks[q]=1});refreshDone();save();render();toast('Marked weak');return}break}
-    case 'ext':{const n=d.n;S.ext[n]=(S.ext[n]|0)+3;refreshDone();save();render();toast('3 more days of Seal','extUndo');ui.lastExt=n;return}
-    case 'extUndo':{const n=ui.lastExt;if(n!=null&&S.ext[n]>=3){S.ext[n]-=3;if(!S.ext[n])delete S.ext[n]}hideToast();break}
-    case 'goWeak':ui.tab='revision';render();setTimeout(()=>{const el=document.getElementById('weak');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},30);return;
     case 'revAll':{const P=plan();const all=P.portion.every(q=>S.revTicks[q]);P.portion.forEach(q=>{if(all)delete S.revTicks[q];else S.revTicks[q]=1});break}
     case 'revChk':{if(S.revTicks[p])delete S.revTicks[p];else S.revTicks[p]=1;break}
     case 'revFinish':case 'revAheadFinish':{const P=plan();const extra=a==='revAheadFinish';
@@ -829,7 +844,7 @@ case 'goSet':ui.tab='settings';ui.sset=d.v||null;ui.menu=null;render();window.sc
     case 'revUndo':{const top=S.revStack[S.revStack.length-1];if(!top||!top.round||!(top.date>=t||top.doneOn===t))return;S.revStack.pop();
       S.round=JSON.parse(top.round);if(top.extra){const ex=S.revExtra[t]||[];ex.pop();if(!ex.length)delete S.revExtra[t]}else{delete S.revLog[top.date];delete S.revNum[top.date]}
       (top.ticks||[]).forEach(q=>S.revTicks[q]=1);ui.ahead=false;break}
-    case 'defaults':{ui.confirmReset=false;const keep={priorConn:st.priorConn,priorTo:st.priorTo,priorPart:st.priorPart,ppd:st.ppd,prior:st.prior,rest:st.rest};S.settings={...DEF,...keep,steps:STEP_DEF.map(q=>({...q}))};break}
+    case 'defaults':{ui.confirmReset=false;freezeGraduates();const keep={priorConn:st.priorConn,priorTo:st.priorTo,priorPart:st.priorPart,ppd:st.ppd,prior:st.prior,rest:st.rest};S.settings={...DEF,...keep,steps:STEP_DEF.map(q=>({...q}))};break}
     case 'undoLesson':ui.confirmUndo=true;changed=false;break;
     case 'undoNo':ui.confirmUndo=false;changed=false;break;
     case 'undoDone':{const L=ui.lastDone;if(!L)return;const i=S.lessons.indexOf(L);if(i<0)return;S.lessons.splice(i,1);delete S.cc[L.n];ui.lastDone=null;break}
@@ -839,17 +854,22 @@ case 'undoYes':{const i=S.lessons.map(l=>!l.manual).lastIndexOf(true);if(i>=0){c
     case 'resetYes':S=fresh();ui.confirmReset=false;ui.tab='today';break;
     default:return;
   }
-  if(p!=null&&['inc','dec','tog','dot','recBad'].includes(a))delete ui.openStep[p];
+  if(p!=null&&['inc','dec','tog','recBad'].includes(a))delete ui.openStep[p];
   if(['undoDone','revUndo','undoYes'].includes(a))hideToast();
   if(changed){refreshDone();save()}
   // finishing the last step saves the page; ticking the last page finishes the part
-  if(['inc','tog','dot'].includes(a)){const w=workTarget();if(!w.done&&w.pages.length&&w.pages.every(pageReady)){const sx=status();if(!(sx.locked||(w.ahead&&!sx.yDone))){const what=w.lines?linesTxt(w.lines).replace(/^l/,'L')+' of p. '+w.pages[0]:'Page '+range(w.pages);act('complete',{});ui.lastDone=S.lessons.reduce((m,l)=>l.at&&(!m||l.at>m.at)?l:m,null);toast(what+' memorized','undoDone');return}}}
+  if(['inc','tog'].includes(a)){const w=workTarget();if(!w.done&&w.pages.length&&w.pages.every(pageReady)){const sx=status();if(!(sx.locked||(w.ahead&&!sx.yDone))){const what=w.lines?linesTxt(w.lines).replace(/^l/,'L')+' of p. '+w.pages[0]:'Page '+range(w.pages);act('complete',{});ui.lastDone=S.lessons.reduce((m,l)=>l.at&&(!m||l.at>m.at)?l:m,null);toast(what+' memorized','undoDone');return}}}
   if(a==='revChk'||a==='revAll'){const P=plan();if(!P.rDone&&P.portion.length&&P.portion.every(q=>S.revTicks[q])){const lb='Part '+P.partNo+' of '+P.nParts;act('revFinish',{});toast(lb+' done','revUndo');return}
     if(P.rDone&&ui.ahead&&P.ahead.length&&P.ahead.every(q=>S.revTicks[q])){const lb='Part '+P.partNo+' of '+P.nParts;act('revAheadFinish',{});toast(lb+' done','revUndo');return}}
   render();
 }
-document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.pg-r');if(r&&!e.target.closest('button,a,input,select,label')){const b=r.querySelector('.spl .pl')||(!r.querySelector('.spl')&&r.querySelector('.cb'));if(b){e.preventDefault();e.stopPropagation();b.click()}}},true);
-document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]:not([data-stop]):not(#help)'))return;const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset)});
+document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.pg-r,div.rw');if(r&&!e.target.closest('button,a,input,select,label')){const b=r.querySelector('.spl .pl')||(!r.querySelector('.spl')&&r.querySelector('.cb'));if(b){e.preventDefault();e.stopPropagation();b.click()}}},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]:not([data-stop]):not(#help):not(#addsh)'))return;const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset)});
+/* A saved state that could not be loaded is kept under LS+'-rescue'. Offer it back when it holds
+   more memorized pages than what is here now. */
+function rescueInfo(){if(DEMO)return null;if(ui.rescue!==undefined)return ui.rescue;ui.rescue=null;
+  try{const raw=localStorage.getItem(LS+'-rescue');if(raw){const here=memorizedSet().size,prev=S;let pages=0;try{S=normalize(JSON.parse(raw));pages=memorizedSet().size}finally{S=prev}if(pages>here)ui.rescue={state:JSON.parse(raw),pages}}}catch(e){}
+  return ui.rescue}
 async function exportBackup(){
   const data=JSON.stringify({app:'tikrar-tracker',version:1,exported:new Date().toISOString(),state:S});
   const name='tikrar-backup-'+TODAY()+'.json';ui.msg='';
@@ -867,24 +887,17 @@ document.addEventListener('change',e=>{
   if(e.target.dataset&&e.target.dataset.add&&ui.add){ui.add[e.target.dataset.add]=e.target.value;render();return}
   if(e.target.id==='rev-start'){let v=parseInt(e.target.value,10);if(v>=1&&v<=TOTAL){S.revLast=v-1;S.round=null;refreshDone();save()}setTimeout(render,0);return}
   {const t=e.target,lk=t.dataset&&(t.dataset.lad!=null?'ladder':t.dataset.wlad!=null?'weakLad':null);if(lk){const i=+(t.dataset.lad!=null?t.dataset.lad:t.dataset.wlad);let v=parseInt(t.value,10);v=isNaN(v)?1:Math.max(1,Math.min(500,v));const a=S.settings[lk]||(S.settings[lk]=[10,5]);a[i]=v;refreshDone();save();setTimeout(render,0);return}}
-  const ie=e.target.closest&&e.target.closest('[data-int]');if(ie){const v=intVals();let n=parseInt(ie.value,10);v[+ie.dataset.int]=isNaN(n)?1:Math.max(1,Math.min(500,n));S.settings.intensity='custom';setInt(v);refreshDone();save();setTimeout(render,0);return}
-  const cc=e.target.closest&&e.target.closest('[data-calc]');if(cc){const box=cc.closest('.calc'),N=Math.max(1,+box.dataset.n||1);let v=parseInt(cc.value,10);if(!(v>0))v=1;const nv=Math.max(1,Math.min(604,cc.dataset.calc==='ppd'?v:Math.ceil(N/v)));if(nv!==S.settings.revPpd){S.settings.revPpd=nv;refreshDone();save()}setTimeout(render,0);return}
+  const cc=e.target.closest&&e.target.closest('[data-calc]');if(cc){const box=cc.closest('.calc'),N=Math.max(1,+box.dataset.n||1);let v=parseInt(cc.value,10);if(!(v>0))v=1;const nv=Math.max(1,Math.min(604,cc.dataset.calc==='ppd'?v:Math.ceil(N/v)));if(nv!==S.settings.revPpd){S.settings.revPpd=nv;reviseReplan();refreshDone();save()}setTimeout(render,0);return}
   if(e.target&&e.target.id==='importFile'){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const st=o&&o.app==='tikrar-tracker'?o.state:(o&&o.settings&&o.lessons?o:null);if(!st)throw 0;const n=normalize(st),prev=S;S=n;const pages=memorizedSet().size;S=prev;ui.pendingImport={state:st,when:o.exported?new Date(o.exported).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'this file',pages,lessons:n.lessons.length};ui.msg=''}catch(err){ui.pendingImport=null;ui.msg='That file isn’t a Tikrar backup.'}render()};r.readAsText(f);return}
   const lb=e.target.closest('[data-step-label]');if(lb){const z=S.settings.steps.find(q=>q.id===lb.dataset.stepLabel);if(z){const v=lb.value.trim().slice(0,80);if(z.custom){if(v)z.label=v}else{if(v&&v!==STEP_NAMES[z.id])z.label=v;else delete z.label}}refreshDone();save();render();return}
-  const wn=e.target.closest('[data-wknote]');if(wn){const w=S.wk[wn.dataset.wknote];if(w){w.note=wn.value.trim().slice(0,200);save()}return}
   const sc=e.target.closest('[data-stepcount]');if(sc){const z=S.settings.steps.find(q=>q.id===sc.dataset.stepcount);if(z){let v=parseInt(sc.value,10);z.count=isNaN(v)?1:Math.max(1,Math.min(500,v));}refreshDone();save();render();return}
   const el=e.target.closest('[data-set]');if(!el)return;
-  if(el.dataset.dayamt){act('dayPpd',{v:el.value});return}
-  if(el.dataset.lad!=null){const i=+el.dataset.lad;let v=parseInt(el.value,10);if(isNaN(v))v=1;S.settings.ladder[i]=Math.max(1,Math.min(200,v));refreshDone();save();render();return}
-  if(el.dataset.set==='ladder'){const v=el.value.split(/[^0-9]+/).map(x=>parseInt(x,10)).filter(x=>x>=1&&x<=200).slice(0,6);S.settings.ladder=v.length?v:[10,5];refreshDone();save();render();return}
   if(el.dataset.set==='ppd'){S.settings.ppd=normAmt(el.value);refreshDone();save();render();return}const k=el.dataset.set,st=S.settings;
-  if(k==='prior')st.prior=el.value.trim();
-  else if(k==='mvTheme')st.mvTheme=['light','dark'].includes(el.value)?el.value:'auto';
+  if(k==='mvTheme')st.mvTheme=['light','dark'].includes(el.value)?el.value:'auto';
   else if(k==='theme'){st.theme=['light','dark'].includes(el.value)?el.value:'auto';applyTheme()}
   else if(k==='seqDir'){const nv=el.value==='baqarah'?'baqarah':'nas';if(nv!==(st.seqDir||'nas')){const ps=[...priorSet()].sort((x,y)=>x-y),rg=[];ps.forEach(q=>{const r=rg[rg.length-1];if(r&&r[1]===q-1)r[1]=q;else rg.push([q,q])});st.prior=rg.map(r=>r[0]===r[1]?''+r[0]:r[0]+'-'+r[1]).join(', ');st.priorTo=0;st.priorPart=0;st.seqDir=nv;ITEMS=null;if(nv==='baqarah'&&!priorSet().has(1)&&!S.lessons.length)st.priorTo=1}}
-  else if(k==='order')st.order=['surah','forward','backward'].includes(el.value)?el.value:'surah';
   else{if(k==='priorTo')st.priorPart=0;
-  const lim={partReps:[1,100],partKeep:[0,100],revPpd:[5,200],dayStart:[0,6],joinReps:[0,200],weakClear:[1,60],weakL1:[1,200],weakL2:[1,200],weakL3:[1,200],priorConn:[0,604],priorTo:[0,114],priorPart:[0,300],ppd:[1,5],listen:[1,10],rec:[1,10],reps:[1,200],yreps:[1,50],connTarget:[1,60],cycle:[1,60]}[k];let v=parseInt(el.value,10);if(isNaN(v))v=DEF[k];v=Math.max(lim[0],Math.min(lim[1],v));if(k==='priorConn')v=Math.min(v,priorSet().size);st[k]=v}
+  const lim={dayStart:[0,6],priorTo:[0,114],priorPart:[0,300],connTarget:[1,60]}[k];if(!lim)return;let v=parseInt(el.value,10);if(isNaN(v))v=DEF[k];v=Math.max(lim[0],Math.min(lim[1],v));if(k==='connTarget')freezeGraduates();st[k]=v}
   refreshDone();save();render();
 });
 const TABS=['today','memorize','recent','connection','revision','progress'];
