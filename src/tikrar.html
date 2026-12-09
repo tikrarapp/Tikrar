@@ -1174,6 +1174,12 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 .xh.hv-F .ft{padding-bottom:10px}
 .xh.hv-F .hd{min-height:36px}
 .xh.hv-B:not(.thin){padding:2px 2px 12px}.xh.hv-B .cyc{background:var(--surface);border:1px solid var(--line)}
+.xh.hv-D .ins{color:rgba(244,241,234,.86)!important}.xh.hv-D .why{color:rgba(244,241,234,.7)!important}
+.xh.hv-D .cyc{background:rgba(244,241,234,.08);border:0}.xh.hv-D .cyc p,.xh.hv-D .cyc b{color:#F4F1EA!important}.xh.hv-D .cyc .sub{color:rgba(244,241,234,.7)!important}
+.xh.hv-D .cyb i{background:rgba(244,241,234,.18)}.xh.hv-D .ft .ct i{color:rgba(244,241,234,.75)!important}
+.xh.hv-D .rg svg circle:not(:first-of-type){stroke:#C5A059!important}
+.xh.hv-D .rg svg *{stroke-opacity:1}
+.xh.hv-D .rg .fl,.xh.hv-D .rg svg path{color:#F4F1EA;stroke:#F4F1EA}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1655,7 +1661,7 @@ function vMemorize(){
 function pgGlyph(ln,n,g){n=n||15;let r='';for(let i=1;i<=n;i++){const on=ln&&i>=ln[0]&&i<=ln[1];r+=`<rect x="3" y="${2+i*1.6}" width="12" height="0.9" rx=".45" class="${g===i?'g':on?'on':''}"/>`}return `<svg class="pgl" viewBox="0 0 18 ${n*1.6+5}" aria-hidden="true"><rect x=".6" y=".6" width="16.8" height="${n*1.6+3.8}" rx="2" class="fr"/>${r}</svg>`}
 function topCard(t,k,what,done,total,act,right,extra,cmp){const N={new:1,recent:2,short:3,long:4}[k];const f=total?Math.min(1,done/total):0,G=GD();
   const btn=act!=null&&act!==''?act:total?`<button class="all" data-act="${k}All">${done>=total?'Clear all':'Mark all ✓'}</button>`:'';
-  return `<section class="xh ${cmp?'cmp':''} ${G?'hv-'+(ui.hv||'B'):'thin hv-'+(ui.hv||'B')}" style="--f:${f}">${heroRing(N||FLAGSVG,f)}<div class="hd"><h2 data-n="${N?N+'  ·  ':''}">${t}</h2><button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button></div>${G?`<p class="ins">${stepIns(k)}</p>${whyTxt(k)?`<p class="why">${whyTxt(k)}</p>`:''}`:''}${extra||''}${cmp?'':`<div class="ft"><span class="ct"><b>${done}</b> of ${total} done${right?` · <i>${right}</i>`:''}</span><span class="sp"></span>${btn}</div>`}</section>`}
+  return `<section class="xh ${cmp?'cmp':''} ${G?'hv-'+(ui.hv||'D'):'thin hv-'+(ui.hv||'D')}" style="--f:${f}">${heroRing(N||FLAGSVG,f)}<div class="hd"><h2 data-n="${N?N+'  ·  ':''}">${t}</h2><button class="qbtn" data-act="help" data-v="${k}" aria-label="How ${esc(t)} works">?</button></div>${G?`<p class="ins">${stepIns(k)}</p>${whyTxt(k)?`<p class="why">${whyTxt(k)}</p>`:''}`:''}${extra||''}${cmp?'':`<div class="ft"><span class="ct"><b>${done}</b> of ${total} done${right?` · <i>${right}</i>`:''}</span><span class="sp"></span>${btn}</div>`}</section>`}
 function pgsTxt(ps){return (ps.length>1?'Pages ':'Page ')+nwRange(ps)}
 function nwRange(ps){return range(ps).split(', ').map(x=>`<span class="nw">${x}</span>`).join(', ')}
 function vRecent(){const s=status(),G=GD();
