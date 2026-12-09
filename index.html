@@ -1024,6 +1024,74 @@ html,body{overflow-x:clip;max-width:100%}
 .lay button.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:var(--green-soft)}
 @media (max-height:720px){.gc-n b{font-size:56px}.bds{gap:6px;width:min(100%,290px)}.gs .gc-n b{font-size:36px}.tdi{display:none}}
 .sx2 .nxbar,.sx2 .addl,.sx2 .tdh span{display:none}
+
+/* v86 thin banner, info layouts, nav options */
+.xh.thin{grid-template-columns:40px 1fr;padding:8px 12px;row-gap:8px;column-gap:12px;align-items:center}
+.xh.thin .rg{width:40px;height:40px;grid-row:1}
+.xh.thin .rg b{font-size:19px}
+.xh.thin .hd{min-height:40px}
+.xh.thin .hd h2{font-size:24px}
+.xh.thin .ft{grid-column:1/3;padding-top:8px}
+.xh.thin .cyb{grid-column:1/3}
+.sl1 .sr{min-height:56px}
+.sl1 .sr .nm{flex:1;font-size:17px}
+.sl1 .sr .ct{font-size:15px;color:var(--muted);font-weight:500}
+.sl1 .sr.due .ct,.sl1 .sr.now .ct{color:var(--ink);font-weight:600}
+.sl1 .sr.dn .ct{color:var(--done-ink)}
+.tl4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tl{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font:inherit;color:var(--ink);cursor:pointer}
+.tl b{font-size:17px}.tl span{font-size:14px;color:var(--muted)}
+.tl.now{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.tl.dn b{color:var(--muted)}
+.nx1{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--surface);border:1.5px solid var(--green);border-radius:16px;padding:16px}
+.nx1 .go{grid-column:1/3;margin-top:6px}
+.nx1-t{display:flex;flex-direction:column;gap:2px}.nx1-t b{font-size:26px;font-weight:700}.nx1-t span{color:var(--muted);font-size:15px}
+.lab2{font-size:11.5px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--done-ink)!important}
+.dring{display:flex;flex-direction:column;align-items:center;gap:4px;margin:4px 0}
+.dring b small{font-size:.5em;color:var(--muted)}
+.dring>span:last-child{color:var(--muted);font-size:14px}
+.ch4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c4{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;color:var(--ink);text-align:left;cursor:pointer;flex-wrap:wrap}
+.c4 b{font-size:15px;flex:1}.c4 em{font-style:normal;font-size:13px;color:var(--muted);width:100%;padding-left:38px;margin-top:-6px}
+.c4.now{border-color:var(--green)}
+.ib1{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:16px;margin-top:4px}
+.ib1 b{font-size:20px;font-weight:700}.ib1>span{color:var(--muted)}
+.ibc{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;align-items:center;margin-top:-4px}
+.ibc>span{padding:5px 11px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600}
+.ibk{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.ibk .pgl{width:34px;height:auto;flex:none}
+.ibk-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ibk-t b{font-size:19px}.ibk-t b .ar{font-size:18px;color:var(--done-ink);font-weight:400}
+.ibk-t span{font-size:14.5px;color:var(--muted)}.ibk-t .gd{color:var(--done-ink);font-weight:600}
+.ibk-e{display:flex;align-items:center;gap:2px}
+.iba{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:2px}
+.iba .ar{font-size:40px;line-height:1.3;color:var(--done-ink)}
+.iba b{font-size:17px;font-weight:600}
+.iba>span:last-child{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14.5px}
+.sg4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg4 button{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font:inherit;color:var(--ink);cursor:pointer}
+.sg4 button b{font-size:18px}.sg4 button span{font-size:14px;color:var(--muted)}
+.sg4 button.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:var(--green-soft)}
+.sg4 button.dn span{color:var(--done-ink);font-weight:600}
+#nav .nv5 button{font-size:11px;padding:7px 0 9px;letter-spacing:-.01em}
+#nav .nv5 .ico{height:26px;display:grid;place-items:center}
+#nav .nv5 .ico .rgx b{font-size:12px!important}
+#nav .nv5 .ico svg{width:22px;height:22px}
+#nav .nv5 .rgx svg{width:26px;height:26px}
+.sjump{display:flex;gap:6px}
+.sjump button{display:flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+.sjump button span{display:none}
+.sjump button.on{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.sjump button.on span{display:inline;font-weight:600}
+.sjump button.dn{color:var(--done-ink);border-color:var(--done-line)}
+.arw{display:flex;justify-content:space-between;gap:10px}
+.arw .btn{flex:1}
+#nav .in.nv5{grid-template-columns:repeat(5,1fr)!important}
+.tb .dl{white-space:normal;line-height:1.25}.tb .dl span{display:block;font-size:13px}
+.sjump button.on span{color:var(--green-ink)!important;text-transform:none;letter-spacing:0;font-size:13px}
+.sjump button span{color:inherit!important}
+.ibk-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:720px){.ibk{padding:7px 12px}.ibk .pgl{width:28px}.ibk-t b{font-size:17px}.ibk-t span{font-size:13.5px}.stack:has(.sg4) .bring{width:min(170px,26vh)}.sg4 button{padding:6px}.tapl{margin-top:4px}}
 </style>
 
 <div class="wrap" id="app"></div>
