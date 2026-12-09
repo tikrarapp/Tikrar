@@ -1157,6 +1157,35 @@ button.pr2-t{cursor:pointer}
 svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .pr2-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pr2-t{overflow:hidden}
 .mvg{flex:none;border:0;background:none;padding:6px 4px;margin:-6px 0 -6px -4px;cursor:pointer;display:grid;place-items:center;border-radius:8px}.mvg .pgl{width:22px;height:auto}.mvg:active{background:var(--done-bg)}
+
+/* header style mocks */
+.xh.hv-B{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:2px 2px 10px}
+.xh.hv-B .ft{border-top:0;padding-top:2px}
+.xh.hv-C{background:none;border:0;padding:0 2px;grid-template-columns:1fr 40px}
+.xh.hv-C .rg{grid-column:2;grid-row:1}
+.xh.hv-C .hd{grid-column:1;grid-row:1}
+.xh.hv-C .hd h2{font-size:30px;font-weight:700;position:relative;padding-bottom:6px}
+.xh.hv-C .hd h2::after{content:'';position:absolute;left:0;bottom:0;width:36px;height:3px;border-radius:3px;background:var(--ring)}
+.xh.hv-C .qbtn{order:-1;display:none}
+.xh.hv-C .ft{border-top:1px solid var(--line)}
+.xh.hv-D{background:#144234;border-color:#144234}
+.xh.hv-D .hd h2,.xh.hv-D .ft,.xh.hv-D .ft b,.xh.hv-D .ft .ct{color:#F4F1EA!important}
+.xh.hv-D .rg b{color:#F4F1EA!important}.xh.hv-D .rg circle:first-of-type{stroke:rgba(244,241,234,.22)!important}
+.xh.hv-D .qbtn{color:#F4F1EA;border-color:rgba(255,255,255,.3)}
+.xh.hv-D .ft{border-top-color:rgba(255,255,255,.18)}
+.xh.hv-D .all{background:rgba(255,255,255,.12);color:#F4F1EA;border-color:rgba(255,255,255,.25)}
+.xh.hv-E{background:var(--surface);border-radius:999px;padding:6px 8px 6px 6px}
+.xh.hv-E .rg{width:36px;height:36px}
+.xh.hv-E .hd h2{font-size:21px}
+.xh.hv-E .ft{border-radius:0}
+.xh.hv-E:has(.ft){border-radius:22px;padding:8px 12px}
+.xh.hv-F{grid-template-columns:1fr;padding:12px 14px 0;position:relative;overflow:hidden;background:var(--surface)}
+.xh.hv-F .rg{display:none}
+.xh.hv-F .hd h2::before{content:attr(data-n);color:var(--done-ink);font-weight:600}
+.xh.hv-F::after{content:'';display:block;height:5px;margin:0 -14px;background:linear-gradient(90deg,var(--ring) calc(var(--f)*100%),var(--track) 0);grid-column:1/-1}
+.xh.hv-F .ft{padding-bottom:10px}
+.xh.hv-F .hd{min-height:36px}
+.xh.hv-B:not(.thin){padding:2px 2px 12px}.xh.hv-B .cyc{background:var(--surface);border:1px solid var(--line)}
 </style>
 
 <div class="wrap" id="app"></div>
