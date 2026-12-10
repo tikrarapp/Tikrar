@@ -1334,7 +1334,14 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnM .gr.dn{border-color:var(--line)!important}
 #app.dnM .pr2.dn .lnc,#app.dnM .dr.dn .lnc{box-shadow:none;background:rgba(197,160,89,.18)!important}
 #app.dnM .pr2.dn .pgl .fr,#app.dnM .dr.dn .pgl .fr{stroke:var(--line)}
-#app .mzd{border-color:var(--line)!important}
+
+/* finished: gold fill + gold border everywhere */
+#app.dnM .prl .pr2.dn,#app.dnM .dr.dn,#app.dnM .ac.dn,#app.dnM .pr2.big.dn{box-shadow:inset 0 0 0 1.5px var(--done-line)!important}
+#app.dnM .prl .pr2.dn.on{box-shadow:inset 0 0 0 2px var(--ring)!important}
+#app.dnM .pr2.dn .rdo{border-color:var(--ring)}#app.dnM .pr2.dn.on .rdo{background:radial-gradient(circle,var(--ring) 0 4px,transparent 5px)}
+#app.dnM .gr.dn{border-color:var(--done-line)!important}
+#app.dnM .ac.dn .dr.dn{box-shadow:none!important}
+#app.dnM .dr.dn{border-radius:10px}
 </style>
 
 <div class="wrap" id="app"></div>
