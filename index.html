@@ -1305,6 +1305,27 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnG2 .dr.dn .tk.on{background:var(--ring)!important;border-color:var(--ring)!important;color:var(--tick-ink)!important}
 :root[data-eff="dark"] #app.dnG2.dk16 .dr.dn{background:#9C875C!important}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t b,:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t em{color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t em{font-weight:700}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t b{opacity:.5}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .tk.on{background:#22190A!important;border-color:#22190A!important;color:#E3C67A!important}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .lnc{background:rgba(0,0,0,.12)!important;color:#22190A!important}
 :root[data-eff="dark"] #app.dnG2.dk19 .prl .pr2.dn,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn{background:var(--ring)!important;border-top-color:rgba(0,0,0,.14)!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pr2-t em,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .dr-t em{color:#22190A!important;font-weight:700}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pr2-t b,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .dr-t b{color:#22190A!important;opacity:.5!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .tk2.on,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .tk.on{background:#22190A!important;border-color:#22190A!important;color:var(--ring)!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .tkst small{color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .lnc,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .lnc{background:rgba(0,0,0,.14)!important;color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pgl .fr,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .pgl .fr{stroke:rgba(0,0,0,.3)}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pgl rect:not(.fr),:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .pgl rect:not(.fr){fill:rgba(0,0,0,.2)}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pgl rect.on,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .pgl rect.on{fill:#22190A}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .mis,:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .mis svg{color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pr2-e,:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn>.mvg{opacity:.45}
+
+/* finished = Memorized card style */
+#app.dnM .prl .pr2.dn,#app.dnM .dr.dn{background:var(--done-bg)!important;border-top-color:var(--done-line)!important}
+#app.dnM .prl .pr2.dn+.pr2:not(.dn){border-top-color:var(--done-line)!important}
+#app.dnM .pr2.dn .pr2-t b,#app.dnM .dr.dn .dr-t b{color:var(--done-ink)!important;opacity:1!important;font-weight:600}
+#app.dnM .pr2.dn .pr2-t em,#app.dnM .dr.dn .dr-t em{color:var(--muted)!important;font-weight:400}
+#app.dnM .pr2.dn .dnw,#app.dnM .dr.dn .dnw{color:var(--done-ink);font-weight:700}
+#app.dnM .pr2.dn .lnc,#app.dnM .dr.dn .lnc{background:transparent!important;box-shadow:inset 0 0 0 1px var(--done-line);color:var(--done-ink)!important}
+#app.dnM .pr2.dn .pgl .fr,#app.dnM .dr.dn .pgl .fr{stroke:var(--done-line)}#app.dnM .pr2.dn .pgl rect:not(.fr),#app.dnM .dr.dn .pgl rect:not(.fr){fill:var(--track)}#app.dnM .pr2.dn .pgl rect.on,#app.dnM .dr.dn .pgl rect.on{fill:var(--ring)}
+#app.dnM .pr2.dn .mis,#app.dnM .pr2.dn .mis svg{color:var(--muted)!important}
+#app.dnM .pr2.dn .tk2.on,#app.dnM .dr.dn .tk.on{background:var(--ring)!important;border-color:var(--ring)!important;color:var(--tick-ink)!important}
+#app.dnM .pr2.dn .tkst small{color:var(--done-ink)!important}
+#app.dnM .pr2.dn .cn{color:var(--done-ink)}
+/* Today: whole step finished */
+#app.dnM .ac.dn,#app.dnM .ac.dn.open{background:var(--done-bg)!important}
+#app.dnM .ac.dn+.ac{border-top-color:var(--done-line)}
+#app.dnM .ac.dn .ac-h .nm{color:var(--done-ink)!important;font-weight:600}
+#app.dnM .ac.dn .ac-h .ct,#app.dnM .ac.dn .ac-h .chev{color:var(--done-ink)!important}
+#app.dnM .gr.dn{background:var(--done-bg)!important;border-color:var(--done-line)!important}
+#app.dnM .gr.dn .tx b{color:var(--done-ink)!important;font-weight:600}
+#app.dnM .ac.dn .dr.dn{background:transparent!important}
 </style>
 
 <div class="wrap" id="app"></div>

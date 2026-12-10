@@ -1293,6 +1293,27 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnG2 .dr.dn .tk.on{background:var(--ring)!important;border-color:var(--ring)!important;color:var(--tick-ink)!important}
 :root[data-eff="dark"] #app.dnG2.dk16 .dr.dn{background:#9C875C!important}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t b,:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t em{color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t em{font-weight:700}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .dr-t b{opacity:.5}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .tk.on{background:#22190A!important;border-color:#22190A!important;color:#E3C67A!important}:root[data-eff="dark"] #app.dnG2.dk16 .dr.dn .lnc{background:rgba(0,0,0,.12)!important;color:#22190A!important}
 :root[data-eff="dark"] #app.dnG2.dk19 .prl .pr2.dn,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn{background:var(--ring)!important;border-top-color:rgba(0,0,0,.14)!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pr2-t em,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .dr-t em{color:#22190A!important;font-weight:700}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pr2-t b,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .dr-t b{color:#22190A!important;opacity:.5!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .tk2.on,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .tk.on{background:#22190A!important;border-color:#22190A!important;color:var(--ring)!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .tkst small{color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .lnc,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .lnc{background:rgba(0,0,0,.14)!important;color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pgl .fr,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .pgl .fr{stroke:rgba(0,0,0,.3)}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pgl rect:not(.fr),:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .pgl rect:not(.fr){fill:rgba(0,0,0,.2)}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pgl rect.on,:root[data-eff="dark"] #app.dnG2.dk19 .dr.dn .pgl rect.on{fill:#22190A}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .mis,:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .mis svg{color:#22190A!important}:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn .pr2-e,:root[data-eff="dark"] #app.dnG2.dk19 .pr2.dn>.mvg{opacity:.45}
+
+/* finished = Memorized card style */
+#app.dnM .prl .pr2.dn,#app.dnM .dr.dn{background:var(--done-bg)!important;border-top-color:var(--done-line)!important}
+#app.dnM .prl .pr2.dn+.pr2:not(.dn){border-top-color:var(--done-line)!important}
+#app.dnM .pr2.dn .pr2-t b,#app.dnM .dr.dn .dr-t b{color:var(--done-ink)!important;opacity:1!important;font-weight:600}
+#app.dnM .pr2.dn .pr2-t em,#app.dnM .dr.dn .dr-t em{color:var(--muted)!important;font-weight:400}
+#app.dnM .pr2.dn .dnw,#app.dnM .dr.dn .dnw{color:var(--done-ink);font-weight:700}
+#app.dnM .pr2.dn .lnc,#app.dnM .dr.dn .lnc{background:transparent!important;box-shadow:inset 0 0 0 1px var(--done-line);color:var(--done-ink)!important}
+#app.dnM .pr2.dn .pgl .fr,#app.dnM .dr.dn .pgl .fr{stroke:var(--done-line)}#app.dnM .pr2.dn .pgl rect:not(.fr),#app.dnM .dr.dn .pgl rect:not(.fr){fill:var(--track)}#app.dnM .pr2.dn .pgl rect.on,#app.dnM .dr.dn .pgl rect.on{fill:var(--ring)}
+#app.dnM .pr2.dn .mis,#app.dnM .pr2.dn .mis svg{color:var(--muted)!important}
+#app.dnM .pr2.dn .tk2.on,#app.dnM .dr.dn .tk.on{background:var(--ring)!important;border-color:var(--ring)!important;color:var(--tick-ink)!important}
+#app.dnM .pr2.dn .tkst small{color:var(--done-ink)!important}
+#app.dnM .pr2.dn .cn{color:var(--done-ink)}
+/* Today: whole step finished */
+#app.dnM .ac.dn,#app.dnM .ac.dn.open{background:var(--done-bg)!important}
+#app.dnM .ac.dn+.ac{border-top-color:var(--done-line)}
+#app.dnM .ac.dn .ac-h .nm{color:var(--done-ink)!important;font-weight:600}
+#app.dnM .ac.dn .ac-h .ct,#app.dnM .ac.dn .ac-h .chev{color:var(--done-ink)!important}
+#app.dnM .gr.dn{background:var(--done-bg)!important;border-color:var(--done-line)!important}
+#app.dnM .gr.dn .tx b{color:var(--done-ink)!important;font-weight:600}
+#app.dnM .ac.dn .dr.dn{background:transparent!important}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2157,7 +2178,7 @@ function render(){if(ui.sim)return;try{document.documentElement.dataset.eff=appD
   const v={weak:vWeakP,today:vToday,memorize:vMemorize,recent:vRecent,connection:vConnection,revision:vRevision,progress:vProgress,settings:vSettings}[ui.tab]||vToday;
   let nx='';if(isStep){if(ui.vn==='arrows'){const L=todaySteps(status()),i=L.findIndex(x=>x.tab===ui.tab),a=L[i-1],b=L[i+1];nx=`<div class="arw">${a?`<button class="btn" data-act="tab" data-v="${a.tab}">‹ ${a.t}</button>`:'<span></span>'}${b?`<button class="btn" data-act="tab" data-v="${b.tab}">${b.t} ›</button>`:`<button class="btn" data-act="tab" data-v="today">Today ›</button>`}</div>`}else nx=nextStep(ui.tab)}
   document.getElementById('app').innerHTML=(DEMO?`<div class="demo-bar"><span><b>Demo</b> · ${esc(amtLabel(ui.demo))} a day · nothing is saved</span><button data-act="demoExit">Exit demo</button></div>`:'')+(ui.tab==='today'?(needsSetup()?'':header()):isStep||ui.tab==='weak'?stepBar(ui.tab):'')+`<main class="stack">${v()}</main>`+(isStep?`<div class="nxbar">${nx}</div>`:'')+helpSheet()+addSheet();
-  {const nv=document.getElementById('nav');nv.hidden=ui.tab==='today'&&needsSetup();nv.innerHTML=navHtml();ckFix(nv)}{const ap=document.getElementById('app');ap.classList.remove('dnB','dnC','dnD','dnE','dnG1','dnG2','dnG3','dnG4','dnG5','dnG6');{const dv=ui.dnv||'G2';if(dv!=='A')ap.classList.add('dn'+dv)}ap.classList.remove('dk1','dk2','dk3','dk4','dk5','dk6','dk7','dk8','dk9','dk10','dk11','dk12','dk13','dk14','dk15','dk16','dk17','dk18','dk19');ap.classList.add('dk'+(ui.dkv||'19'));ckFix(ap)}
+  {const nv=document.getElementById('nav');nv.hidden=ui.tab==='today'&&needsSetup();nv.innerHTML=navHtml();ckFix(nv)}{const ap=document.getElementById('app');ap.classList.remove('dnM','dnB','dnC','dnD','dnE','dnG1','dnG2','dnG3','dnG4','dnG5','dnG6');{const dv=ui.dnv||'M';if(dv!=='A')ap.classList.add('dn'+dv)}ap.classList.remove('dk1','dk2','dk3','dk4','dk5','dk6','dk7','dk8','dk9','dk10','dk11','dk12','dk13','dk14','dk15','dk16','dk17','dk18','dk19');ap.classList.add('dk'+(ui.dkv||'19'));ckFix(ap)}
   pushWidget();
 }
 
