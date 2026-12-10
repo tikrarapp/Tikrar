@@ -1214,6 +1214,22 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 .amtc2 i{position:absolute;right:12px;font-style:normal;font-size:11px;color:var(--pri);pointer-events:none}
 .pr2{gap:8px;padding-left:10px;padding-right:10px}.pr2-t em{font-size:13px!important}
 :root[data-theme="dark"] .xft .all,:root[data-theme="dark"] .amtc2 select{color:#CFE3D8;border-color:#6E9A86}:root[data-theme="dark"] .amtc2 i{color:#CFE3D8}
+
+.dyl{font-size:13px;font-weight:700;color:var(--done-ink);white-space:nowrap;margin-left:4px}.dyl small{font-size:inherit;font-weight:500;color:var(--muted)}
+.pr2{position:relative}
+.dbar{position:absolute;left:44px;right:56px;bottom:6px;height:3px;border-radius:3px;background:var(--track);overflow:hidden}.dbar b{display:block;height:100%;background:var(--ring);border-radius:3px}
+.dbt{display:none}
+.tkr{position:relative;color:var(--muted)!important;opacity:1!important;border-color:transparent!important;background:conic-gradient(var(--ring) calc(var(--d)*360deg),var(--track) 0)!important;font-size:12px!important}
+.tkr::before{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--surface)}
+.tkr span{position:relative;font-weight:700}
+.tkr.on::before{background:var(--ring)}.tkr.on span{color:var(--tick-ink)}
+.dgl{margin-top:4px}
+/* done-state variants */
+.dnB .pr2.dn{background:var(--done-bg)}.dnB .pr2.dn .pr2-t b{color:var(--ink);font-weight:600}
+.dnC .pr2.dn .pr2-t b{text-decoration:line-through;text-decoration-color:var(--ring);text-decoration-thickness:2px;color:var(--muted)}
+.dnD .pr2.dn{background:var(--done-bg)}.dnD .pr2.dn .pr2-t b{color:var(--ink);font-weight:600}.dnD .pr2.dn .pr2-t em{font-size:0!important}.dnD .pr2.dn .pr2-t em::before{content:'Done today';font-size:13px;color:var(--done-ink);font-weight:700}
+.dnE .pr2.dn{opacity:.55}.dnE .pr2.dn .tk2{opacity:1}
+.tkst{display:flex;flex-direction:column;align-items:center;gap:1px;margin-left:6px}.tkst .tk2{margin-left:0}.tkst small{font-size:11px;font-weight:700;color:var(--done-ink);white-space:nowrap;line-height:1}
 </style>
 
 <div class="wrap" id="app"></div>
