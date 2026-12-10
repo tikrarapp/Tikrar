@@ -164,7 +164,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=100;
+const APPV=101;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -389,14 +389,37 @@ function isPartAmt(){const a=normAmt(S.settings.ppd);return /L$/.test(a)||!!PFRA
 function helpData(){const st=S.settings,lad=pageLadder(),P=plan(),tgt=P.tgt,N=P.old.length,cyc=revCyc(N),pa=isPartAmt();
   const ms=st.steps.filter(z=>z.on).map(z=>z.id==='reps'?'Recite '+z.count+'× from memory':esc(z.label||STEP_SHORT[z.id]||'Step')+(z.count>1?' '+z.count+'×':''));
   return{lad,tgt,N,cyc,pa,ms,full:N<=revPpd()?'daily':'every '+cyc+' days'}}
-function helpContent(k){const D=helpData(),lad=D.lad,ld=lad.map((c,i)=>'Day '+(i+1)+': '+c+' times');
-  const tap='Tap + after each recitation with no mistakes. If you slip, recite it again before you tap.';
+function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLadder();
+  const tm=n=>n+(n===1?' time':' times');
+  const dayN=i=>i===0?'The next day':i===1?'The day after':'Day '+(i+2);
+  const count='Count only recitations completed without mistakes.';
   if(k==='all')return{t:'How it works',all:1};
-  if(k==='new')return{t:'Memorize',step:'Step 1 of 4',badge:'Day 1',sub:D.ms,why:'Learn today’s new portion.',how:'Read it, or listen to it, until you can say it without looking. Then close the mushaf and recite it from memory. '+tap,tip:'Finding it hard? Learn one line at a time, then join the lines together.'};
-  if(k==='recent')return{t:'Strengthen',step:'Step 2 of 4',badge:lad.length+' days',sub:ld.concat(D.pa?['Each part starts one line early, to join the part before']:[]),why:'Go back over what you learned in the last '+lad.length+' days, so it stays.',how:'Recite each portion from memory the number of times shown. '+tap,tip:D.pa?'Example: “Lines 8–15” starts at line 8, the last line of the part before, so the two parts join smoothly.':''};
-  if(k==='short')return{t:'Seal',step:'Step 3 of 4',badge:D.tgt+' days',sub:['Each portion once a day','For '+D.tgt+' days'],why:'A new portion fades quickly. Reciting it once a day for '+D.tgt+' days keeps it.',how:'Recite each one once from memory, then tick it. If you made mistakes, tap the flag ⚑. The page goes to Weak pages for extra practice.',tip:D.pa?'When a page was learned in parts, each part has its own tick and its own '+D.tgt+' days.':''};
-  if(k==='long')return{t:'Revise',step:'Step 4 of 4',badge:D.full==='daily'?'Daily':'↻ '+D.full,sub:['About '+revPpd()+' pages a day, in mushaf order','All '+D.N+' pages '+(D.full==='daily'?'every day':D.full),'Then it starts again from the first page'],why:'Keep everything you have memorized, for good.',how:'Recite today’s pages from memory and tick each one, or tap Mark all when you finish. If a page had mistakes, tap the flag ⚑.',tip:'Missed a day? Nothing is lost. You carry on from the same pages.'};
-  if(k==='weak'){const wl=weakLadder();return{t:'Weak pages',step:'Extra · alongside the 4 steps',badge:wl.length+' days',sub:wl.map((c,i)=>'Day '+(i+1)+': '+c+' times').concat(['Then it leaves the list']),why:'Extra practice for pages where you made mistakes.',how:'Tap the flag ⚑ on a page in Seal or Revise. From tomorrow it appears here, at most 2 new pages a day. Recite it the number of times shown. To practise a whole surah, use Add a whole surah.',tip:'Weak pages are extra. They never block your 4 steps.'}}
+  if(k==='new')return{t:'Memorize',step:'Step 1 of 4',badge:'Day 1',
+    why:'Learn a new portion until you can recite it from memory.',
+    steps:['Read or listen to the portion until you are comfortable with it.','Close the mushaf and recite the portion from memory.'].concat(reps?['Repeat it '+tm(reps)+'.']:[]).concat([count]),
+    notes:['If you make a mistake, correct it and recite the portion again before counting it.'],
+    tip:'If the portion feels difficult, memorize one line at a time. Once you know the lines individually, join them together and recite the full portion.'};
+  if(k==='recent')return{t:'Strengthen',step:'Step 2 of 4',badge:lad.length+' days',
+    why:'Reinforce recently memorized portions so they become firmly established.',
+    lead:'Return to each portion you memorized on the previous '+(lad.length===1?'day':lad.length+' days')+':',
+    list:lad.map((c,i)=>'<b>'+dayN(i)+':</b> recite it '+tm(c)+'.'),
+    notes:['Recite each portion from memory. '+count].concat(D.pa?['Each part starts one line early, so it joins the part before. For example, “Lines 8–15” starts at line 8, the last line of the part before.']:[]),
+    tip:'Take your time. The goal is to strengthen what you memorized, not simply to complete the repetitions.'};
+  if(k==='short')return{t:'Seal',step:'Step 3 of 4',badge:D.tgt+' days',
+    why:'Keep your new memorization fresh through daily repetition.',
+    steps:['Recite each portion once from memory every day.','Mark it complete after reciting it.','Continue for '+D.tgt+' days.'],
+    notes:['After its '+D.tgt+' days, the portion moves into Revise.','<b>Missed a day?</b> Nothing resets. The portion just finishes a day later.'].concat(D.pa?['When a page was learned in parts, each part has its own tick and its own '+D.tgt+' days.']:[]),
+    tip:'<b>Made a mistake?</b> Tap the flag ⚑ to mark the page as weak. It will appear in Weak pages for extra practice.'};
+  if(k==='long')return{t:'Revise',step:'Step 4 of 4',badge:D.full==='daily'?'Daily':'↻ '+D.full,
+    why:'Maintain everything you have memorized over the long term.',
+    steps:['Recite the pages scheduled for today from memory (about '+revPpd()+' a day).','Mark each page complete after reciting it, or tap Mark all when you finish.','Work through your memorized pages in mushaf order.','Once you reach the end, the revision cycle starts again'+(D.full==='daily'?'.':' (all '+D.N+' pages, '+D.full+').')],
+    notes:['<b>Missed a day?</b> Your progress is not lost. Continue from the pages still scheduled for revision.'],
+    tip:'<b>Made a mistake?</b> Tap the flag ⚑ to send the page to Weak pages for extra practice.'};
+  if(k==='weak')return{t:'Weak pages',step:'Extra practice',badge:wl.length+' days',
+    why:'Give extra attention to pages that need more practice.',
+    steps:['Tap the flag ⚑ beside any page you struggle with.','From the next day, the page appears here (at most 2 new pages a day).'].concat(wl.map((c,i)=>(i===0?'Recite it ':'Then recite it ')+tm(c)+(i===0?' on the first day.':' on the next day.'))).concat(['Once its practice is complete, it leaves the list.']),
+    notes:['To practise a whole surah, use Add a whole surah.'],
+    tip:'Weak pages are extra practice. They do not replace or interrupt your regular 4 steps.'};
   return null}
 function helpAll(){const D=helpData(),lad=D.lad;
   const node=(n,t,b,sub)=>`<div class="hf-n"><span class="hf-k">${n}</span><div class="hf-b"><div class="hf-h"><b>${t}</b><span class="hf-badge">${b}</span></div>${sub.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
@@ -406,12 +429,11 @@ function helpAll(){const D=helpData(),lad=D.lad;
    +node(2,'Strengthen',lad.length+' days',lad.map((c,i)=>'Day '+(i+1)+' · '+c+'×'))+arr('then')
    +node(3,'Seal',D.tgt+' days',['Once a day'])+arr('after '+D.tgt+' days')
    +node(4,'Revise',D.full==='daily'?'Daily':'↻ '+D.full,['~'+revPpd()+' pages a day, in order','All '+D.N+' pages, then start again'])
-   +`<div class="hf-w"><b>⚑ Weak pages</b><span class="hf-badge">extra</span><span>Tap ⚑ on a page in step 3 or 4 → ${weakLadder().map(c=>c+'×').join(' → ')} → off the list</span></div></div><p class="tip">Only count a recitation if you made no mistakes.</p>`}
+   +`<div class="hf-w"><b>⚑ Weak pages</b><span class="hf-badge">extra</span><span>Tap ⚑ on any page → ${weakLadder().map(c=>c+'×').join(' → ')} → off the list</span></div></div><p class="tip">Count only recitations completed without mistakes.</p>`}
 function helpSheet(){const h=ui.help&&helpContent(ui.help);if(!h)return '';
-  const D=helpData(),SUM=[['Memorize',D.ms.join(' · ')],['Strengthen',D.lad.map(c=>c+'×').join(' → ')],['Seal','once a day · '+D.tgt+' days'],['Revise','~'+revPpd()+' pages a day']];const cur=['Memorize','Strengthen','Seal','Revise'].indexOf(h.t);
-  const node=h.all?'':`<div class="hs-node"><div class="hf-h"><b>${h.t}</b><span class="hf-badge">${h.badge}</span></div><ul>${h.sub.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  const flow=cur<0?node:`<div class="hs-flow">${SUM.map((x,i)=>i===cur?`<div class="hs-cur"><span class="hf-k">${i+1}</span>${node}</div>`:`<div class="hs-oth"><span class="hf-k">${i+1}</span><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
-  const body=h.all?helpAll():`<div class="hs-step">${h.step}</div>${flow}<p class="hs-why">${h.why}</p><h4>How to do it</h4><p>${h.how}</p>${h.tip?`<p class="tip">${h.tip}</p>`:''}`;
+  const D=helpData(),SUM=[['Memorize','Day 1'],['Strengthen',D.lad.map(c=>c+'×').join(' → ')],['Seal','once a day · '+D.tgt+' days'],['Revise','~'+revPpd()+' pages a day']];const cur=['Memorize','Strengthen','Seal','Revise'].indexOf(h.t);
+  const flow=cur<0?'':`<div class="hs-flow">${SUM.map((x,i)=>`<div class="${i===cur?'hs-cur':'hs-oth'}"><span class="hf-k">${i+1}</span><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+  const body=h.all?helpAll():`<div class="hs-step">${h.step}</div><p class="hs-why">${h.why}</p><h4>What to do</h4>${h.lead?`<p>${h.lead}</p>`:''}${h.steps?`<ol class="hs-ol">${h.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${h.list?`<ul class="hs-ul">${h.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${(h.notes||[]).map(x=>`<p class="hs-note">${x}</p>`).join('')}${h.tip?`<p class="tip">${/^<b>/.test(h.tip)?'':'<b>Tip:</b> '}${h.tip}</p>`:''}${flow?`<h4>Where it fits</h4>${flow}`:''}`;
   return `<div id="help" data-act="helpClose"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(h.t)}" data-stop="1"><div class="sh-h"><h2>${h.t}</h2><button class="mini" data-act="helpClose" aria-label="Close">✕</button></div>${body}</div></div>`}
 function P0(){return plan()}
 /* First run: where to start, what is already known, how much a day. Then Today. */
