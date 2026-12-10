@@ -1326,6 +1326,15 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnM .gr.dn{background:var(--done-bg)!important;border-color:var(--done-line)!important}
 #app.dnM .gr.dn .tx b{color:var(--done-ink)!important;font-weight:600}
 #app.dnM .ac.dn .dr.dn{background:transparent!important}
+
+/* one border rule: gold fill only, normal dividers */
+#app.dnM .prl .pr2.dn,#app.dnM .dr.dn{border-top-color:var(--line)!important}
+#app.dnM .prl .pr2.dn+.pr2:not(.dn){border-top-color:var(--line)!important}
+#app.dnM .ac.dn+.ac{border-top-color:var(--line)}
+#app.dnM .gr.dn{border-color:var(--line)!important}
+#app.dnM .pr2.dn .lnc,#app.dnM .dr.dn .lnc{box-shadow:none;background:rgba(197,160,89,.18)!important}
+#app.dnM .pr2.dn .pgl .fr,#app.dnM .dr.dn .pgl .fr{stroke:var(--line)}
+#app .mzd{border-color:var(--line)!important}
 </style>
 
 <div class="wrap" id="app"></div>
