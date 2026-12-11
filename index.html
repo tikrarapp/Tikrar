@@ -1460,6 +1460,52 @@ body[data-tab] .pr2.on:not(.dn){box-shadow:inset 0 0 0 2px var(--sc,var(--pri))!
 .pj-btns button svg{width:16px;height:16px}
 .pj-btns button.on{border-color:var(--ring);color:var(--done-ink,var(--gold))}
 button.pr2-t{cursor:pointer}
+
+.pr2-t>b{white-space:normal!important;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;row-gap:3px;overflow:visible;text-overflow:clip}
+.pr2-t>b .lnc{margin-left:0;white-space:nowrap}
+.pr2-t>b .chev{margin-left:0}.pr2-t>b .lw{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.pr2-t em .dy{white-space:nowrap}
+@media (max-width:345px){.pr2-t>b .chev{display:none}.pr2-t>b{column-gap:4px}.pr2-t>b .lnc{padding:3px 6px}}
+/* v103 row bars */
+.pr2-t .mb{display:flex;gap:3px;margin-top:7px;width:100%;max-width:220px}
+.mb i{flex:1;height:4px;border-radius:2px;background:var(--sc,var(--pri))}
+.mb i.f{background:rgba(20,40,30,.16)}
+:root[data-eff="dark"] .mb i.f{background:rgba(255,255,255,.18)}
+.mb i.t{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sc,var(--pri))}
+.mb.on i.t{background:var(--ring);box-shadow:none}
+.pr2-t em .dy{font-weight:600;color:var(--ink)}
+.pr2-t em .dy.last{color:var(--sc,var(--ink))}
+.pr2.dn .pr2-t em .dy{color:inherit}
+.pr2-t .chev{color:var(--muted);font-weight:400;margin-left:5px;font-size:1.05em}
+
+/* v103 help: stepper + journey card */
+.jst{margin:2px 0 4px}
+.jsr{display:flex;align-items:center;padding:0 22px}
+.jn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;box-sizing:border-box}
+.jn.cur{width:32px;height:32px;font-size:14px}
+.jn.dn{background:var(--ring);color:#fff}
+.jn.fut{border:1.5px dashed;background:transparent}
+.jk{flex:1;height:0;border-top:2px dashed var(--help-line);margin:0 4px}
+.jk.dn{border-top:2px solid var(--ring)}
+.jk.jka{border-top:2px solid var(--help-line)}
+:root[data-eff="dark"] .jn:not(.dn):not(.fut){color:#10201A!important}
+.jsl{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--help-muted)}
+.jsl span{width:80px;text-align:center}.jsl span:first-child{text-align:left;margin-left:6px;width:auto}.jsl span:last-child{text-align:right;margin-right:8px;width:auto}
+.jsl span.on{color:var(--c);font-weight:700}
+.jcard{background:#fff;border:1px solid var(--help-line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:12px}
+:root[data-eff="dark"] .jcard{background:rgba(255,255,255,.04)}
+.jcard .jb .lcl{display:none}
+.jcols{display:grid;grid-template-columns:1fr 1fr 1fr}
+.jcols>div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 4px;border-left:1px solid var(--help-line)}
+.jcols>div:first-child{border-left:0}
+.jcols b{font-size:15px;color:var(--c)}
+.jcols span{font-size:14px;color:var(--help-ink);margin-top:2px}
+.jcols em{font-style:normal;font-size:13px;color:var(--help-muted)}
+.jrev{display:flex;align-items:center;justify-content:center;gap:10px;border-top:1px solid var(--help-line);padding-top:10px}
+.jrev .jri{font-size:22px;color:var(--c);line-height:1}
+.jrev b{display:block;font-size:15px;color:var(--c)}
+.jrev span{font-size:13px;color:var(--help-muted)}
+#help .jtip{display:flex;gap:10px;align-items:flex-start}
 </style>
 
 <div class="wrap" id="app"></div>
