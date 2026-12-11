@@ -1402,8 +1402,8 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnU .ac.dn .ac-h .rgx b,#app.dnU .ac.dn .ac-h .nm{color:var(--done-ink)!important}
 
 /* v102 step colours: colour = which step, gold = done */
-:root{--s-memorize:#1F5641;--s-recent:#2F5F86;--s-connection:#6B4C7A;--s-revision:#A35A3C;--b-memorize:#1F5641;--b-recent:#2F5F86;--b-connection:#6B4C7A;--b-revision:#A35A3C}
-:root[data-eff="dark"]{--s-memorize:#84A296;--s-recent:#8DA7BC;--s-connection:#AE9DB6;--s-revision:#CCA494}
+:root{--s-memorize:#1F5641;--s-recent:#3A5A78;--s-connection:#5B4F8A;--s-revision:#7A3040;--b-memorize:#1F5641;--b-recent:#3A5A78;--b-connection:#5B4F8A;--b-revision:#7A3040}
+:root[data-eff="dark"]{--s-memorize:#84A296;--s-recent:#93A4B5;--s-connection:#A59EBF;--s-revision:#B68D96}
 body[data-tab=memorize]{--sc:var(--s-memorize);--sb:var(--b-memorize)}
 body[data-tab=recent]{--sc:var(--s-recent);--sb:var(--b-recent)}
 body[data-tab=connection]{--sc:var(--s-connection);--sb:var(--b-connection)}
@@ -1521,6 +1521,12 @@ button.pr2-t{cursor:pointer}
 .xh.hv-D[data-s] .hd .all{border:1.5px solid rgba(244,241,234,.6)!important;background:transparent!important;color:#F4F1EA!important}
 .xsub .xr{font-size:13px;color:var(--muted);text-align:right;margin:4px 2px 0}
 .pr2-t em .dy.grad{color:var(--done-ink,var(--gold))}
+
+/* v105 day label at bar end */
+.pr2-t .mbw{display:flex;align-items:center;gap:8px;margin-top:7px;width:100%;max-width:250px}
+.pr2-t .mbw .mb{margin-top:0;flex:1;max-width:none}
+.pr2-t .mbw small{font-size:12.5px;font-weight:700;color:var(--sc,var(--ink));white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr2.dn .mbw small{color:var(--done-ink,var(--gold))}
 </style>
 
 <div class="wrap" id="app"></div>
