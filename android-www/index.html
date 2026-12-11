@@ -1505,6 +1505,22 @@ button.pr2-t{cursor:pointer}
 .jrev b{display:block;font-size:15px;color:var(--c)}
 .jrev span{font-size:13px;color:var(--help-muted)}
 #help .jtip{display:flex;gap:10px;align-items:flex-start}
+
+@media (max-width:400px){.xh .hct{display:none}.xh .hd h2,.xh.thin .hd h2{font-size:22px!important}.xh .hd .all{padding:4px 10px!important;font-size:13.5px}}
+/* v104 cleanup */
+.pr2.big:not(.dn){background:transparent!important}
+.pr2 .mis:not(.on){display:none}
+.pr2 .tk2:not(.on){width:34px;height:34px;border:2.5px solid var(--sc,var(--pri));opacity:1}
+.pr2 .tk2.on{width:34px;height:34px}
+.pr2.sel{cursor:pointer}
+.sbar2{margin:0 0 2px}
+.xh .hd h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xh .hct{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:6px;opacity:.85}
+.xh.hv-D[data-s] .hct{color:#F4F1EA}
+.xh .hd .all{min-height:34px!important;padding:4px 12px!important;border-radius:99px;font-size:14px;white-space:nowrap;flex:none}
+.xh.hv-D[data-s] .hd .all{border:1.5px solid rgba(244,241,234,.6)!important;background:transparent!important;color:#F4F1EA!important}
+.xsub .xr{font-size:13px;color:var(--muted);text-align:right;margin:4px 2px 0}
+.pr2-t em .dy.grad{color:var(--done-ink,var(--gold))}
 </style>
 
 <div class="wrap" id="app"></div>
