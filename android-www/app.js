@@ -100,8 +100,8 @@ function hideToast(){const el=document.getElementById('toast');if(el)el.classNam
 function nextStep(tab){const s=status(),L=todaySteps(s),me=L.find(x=>x.tab===tab);if(!me)return '';const i=L.indexOf(me);
   if(me.st==='todo'){const nx=L.slice(i+1).find(x=>x.st!=='empty');return nx?`<button class="nxq" data-act="tab" data-v="${nx.tab}">Next: ${esc(nx.t)} ›</button>`:''}
   const nx=me.st==='empty'?L.slice(i+1).find(x=>x.st==='todo'):L.slice(i+1).concat(L.slice(0,i)).find(x=>x.st==='todo');
-  if(!nx&&me.st==='empty')return `<button class="btn block nxt" data-act="tab" data-v="today">Back to Today</button>`;
-  return nx?`<button class="btn pri block nxt" data-act="tab" data-v="${nx.tab}">Next: ${esc(nx.t)} →</button>`:`<button class="btn block nxt" data-act="tab" data-v="today">All done today · Back to Today ✓</button>`}
+  if(!nx&&me.st==='empty')return `<button class="btn block nxt" data-act="tab" data-v="today">Back to Today ›</button>`;
+  return nx?`<button class="btn pri block nxt" data-act="tab" data-v="${nx.tab}">Next: ${esc(nx.t)} ›</button>`:`<button class="btn pri block nxt" data-act="tab" data-v="today">Done · Back to Today ›</button>`}
 function ql(p,txt,ln,ctx){return `<button class="ql" data-act="mv" data-p="${p}"${ln?` data-ln="${ln[0]}-${ln[1]}"`:''}${ctx?` data-ctx="${esc(ctx)}"`:''} title="Open page ${p}">${txt}</button>`}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -168,7 +168,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=114;
+const APPV=115;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -452,10 +452,9 @@ function vToday(){
   const L=todaySteps(s);let h='';
   const lockNow=s.locked&&!s.tp.done&&!s.paused;
   const on=L.filter(x=>x.st!=='empty'),nd=on.filter(x=>x.st==='done').length;
-  if(s.paused)h+=`<div class="pz"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></span><div><b>Memorize is paused</b><span>Strengthen, Seal and Revise continue</span></div><button class="rs" data-act="pauseTog">Resume</button></div>`;
-  const card=(x,title,ins,btn)=>`<section class="crd hD sc" style="--sc:var(--s-${x.tab});--sb:var(--b-${x.tab})">${miniRing(72,4.5,x,28)}<div class="hd"><h2 class="${title.length>14?'sm':''}">${title}</h2></div><p class="ins">${ins}</p><button class="go" data-act="tab" data-v="${x.tab}">${btn}</button></section>`;
-  const cur=lockNow?null:L.find(x=>x.now);
-  if(lockNow)h+=card(L[1],'Finish Strengthen first','Yesterday’s portion still needs its repetitions. Memorize opens after.','Go to Strengthen');
+  if(s.paused)h+=`<div class="pz"><div><b>Memorize is paused</b><span>Strengthen, Seal and Revise continue</span></div><button class="rs" data-act="pauseTog">Resume</button></div>`;
+  const cur=lockNow?L[1]:L.find(x=>x.now);
+  if(lockNow)h+=`<div class="pz"><div><b>Memorize is waiting</b><span>Finish yesterday’s Strengthen first</span></div></div>`;
   else if(!cur){const tm=fromKey(TODAY());tm.setDate(tm.getDate()+1);const T=todaySteps(status(dk(tm))).filter(x=>x.st!=='empty');
     h+=`<section class="crd fin"><span class="fck" aria-hidden="true">✓</span><h3>All done for today</h3><p>See you tomorrow, in sha Allah.</p>${T.length?`<div class="tmr2"><b>Tomorrow</b>${T.map(x=>`<div><span>${esc(x.t)}</span><span>${stepDetail(x,status(dk(tm)))}</span></div>`).join('')}</div>`:''}</section>`}
   h+=`<div class="tdh"><h1>Today</h1><span>${nd} of ${on.length} steps done</span></div>`
@@ -463,7 +462,7 @@ function vToday(){
   h+=todaySimple(L,s,cls);
   {const W=wkItems(TODAY(),true);if(W.length){const due=W.filter(x=>!x.pending&&!x.doneToday);const txt=due.length===1?'Page '+due[0].p+' · '+due[0].target+' times':due.length?due.length+' pages today':W.some(x=>!x.pending)?'Done':'From tomorrow';
     h+=`<button class="wkq ${due.length?'due':''}" data-act="tab" data-v="weak">${FLAGSVG}<b>Weak pages</b><span>${txt} ›</span></button>`}}
-  if(cur)h+=`<button class="go tgo" data-act="tab" data-v="${cur.tab}">${cur.f>0?'Continue':'Start'} · ${cur.t}</button>`;
+  if(cur)h+=`<button class="go tgo" data-act="tab" data-v="${cur.tab}">${cur.f>0?'Continue':'Start'} · ${cur.t} ›</button>`;
   return h;
 }
 function vMemorize(){
@@ -782,11 +781,11 @@ function stepDetail(x,s){if(x.st==='empty')return esc(stepStatus(x,s));
   const pg=t=>t.replace(/p\. ([\d–]+) \((\d+)–(\d+)\)/,'Page $1 · Lines $2–$3').replace(/^p\. /,'Page ');
   if(x.n===1){const tp=s.tp;return esc('Page '+range(tp.pages)+(tp.lines?' · '+linesTxt(tp.lines).replace(/^l/,'L'):''))}
   if(x.n===2)return s.rp.slice().sort((a,b)=>b.target-a.target).map(q=>esc(pg(rpLab(q))+' · '+q.target+' times')).join('<br>');
-  if(x.n===3)return esc(s.cTotal+' portion'+(s.cTotal>1?'s':'')+' · once each');
+  if(x.n===3)return esc(s.cTotal+' page'+(s.cTotal>1?'s':'')+' · once each');
   return esc(x.d)}
 function todaySimple(L,s,cls){const st=x=>{if(x.st==='done')return 'Done';const c=stepCnt(x,s);return c?cntTxt(x,c,s):esc(stepStatus(x,s))};return accList(L,s,cls,st)}
-/* "7 of 20 times": Memorize and Strengthen count recitations, Seal counts portions (pages when whole pages), Revise counts pages. */
-function cntTxt(x,c,s){const u=x.n===1?'times':x.n===2?(s.rp.some(q=>q.l.lines)?'portions':'pages'):x.n===3?(s.P.conn.some(l=>l.lines)?'portions':'pages'):'pages';return `${c[0]} of ${c[1]} ${c[1]===1?u.replace(/s$/,''):u}`}
+/* "7 of 20 times" for Memorize; every other step counts pages. */
+function cntTxt(x,c,s){const u=x.n===1?'times':'pages';return `${c[0]} of ${c[1]} ${c[1]===1?u.replace(/s$/,''):u}`}
 function navHtml(){const T0=[['today','Today','<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>']];
   if(!needsSetup()){const L=todaySteps(status()),cur=ui.tab;
     return `<div class="in nv5" style="grid-template-columns:repeat(5,1fr)"><button class="${cur==='today'?'on':''}" data-act="tab" data-v="today"><span class="ico">${T0[0][2]}</span>Today</button>${L.map(x=>`<button class="sc ${cur===x.tab?'on':''}" style="--sc:var(--s-${x.tab})" data-act="tab" data-v="${x.tab}"><span class="ico">${miniRing(26,2.6,x,12)}</span>${x.t}</button>`).join('')}</div>`}
