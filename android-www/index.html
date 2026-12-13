@@ -921,8 +921,8 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnU .ac.dn .ac-h .rgx b,#app.dnU .ac.dn .ac-h .nm{color:var(--done-ink)!important}
 
 /* v102 step colours: colour = which step, gold = done */
-:root{--s-memorize:#1F5641;--s-recent:#3A5A78;--s-connection:#5B4F8A;--s-revision:#5C3D2B;--b-memorize:#1F5641;--b-recent:#3A5A78;--b-connection:#5B4F8A;--b-revision:#5C3D2B}
-:root[data-eff="dark"]{--s-memorize:#84A296;--s-recent:#93A4B5;--s-connection:#A59EBF;--s-revision:#A5948A}
+:root{--s-memorize:#1F5641;--s-recent:#3A5A78;--s-connection:#6A3D6E;--s-revision:#5C3D2B;--b-memorize:#1F5641;--b-recent:#3A5A78;--b-connection:#6A3D6E;--b-revision:#5C3D2B}
+:root[data-eff="dark"]{--s-memorize:#84A296;--s-recent:#93A4B5;--s-connection:#AD94AF;--s-revision:#A5948A}
 body[data-tab=memorize]{--sc:var(--s-memorize);--sb:var(--b-memorize)}
 body[data-tab=recent]{--sc:var(--s-recent);--sb:var(--b-recent)}
 body[data-tab=connection]{--sc:var(--s-connection);--sb:var(--b-connection)}
@@ -1082,6 +1082,8 @@ button.pr2-t{cursor:pointer}
 .pr2-t>b .lnc{font-size:12px;padding:2px 6px;flex:none}
 .pgl rect.on{fill:var(--sc,var(--green))}
 .pgl rect.g{fill:var(--sc,var(--ring))}
+/* v109: flag stays on Revise rows (only there) */
+body[data-tab=revision] .pr2 .mis:not(.on){display:grid}
 </style>
 
 <div class="wrap" id="app"></div>
