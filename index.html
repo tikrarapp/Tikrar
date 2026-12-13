@@ -922,12 +922,13 @@ svg.ck{width:.85em;height:.85em;vertical-align:-.08em;display:inline-block;fill:
 #app.dnU .ac.dn .ac-h .rgx b,#app.dnU .ac.dn .ac-h .nm{color:var(--done-ink)!important}
 
 /* v102 step colours: colour = which step, gold = done */
-:root{--s-memorize:#1F5641;--s-recent:#3A5A78;--s-connection:#5B4F8A;--s-revision:#7A3040;--b-memorize:#1F5641;--b-recent:#3A5A78;--b-connection:#5B4F8A;--b-revision:#7A3040}
-:root[data-eff="dark"]{--s-memorize:#84A296;--s-recent:#93A4B5;--s-connection:#A59EBF;--s-revision:#B68D96}
+:root{--s-memorize:#1F5641;--s-recent:#3A5A78;--s-connection:#5B4F8A;--s-revision:#5C3D2B;--b-memorize:#1F5641;--b-recent:#3A5A78;--b-connection:#5B4F8A;--b-revision:#5C3D2B}
+:root[data-eff="dark"]{--s-memorize:#84A296;--s-recent:#93A4B5;--s-connection:#A59EBF;--s-revision:#A5948A}
 body[data-tab=memorize]{--sc:var(--s-memorize);--sb:var(--b-memorize)}
 body[data-tab=recent]{--sc:var(--s-recent);--sb:var(--b-recent)}
 body[data-tab=connection]{--sc:var(--s-connection);--sb:var(--b-connection)}
 body[data-tab=revision]{--sc:var(--s-revision);--sb:var(--b-revision)}
+body[data-tab=weak]{--sc:var(--s-weak);--sb:var(--b-weak)}
 .xh.hv-D[data-s]{background:var(--band)!important;border-color:var(--band)!important}
 .xh.hv-D[data-s]:not(.full) .rg{--ring:#F4F1EA}
 .sc .rgx:not(.dn){--ring:var(--sc)}
@@ -1044,6 +1045,44 @@ button.pr2-t{cursor:pointer}
 /* v106 step-colour band on unfinished pages (mirrors the gold done style) */
 #app .prl .pr2:not(.dn),#app .pr2.big:not(.dn){background:transparent!important;border:1px solid color-mix(in srgb,var(--sc,var(--pri)) 38%,transparent)!important;box-shadow:inset 4px 0 0 var(--sc,var(--pri));border-radius:10px}
 :root[data-eff="dark"] #app .prl .pr2:not(.dn),:root[data-eff="dark"] #app .pr2.big:not(.dn){border-color:color-mix(in srgb,var(--sc,var(--pri)) 34%,transparent)!important}
+
+/* v108: step subtitle, counter target, Weak pages colour */
+:root{--s-weak:#A8435A;--b-weak:#A8435A}
+:root[data-eff="dark"]{--s-weak:#CF98A4}
+.xh .hsr{grid-column:2;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:-8px}
+.xh .hsr .hsub{flex:1;min-width:0}
+.xh .hsr .all{flex:none;min-height:32px!important;padding:3px 12px!important;border-radius:99px;font-size:14px;white-space:nowrap}
+.xh.hv-D[data-s] .hsr .all{border:1.5px solid rgba(244,241,234,.6)!important;background:transparent!important;color:#F4F1EA!important}
+.amtl{flex-direction:column;align-items:stretch!important;gap:6px!important}
+.amtl .amtc2,.amtl .amtc2 select{width:100%}
+.xh .hsub{margin:0;font-size:13px;line-height:1.35;color:rgba(244,241,234,.82);font-family:var(--f-body,inherit);white-space:normal}
+.ctg{margin:0 0 8px;text-align:center;font-size:15px;color:var(--ink)}
+.ctg b{color:var(--sc,var(--ink))}
+.bring .c span{font-size:16px;color:var(--ink)}
+.mz-pm .pm.mn{font-size:26px;line-height:1}
+.mvg{flex:none;display:flex;align-items:center}
+.wkq{border-color:color-mix(in srgb,var(--s-weak) 55%,transparent)!important}
+.wkq svg{color:var(--s-weak)}
+.wkq span{color:var(--s-weak)}
+.wkq.due{background:color-mix(in srgb,var(--s-weak) 9%,transparent)!important;border-color:var(--s-weak)!important}
+
+.amtc2{display:flex!important;width:100%;margin-top:-2px}.amtc2 select{width:100%}
+.mis.on,.pr2 .mis.on{color:var(--s-weak)!important}.mis.on svg{color:var(--s-weak)!important;fill:currentColor}
+/* v108b */
+.xh .hsub b{display:block;font-weight:700;color:#F4F1EA}
+.pm.hid{visibility:hidden}
+.amtl{flex-direction:row!important;align-items:center!important;justify-content:space-between}
+.amtl>span{font-size:14.5px;color:var(--muted)}.amtl>span b{color:var(--ink);font-weight:700}
+.amtch{font-size:14.5px;padding:6px 2px}
+.wkf{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.wkf select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+
+@media (max-width:345px){.pr2-e .mvi{width:26px!important}.pr2-t>b{column-gap:3px!important}.pr2-t>b .lnc{padding:2px 5px!important}}
+/* v108c: one-line titles, page icon in step colour */
+.pr2-t>b{flex-wrap:nowrap!important;white-space:nowrap!important;min-width:0}
+.pr2-t>b .lnc{font-size:12px;padding:2px 6px;flex:none}
+.pgl rect.on{fill:var(--sc,var(--green))}
+.pgl rect.g{fill:var(--sc,var(--ring))}
 </style>
 
 <div class="wrap" id="app"></div>
