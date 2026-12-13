@@ -1167,7 +1167,7 @@ function amtList(cur){return AMTS.filter(k=>!['4L','5L'].includes(k)||k===cur)}
 function amtOpt(k){return amtLabel(k)+({quarter:' (3–4 lines)',third:' (5 lines)',half:' (7–8 lines)','1':' (15 lines)'}[k]||'')}
 function amtPages(k){return /L$/.test(k)?parseInt(k)/15:PFRAC[k]?1/PFRAC[k]:parseInt(k)}
 function amtLabel(k){return /L$/.test(k)?(parseInt(k)===1?'1 line':parseInt(k)+' lines'):k==='half'?'½ page':k==='third'?'⅓ page':k==='quarter'?'¼ page':(k==='1'?'1 page':k+' pages')}
-function linesTxt(ln){return ln[0]===ln[1]?'line '+ln[0]:'lines '+ln[0]+'–'+ln[1]}
+function linesTxt(ln){return ln[0]===ln[1]?'Line '+ln[0]:'Lines '+ln[0]+'–'+ln[1]}
 function dayPpd(t=TODAY()){const lg=S.logs[t];return normAmt((lg&&lg.ppd)||S.settings.ppd)}
 function log(day=TODAY()){return S.logs[day]||(S.logs[day]={pages:{},conn:{},revChk:{},y:0})}
 function workTarget(){return{...todaysPages(),date:TODAY()}}
@@ -1779,7 +1779,7 @@ function demoRun(amt){DEMO=true;ui.sim=1;try{S=normalize({settings:{priorTo:34,p
     if(d===D-3){const q=status().P.old[0];if(q){S.wk[q]={since:TODAY(),k:0,c:0,cd:null,dn:null}}}fin();TOFF+=864e5}
   TOFF=0;refreshDone()}finally{ui.sim=0}ui.demo=amt;ui.tab='today';ui.sset=null;render();window.scrollTo(0,0)}
 function mzHead(w,st,amt){const p0=w.pages[0];const names=[...new Set(w.pages.map((p,i)=>ownerSurah(p,w.keys&&w.keys[i])))];const sn=SURAHS.findIndex(x=>x[0]===names[0])+1;
-  const ln=w.pages.length===1?(w.lines?(w.lines[0]===w.lines[1]?'line '+w.lines[0]:'lines '+w.lines[0]+'–'+w.lines[1]):'lines 1–'+PL(p0)):'';
+  const ln=w.pages.length===1?(w.lines?linesTxt(w.lines):'Lines 1–'+PL(p0)):'';
   const it=w.pages.length===1?itemOf(p0,w.keys&&w.keys[0]):null;const per=amt?dayPpd(w.date):null;
   const z0=w.pages.map(p=>stepState(p,st)).flat(),zc=z0.reduce((a,z)=>a+Math.min(z.val,z.count),0),zt=z0.reduce((a,z)=>a+z.count,0);
   const mv=mvIcon(p0,w.lines,'inc:'+p0+':reps');
@@ -1920,7 +1920,7 @@ function pjNext(I){const R=I.P.R,i=R.parts.findIndex(c=>c.includes(I.p));if(i<0)
   return d===0?(S.revTicks[I.p]?'Done for today.':'Due today.'):d===1?'Next: tomorrow.':'Next: about '+jFd(jAdd(I.t,d),1)+'.'}
 function pjSheet(){if(!ui.pj)return '';const I=pjInfo(ui.pj),{p,l,st,pos,ln,pages,P,L,tg,t}=I;
   const pl=(n,w)=>n+' '+w+(n===1?'':'s');
-  const ttl=(pages.length>1?'Pages ':'Page ')+range(pages)+(ln?' · '+(ln[0]===ln[1]?'line '+ln[0]:'lines '+ln[0]+'–'+ln[1]):'');
+  const ttl=(pages.length>1?'Pages ':'Page ')+range(pages)+(ln?' · '+linesTxt(ln):'');
   const sur=esc(ownerSurah(p,l&&l.keys&&l.keys[0]));
   const when=st==='M'?'memorizing today':l&&l.date?'memorized '+jFd(l.date,1):'memorized before you started';
   const d=pos-L,cyc=P.cyc;
