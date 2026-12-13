@@ -168,7 +168,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=109;
+const APPV=110;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -453,11 +453,11 @@ function vToday(){
   const lockNow=s.locked&&!s.tp.done&&!s.paused;
   const on=L.filter(x=>x.st!=='empty'),nd=on.filter(x=>x.st==='done').length;
   if(s.paused)h+=`<div class="pz"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg></span><div><b>Memorize is paused</b><span>Strengthen, Seal and Revise continue</span></div><button class="rs" data-act="pauseTog">Resume</button></div>`;
-  const card=(x,title,ins,btn)=>`<section class="crd hD">${miniRing(72,4.5,x,28)}<div class="hd"><h2 class="${title.length>14?'sm':''}">${title}</h2></div><p class="ins">${ins}</p><button class="go" data-act="tab" data-v="${x.tab}">${btn}</button></section>`;
+  const card=(x,title,ins,btn)=>`<section class="crd hD sc" style="--sc:var(--s-${x.tab});--sb:var(--b-${x.tab})">${miniRing(72,4.5,x,28)}<div class="hd"><h2 class="${title.length>14?'sm':''}">${title}</h2></div><p class="ins">${ins}</p><button class="go" data-act="tab" data-v="${x.tab}">${btn}</button></section>`;
   const cur=lockNow?null:L.find(x=>x.now);
   if(lockNow)h+=card(L[1],'Finish Strengthen first','Yesterday’s portion still needs its repetitions. Memorize opens after.','Go to Strengthen');
   else if(!cur){const tm=fromKey(TODAY());tm.setDate(tm.getDate()+1);const T=todaySteps(status(dk(tm))).filter(x=>x.st!=='empty');
-    h+=`<section class="crd fin"><span class="fck" aria-hidden="true">✓</span><h3>All done for today</h3><p>See you tomorrow, in sha Allah.</p>${T.length?`<div class="tmr2"><b>Tomorrow</b>${T.map(x=>`<div><span>${esc(x.t)}</span><span>${esc(stepDetail(x,status(dk(tm))))}</span></div>`).join('')}</div>`:''}</section>`}
+    h+=`<section class="crd fin"><span class="fck" aria-hidden="true">✓</span><h3>All done for today</h3><p>See you tomorrow, in sha Allah.</p>${T.length?`<div class="tmr2"><b>Tomorrow</b>${T.map(x=>`<div><span>${esc(x.t)}</span><span>${stepDetail(x,status(dk(tm)))}</span></div>`).join('')}</div>`:''}</section>`}
   h+=`<div class="tdh"><h1>Today</h1><span>${nd} of ${on.length} steps done</span></div>`
   const cls=x=>{const off=x.st==='empty'||(x.n===1&&(s.paused||x.lock));return x.st==='done'?'dn':off?'off':x.now&&!lockNow||(lockNow&&x.n===2)?'now due':'due'};
   h+=todaySimple(L,s,cls);
@@ -471,7 +471,7 @@ function vMemorize(){
   const ttl=topCard('Memorize','new',0,0,'','','',1);
   if(s.paused)return ttl+`<section class="card"><div class="card-h"><h2>Paused</h2>${chipFor('rest','Paused')}</div><p class="muted" style="margin:0">Your next page is p. ${lessonLabel({pages:s.tp.pages,lines:s.tp.lines,keys:s.tp.keys})} · ${esc(pageMeta(s.tp.pages[0]))}. It will be waiting when you resume.</p><div class="row"><button class="btn pri" data-act="pauseTog">Resume Memorize</button></div></section>`;
   if(s.tp.done){const l=s.tp.lesson;
-    h+=mzHead({pages:l.pages,lines:l.lines,keys:l.keys,date:t,dn:1},st,false)+`<section class="card mzd"><div class="mzd-h"><span class="gck">✓</span><div><b>Memorized</b><span>Strengthen starts tomorrow, in sha Allah.</span></div></div>${ui.confirmUndo?`<div class="confirm" style="margin-top:10px">Undo this? These lines become today’s memorization again.<div class="row"><button class="btn warn" data-act="undoYes">Yes, undo</button><button class="btn" data-act="undoNo">Keep it</button></div></div>`:`<button class="lnk" data-act="undoLesson">Undo · not memorized yet</button>`}</section>`;
+    h+=mzHead({pages:l.pages,lines:l.lines,keys:l.keys,date:t,dn:1},st,false)+(ui.confirmUndo?`<section class="card"><div class="confirm">Undo this? These lines become today’s memorization again.<div class="row"><button class="btn warn" data-act="undoYes">Yes, undo</button><button class="btn" data-act="undoNo">Keep it</button></div></div></section>`:'');
     const ahead=S.lessons.filter(x=>x.date>t);
     if(ahead.length)h+=`<p class="small muted" style="margin:0">Done ahead: ${ahead.map(x=>esc(dayName(x.date))+' (p. '+lessonLabel(x)+')').join(', ')}.</p>`;
   }else if(s.tp.finished){
@@ -572,7 +572,7 @@ function vProgress(){
   const fresh=new Set([...[].concat(...P.recent.map(x=>x.l.pages)),...(tp.done?tp.pages:[])]);
   const JZ=[];for(let j=0;j<30;j++){const a=JUZ[j],b=j<29?JUZ[j+1]-1:TOTAL;let m=0;for(let p=a;p<=b;p++)if(mem.has(p))m++;const n=b-a+1;if(m>0)JZ.push(`<div class="jzr ${m===n?'full':''}"><span>Juz ${j+1}</span><div class="bar"><i style="width:${(100*m/n).toFixed(1)}%"></i></div><em>${m===n?'✓':m+'/'+n}</em></div>`)}
   if(!fwd())JZ.reverse();const jz=JZ.join('');
-  let h=`<h2 class="pt">Progress</h2><section class="card pc1"><div class="big"><b class="num">${mem.size}</b><span>of ${TOTAL} pages memorized</span></div><div class="bar"><i style="width:${(100*mem.size/TOTAL).toFixed(1)}%"></i></div><div class="meta"><span>${Math.round(100*mem.size/TOTAL)}%</span><span>Finish by <b>${projection()}</b></span></div></section>`;
+  let h=`<h2 class="pt">Progress</h2><section class="card pc1"><div class="big"><b class="num">${mem.size}</b><span>of ${TOTAL} pages memorized</span></div><div class="bar"><i style="width:${(100*mem.size/TOTAL).toFixed(1)}%"></i></div><div class="meta"><span>${Math.round(100*mem.size/TOTAL)}%</span><span class="est">Est. finish ${projection()}</span></div></section>`;
   h+=`<section class="card"><div class="card-h"><h2>By juz</h2><button class="lnk" data-act="gridTog">${ui.grid?'Hide pages':'See all pages'}</button></div>${jz?`<div class="jzl">${jz}</div>`:'<div class="empty">Nothing memorized yet.</div>'}</section>`;
   if(ui.grid){let rows='';for(let j=0;j<30;j++){const a=JUZ[j],b=j<29?JUZ[j+1]-1:TOTAL;let c='';for(let p=a;p<=b;p++){const cls=fresh.has(p)?'new':mem.has(p)?'conn':'';c+=`<span class="cell ${cls} ${S.wk[p]?'weak w3':''}" title="p. ${p} · ${esc(surahOf(p))}"></span>`}rows+=`<div class="juz"><span class="jl num">Juz ${j+1}</span><div class="cells">${c}</div></div>`}
     h+=`<section class="card"><div class="card-h"><h2>Every page</h2></div><div style="overflow-x:auto">${rows}</div><div class="legend"><span><i style="background:var(--c-conn)"></i>Memorized</span><span><i style="background:var(--c-new)"></i>Learning</span><span><i style="background:var(--c-none)"></i>Not yet</span><span><i class="cell weak w3" style="display:inline-block"></i>Weak</span></div></section>`}
@@ -662,7 +662,7 @@ function widgetDays(){
 }
 let lastWidget='';
 function pushWidget(){if(DEMO||!window.AndroidBridge||!AndroidBridge.updateWidget)return;try{const j=JSON.stringify({v:2,dayStart:dayStartH(),dark:appDark(),days:widgetDays()});if(j!==lastWidget){lastWidget=j;AndroidBridge.updateWidget(j)}}catch(e){}}
-function weakAddLink(){return memorizedSet().size?`<button class="addl" data-act="wkAddOpen">+ Add a whole surah</button>`:''}
+function weakAddLink(){return memorizedSet().size?`<button class="addl" data-act="wkAddOpen">+ Add a surah</button>`:''}
 function wkAddSheet(){if(!ui.wkAdd)return '';const mem=memorizedSet();const ss=[];SURAHS.forEach((x,i)=>{const n=i+1,ps=surahBlock(n).filter(p=>mem.has(p));if(ps.length)ss.push([n,x[0],ps.length])});
   return `<div id="addsh" data-act="wkAddClose"><div class="sheet2" role="dialog" aria-modal="true" aria-label="Add a whole surah" data-stop="1"><div class="sh-h"><h2>Add a whole surah</h2><button class="mini" data-act="wkAddClose" aria-label="Close">✕</button></div>
   <p class="muted" style="margin:0">Every page of the surah gets extra practice, a few new pages each day.</p>
@@ -693,7 +693,7 @@ function mzHead(w,st,amt){const p0=w.pages[0];const names=[...new Set(w.pages.ma
   const mv=mvIcon(p0,w.lines,'inc:'+p0+':reps');
   const info=`<div class="prl">`+pRow({pj:p0+'|T',gl:w.pages.length===1?(w.lines||[1,PL(p0)]):[1,PL(p0)],pl:PL(p0),t:PT(w.pages,w.pages.length===1?w.lines:null),sub:esc(names.join(' – ')),mb:{n:1,cur:1,done:!!w.dn},end:mv,dn:!!w.dn,right:tkBtn(!!w.dn,w.dn?'data-act="undoLesson"':'data-act="mzDone"',w.dn?'Undo memorized':'Mark memorized')})+`</div>`+(amt?`<div class="amtl"><span>Today’s amount: <b>${amtOpt(per)}</b></span><button class="lnk amtch" data-act="amtTog" aria-expanded="${!!ui.amtOpen}">${ui.amtOpen?'Cancel':'Change'}</button></div>${ui.amtOpen?`<label class="amtc2"><select id="day-amt" aria-label="Amount for today">${amtList(per).map(k=>`<option value="${k}" ${per===k?'selected':''}>${amtOpt(k)}${k===normAmt(st.ppd)?' · usual':''}</option>`).join('')}</select><i aria-hidden="true">▾</i></label>`:''}`:'')
 ;
-  return topCard('Memorize','new',amt?zc:zt,zt,w.done||!w.pages.length?'':`<button class="all" data-act="mzDone">Mark all</button>`,'','',1)+info+`${it&&itemShared(it)&&!w.lines?`<p class="mz-note">Only the ${esc(itemName(it))} part of this page.</p>`:''}
+  return topCard('Memorize','new',amt?zc:zt,zt,w.done||w.dn||!w.pages.length?'':`<button class="all" data-act="mzDone">Mark all</button>`,'','',1)+info+`${it&&itemShared(it)&&!w.lines?`<p class="mz-note">Only the ${esc(itemName(it))} part of this page.</p>`:''}
 `}
 /* Line above a counter: what to do and how many times. */
 /* Matching − and + buttons under a counter. */
@@ -770,21 +770,22 @@ function stepStatus(x,s){const tp=s.tp,P=s.P;
 function cycleBar(P,doneToday,f){const n=P.nParts;if(!(n>1)||n>40)return '';const cur=doneToday?Math.max(1,P.partNo-1):P.partNo;let b='';for(let k=1;k<=n;k++)b+=`<i class="${k<cur||(doneToday&&k===cur)?'f':k===cur?'c':''}">${k===cur&&!doneToday?`<b style="width:${Math.round((f||0)*100)}%"></b>`:''}</i>`;return `<div class="cyb" role="img" aria-label="Day ${cur} of ${n} in this round">${b}</div>`}
 function stepCnt(x,s){if(x.st==='empty')return null;
   if(x.n===1){const tp=s.tp;if(!tp.pages||!tp.pages.length)return null;const z=tp.pages.map(p=>stepState(p,S.settings)).flat(),T=z.reduce((a,q)=>a+q.count,0);return [x.st==='done'?T:z.reduce((a,q)=>a+Math.min(q.val,q.count),0),T]}
-  if(x.n===2)return s.yT?[s.yCount,s.yT]:null;
+  if(x.n===2)return s.rp.length?[s.rp.filter(q=>q.doneToday).length,s.rp.length]:null;
   if(x.n===3)return s.cTotal?[s.cDone,s.cTotal]:null;
   return s.P.portion.length?[s.rChk,s.P.portion.length]:null}
 function rpLab(q){const ln=q.tr&&q.tr.kind==='part'?joinLines(q.l):null;return 'p. '+range(q.l.pages)+(ln?' ('+ln[0]+'–'+ln[1]+')':'')}
-function stepDetail(x,s){const P=s.P;if(x.st==='empty')return stepStatus(x,s);
-  if(x.n===1){const tp=s.tp;return 'p. '+range(tp.pages)+(tp.lines?' · '+linesTxt(tp.lines):'')}
-  if(x.n===2)return s.rp.slice().sort((a,b)=>b.target-a.target).map(q=>rpLab(q)+' '+q.target+'×').join(' · ');
-  if(x.n===3)return s.cTotal+' portion'+(s.cTotal>1?'s':'')+' · once each';
-  return x.d}
+function stepDetail(x,s){if(x.st==='empty')return esc(stepStatus(x,s));
+  const pg=t=>t.replace(/p\. ([\d–]+) \((\d+)–(\d+)\)/,'Page $1 · Lines $2–$3').replace(/^p\. /,'Page ');
+  if(x.n===1){const tp=s.tp;return esc('Page '+range(tp.pages)+(tp.lines?' · '+linesTxt(tp.lines).replace(/^l/,'L'):''))}
+  if(x.n===2)return s.rp.slice().sort((a,b)=>b.target-a.target).map(q=>esc(pg(rpLab(q))+' · '+q.target+' times')).join('<br>');
+  if(x.n===3)return esc(s.cTotal+' portion'+(s.cTotal>1?'s':'')+' · once each');
+  return esc(x.d)}
 function todaySimple(L,s,cls){const st=x=>{if(x.st==='done')return 'Done';const c=stepCnt(x,s);return c?cntTxt(x,c,s):esc(stepStatus(x,s))};return accList(L,s,cls,st)}
 /* "7 of 20 times": Memorize and Strengthen count recitations, Seal counts portions (pages when whole pages), Revise counts pages. */
-function cntTxt(x,c,s){const u=x.n<=2?'times':x.n===3?(s.P.conn.some(l=>l.lines)?'portions':'pages'):'pages';return `${c[0]} of ${c[1]} ${c[1]===1?u.replace(/s$/,''):u}`}
+function cntTxt(x,c,s){const u=x.n===1?'times':x.n===2?(s.rp.some(q=>q.l.lines)?'portions':'pages'):x.n===3?(s.P.conn.some(l=>l.lines)?'portions':'pages'):'pages';return `${c[0]} of ${c[1]} ${c[1]===1?u.replace(/s$/,''):u}`}
 function navHtml(){const T0=[['today','Today','<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>']];
   if(!needsSetup()){const L=todaySteps(status()),cur=ui.tab;
-    return `<div class="in nv5" style="grid-template-columns:repeat(5,1fr)"><button class="${cur==='today'||cur==='weak'?'on':''}" data-act="tab" data-v="today"><span class="ico">${T0[0][2]}</span>Today</button>${L.map(x=>`<button class="sc ${cur===x.tab?'on':''}" style="--sc:var(--s-${x.tab})" data-act="tab" data-v="${x.tab}"><span class="ico">${miniRing(26,2.6,x,12)}</span>${x.t}</button>`).join('')}</div>`}
+    return `<div class="in nv5" style="grid-template-columns:repeat(5,1fr)"><button class="${cur==='today'?'on':''}" data-act="tab" data-v="today"><span class="ico">${T0[0][2]}</span>Today</button>${L.map(x=>`<button class="sc ${cur===x.tab?'on':''}" style="--sc:var(--s-${x.tab})" data-act="tab" data-v="${x.tab}"><span class="ico">${miniRing(26,2.6,x,12)}</span>${x.t}</button>`).join('')}</div>`}
   const cur=['progress','settings'].includes(ui.tab)?ui.tab:'today',T=T0.concat([['progress','Progress',IC.progress],['settings','Settings',IC.gear]]);
   return `<div class="in" style="grid-template-columns:repeat(3,1fr)">${T.map(([k,l,ic])=>`<button class="${cur===k?'on':''}" data-act="tab" data-v="${k}" aria-current="${cur===k?'page':'false'}"><span class="ico">${ic}</span>${l}</button>`).join('')}</div>`}
 function dueRows(x,s){const P=s.P,tp=s.tp,R=[];
