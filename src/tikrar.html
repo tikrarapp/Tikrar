@@ -1071,6 +1071,18 @@ body[data-tab=revision] .pr2 .mis:not(.on){display:grid}
 :root[data-eff="dark"] .fold .gk{color:#10201A}
 :root[data-eff="dark"] .fold{background:#232214}
 .fold span{flex:1}.fold i{font-style:normal;color:var(--muted);font-weight:500;font-size:14px}
+
+/* v112: Next sits at the end of the page (a floating bar was covering the − and + buttons) */
+.nxbar:not(:empty){position:static!important;background:none!important;margin:16px 0 0!important;padding:0 0 calc(16px + env(safe-area-inset-bottom,0px))!important}
+@media (max-height:680px){.stack:has(.prl) .bring{width:min(132px,20vh)!important;height:auto}.stack:has(.prl) .bring .c b{font-size:56px}.mz-pm{margin-top:14px!important}}
+/* v112: pop-up messages never block taps; on counting screens they show at the top */
+#toast.show{pointer-events:none!important}#toast.show button{pointer-events:auto}
+body[data-tab=memorize] #toast,body[data-tab=recent] #toast,body[data-tab=weak] #toast{top:calc(56px + env(safe-area-inset-top,0px));bottom:auto}
+/* v112: easier − and + (bigger, further from the ring, no double-tap zoom) */
+button,.bring,.pm{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.mz-pm{gap:48px!important;margin-top:20px!important}
+.mz-pm .pm.mn{width:58px!important;height:58px!important;font-size:30px!important;color:var(--ink);border-width:1.5px}
+.bring{clip-path:circle(50%)}
 </style>
 
 <div class="wrap" id="app"></div>
