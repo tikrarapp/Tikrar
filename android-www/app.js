@@ -168,7 +168,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=119;
+const APPV=120;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -359,14 +359,14 @@ async function initStore(){
 
 /* ---------- Icons ---------- */
 const FLAGSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V4"/><path d="M5 4h13l-2 4 2 4H5"/></svg>';
-const HELPSVG='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.7"/><path d="M12 17.3v.2" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
 const IC={
   progress:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>'
 };
 
 /* ---------- Rendering ---------- */
-function header(){const h=hijri();return `<header class="tb"><div class="dl"><b>${fmt(appNow(),{weekday:'short',month:'short',day:'numeric'})}</b>${h?`<span>${h}</span>`:''}</div><button class="icon-btn" data-act="tab" data-v="progress" aria-label="Progress">${IC.progress}</button><button class="icon-btn" data-act="tab" data-v="settings" aria-label="Settings">${IC.gear}</button><button class="icon-btn" data-act="help" data-v="all" aria-label="How it works">${HELPSVG}</button></header>`}
+function header(){const h=hijri();return `<header class="tb"><div class="dl"><b>${fmt(appNow(),{weekday:'short',month:'short',day:'numeric'})}</b>${h?`<span>${h}</span>`:''}</div><button class="icon-btn" data-act="tab" data-v="progress" aria-label="Progress">${IC.progress}</button><button class="icon-btn" data-act="tab" data-v="settings" aria-label="Settings">${IC.gear}</button></header>`}
 function chipFor(state,text){return `<span class="chip ${state}">${text}</span>`}
 
 const ICONS4={1:'<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',2:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',3:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',4:'<path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/>'};
@@ -449,7 +449,7 @@ function vSetup(){const st=S.settings,n=Math.min(3,ui.ob||1),F=fwd(),amt=normAmt
 function vToday(){
   const s=status();
   if(needsSetup())return vSetup();
-  const L=todaySteps(s);let h='';
+  const L=todaySteps(s);let h=hiwCard();
   const lockNow=s.locked&&!s.tp.done&&!s.paused;
   const on=L.filter(x=>x.st!=='empty'),nd=on.filter(x=>x.st==='done').length;
   if(s.paused)h+=`<div class="pz"><div><b>Memorize is paused</b><span>Strengthen, Seal and Revise continue</span></div><button class="rs" data-act="pauseTog">Resume</button></div>`;
@@ -463,29 +463,20 @@ function vToday(){
   {const W=wkItems(TODAY(),true);if(W.length){const due=W.filter(x=>!x.pending&&!x.doneToday);const txt=due.length===1?'Page '+due[0].p+' · '+due[0].target+' times':due.length?due.length+' pages today':W.some(x=>!x.pending)?'Done':'From tomorrow';
     h+=`<button class="wkq ${due.length?'due':''}" data-act="tab" data-v="weak">${FLAGSVG}<b>Weak pages</b><span>${txt} ›</span></button>`}}
   if(cur)h+=`<button class="go tgo" data-act="tab" data-v="${cur.tab}">${cur.f>0?'Continue':'Start'} · ${cur.t} ›</button>`;
-  h+=methodStrip();
   return h;
 }
 
-/* v119: "How every page moves" — the four steps as a ribbon; tap a step to see what you do on which days. */
-(function(){let x0=null,y0=0;addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.mpn');x0=t?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
- addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5)return;const i=(ui.msStep|0)+(dx<0?1:-1);if(i<0||i>3)return;act('msGo',{v:String(i)})},{passive:true})})();
-function msGet(k){try{return localStorage.getItem('tikrar-ms-'+k)}catch(e){return null}}
-function msSet(k,v){try{localStorage.setItem('tikrar-ms-'+k,v)}catch(e){}}
-function methodStrip(){if(ui.msStep==null)ui.msStep=+(msGet('step')||0);if(ui.msHide==null)ui.msHide=msGet('hide')==='1';const st=S.settings,reps=((st.steps||[]).find(x=>x.id==='reps')||{}).count||DEF_REPS,lad=st.ladder||DEF_LADDER,sd=sealDays(),cyc=plan().cyc;
-  const a=2+lad.length,b=1+lad.length+sd,i=Math.min(3,Math.max(0,ui.msStep|0)),dd=n=>n===1?'1 day':n+' days',rf=n=>`Recite from memory ${n===1?'one time':n+' times'}.`;
+/* v120: "How it works" — the four steps at the top of Today; "?" opens what you do on which days. */
+function hiwCard(){const st=S.settings,reps=((st.steps||[]).find(x=>x.id==='reps')||{}).count||DEF_REPS,lad=st.ladder||DEF_LADDER,sd=sealDays(),cyc=plan().cyc;
+  const a=2+lad.length,b=1+lad.length+sd,dd=n=>n===1?'1 day':n+' days',rf=n=>`Recite from memory ${n===1?'one time':n+' times'}.`,o=!!ui.hiwOpen;
   const K=[{k:'memorize',t:'Memorize',d:dd(1),h:'Learn it',r:[['Day 1',rf(reps)]]},
     {k:'recent',t:'Strengthen',d:dd(lad.length),h:'Make it stick',r:lad.map((n,j)=>['Day '+(2+j),rf(n)])},
     {k:'connection',t:'Seal',d:dd(sd),h:'Lock it in',r:[[sd===1?'Day '+a:`Days ${a}–${b}`,'Recite from memory one time each day.']]},
     {k:'revision',t:'Revise',d:'↻ For good',h:'Keep it for good',r:[[`Day ${b+1} onward`,`Recite from memory ${cyc>1?'every '+cyc+' days':'every day'}, as part of your revision cycle.`]]}];
-  const x=K[i];
-  if(ui.msHide)return `<section class="ms msx"><button class="msh" data-act="msHide" data-v="0" aria-expanded="false"><h3>How every page moves</h3><span class="lnk">Show ▾</span></button></section>`;
-  return `<section class="ms" style="--pc:var(--b-${x.k})"><div class="msh"><h3>How every page moves</h3><span>Step ${i+1} of 4 · <button class="lnk" data-act="msHide" data-v="1" aria-expanded="true">Hide</button></span></div>
-<div class="rb">${K.map((y,j)=>`<button class="${j===i?'on':''}" style="--c:var(--b-${y.k})" data-act="msGo" data-v="${j}" aria-pressed="${j===i}"><em>${j+1}</em><b>${y.t}</b><span>${y.d}</span></button>`).join('')}</div>
-<div class="mpt">${K.map((y,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</div>
-<div class="mpn">${K.map((y,j)=>`<div class="${j===i?'on':''}" ${j===i?'':'aria-hidden="true"'}><h4>${y.h}</h4>${y.r.map(q=>`<p><b>${q[0]}</b> · ${q[1]}</p>`).join('')}</div>`).join('')}</div>
-<div class="mnv"><button data-act="msGo" data-v="${i-1}" ${i?'':'disabled'} aria-label="Previous step">‹</button><span>${K.map((y,j)=>`<i class="${j===i?'on':''}"></i>`).join('')}</span><button data-act="msGo" data-v="${i+1}" ${i<3?'':'disabled'} aria-label="Next step">›</button></div>
-<p class="mft">Every new page follows this same path.</p></section>`}
+  return `<section class="hiw ${o?'open':''}"><div class="hh"><h2>How it works</h2><button class="hq" data-act="hiwTog" aria-expanded="${o}" aria-label="${o?'Close how it works':'How it works'}"><span class="qm">?</span><span class="qx">×</span></button></div>
+<div class="hrb">${K.map((y,j)=>`<div style="--c:var(--b-${y.k})"><em>${j+1}</em><b>${y.t}</b><span>${y.d}</span></div>`).join('')}</div>
+<div class="hmo"><div><ol class="hls">${K.map((y,j)=>`<li style="--c:var(--b-${y.k})"><span class="n">${j+1}</span><div><h4>${y.t} <em>· ${y.h}</em></h4>${y.r.map(q=>`<p><b>${q[0]}</b> · ${q[1]}</p>`).join('')}</div></li>`).join('')}</ol>
+<p class="hft">Every new page follows this same path. <button class="lnk" data-act="help" data-v="all">More help</button></p></div></div></section>`}
 function vMemorize(){
   const s=status(),st=s.st,t=s.t,pz=!!(S.pause&&S.pause.on);let h='';
   const ttl=topCard('Memorize','new',0,0,'','','',1);
@@ -902,8 +893,7 @@ case 'sset':ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';render();window.sc
     case 'openStep':ui.openStep[p]=+d.i;render();return;
     case 'foldTog':ui.fold={...(ui.fold||{}),[d.v]:!(ui.fold||{})[d.v]};render();return;
     case 'amtTog':ui.amtOpen=!ui.amtOpen;render();return;
-    case 'msGo':ui.msStep=Math.min(3,Math.max(0,+d.v||0));msSet('step',ui.msStep);render();return;
-    case 'msHide':ui.msHide=d.v==='1';msSet('hide',ui.msHide?'1':'0');render();return;
+    case 'hiwTog':{ui.hiwOpen=!ui.hiwOpen;const c=document.querySelector('.hiw');if(c){c.classList.toggle('open',ui.hiwOpen);const q=c.querySelector('.hq');q.setAttribute('aria-expanded',ui.hiwOpen);q.setAttribute('aria-label',ui.hiwOpen?'Close how it works':'How it works')}return}
     case 'dayPpd':{ui.amtOpen=false;const wd=workTarget().date,lg=log(wd),v=normAmt(d.v),b=workTarget(),p0=b.pages[0],k0=p0?pkey(p0):null;if(v===st.ppd)delete lg.ppd;else lg.ppd=v;const a2=workTarget();if(p0&&a2.pages[0]===p0){const k1=pkey(p0);if(k1!==k0&&S.pp[k0]&&!S.pp[k1]){S.pp[k1]=S.pp[k0];delete S.pp[k0]}}ui.openStep={};break}
     case 'exportBk':exportBackup();return;
     case 'importPick':{const f=document.getElementById('importFile');if(f){f.value='';f.click()}return}
