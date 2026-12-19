@@ -1215,6 +1215,7 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app .mz-c{margin-top:2px}
 @media (max-height:700px){#app .bring{width:128px!important;height:128px!important}#app .bring .num{font-size:52px!important}}
 @media (max-height:700px){#app .pr2{min-height:66px;padding-top:6px;padding-bottom:6px}#app .pr2-t .mbw{margin-top:5px}#app .bnd{padding:10px 10px 10px 12px}#app .bnd p{font-size:13px}#app .sbar2{margin-bottom:4px}#app .bring{width:116px!important;height:116px!important}#app .bring .num{font-size:46px!important}#app .mz-pm{margin-top:6px!important}}
+#app .pr2-t em b{font-size:inherit!important;font-family:inherit!important;line-height:inherit}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1794,7 +1795,7 @@ function chevT(t,c){if(!c)return t;const ch='<span class="chev" aria-hidden="tru
 function pRow(o){const T=o.sel||o.pj?'button':'span';let mv='';const end=(o.end||'').replace(/<button class="mini mvi" ([^>]*)>[\s\S]*?<\/button>/,(m,a)=>{mv=a;return ''}),g=mv?`<button class="mvg mvv" ${mv}>${pgGlyph(o.gl,o.pl)}<small>View</small></button>`:`<span class="mvg">${pgGlyph(o.gl,o.pl)}</span>`;
   const ta=o.sel?o.sel+(o.pj?` data-pj="${o.pj}" data-cur="${o.on?1:0}"`:''):o.pj?`data-act="pj" data-v="${o.pj}"`:'';
   return `<div class="pr2 ${o.dn?'dn':''} ${o.on?'on':''} ${o.big?'big':''} ${o.sel?'sel':''}" ${o.sel&&!o.on?o.sel.replace(/aria-pressed="[^"]*"/,''):''}>${g}<${T} class="pr2-t" ${ta}><b>${chevT(o.t,o.pj&&(!o.sel||o.on))}</b><em>${o.dn?'<span class="dnw">Done</span> · ':''}${o.sub}</em>${o.mb?mBar(o.mb):''}</${T}><span class="pr2-e">${end}</span>${o.right||''}</div>`}
-function rgBtn(v,of,on,act,lbl){const r=15,C=2*Math.PI*r,f=on?1:Math.min(1,v/Math.max(1,of));return `<button class="tk2 rgb ${on?'on':''}" ${act} aria-label="${lbl}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="${r}"/>${f>0?`<circle class="fg" cx="18" cy="18" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" transform="rotate(-90 18 18)"/>`:''}</svg><b>${on?'✓':v}</b></button>`}
+function rgBtn(v,of,on,act,lbl){if(on)return tkBtn(on,act,lbl);const r=15,C=2*Math.PI*r,f=on?1:Math.min(1,v/Math.max(1,of));return `<button class="tk2 rgb ${on?'on':''}" ${act} aria-label="${lbl}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="${r}"/>${f>0?`<circle class="fg" cx="18" cy="18" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" transform="rotate(-90 18 18)"/>`:''}</svg><b>${on?'✓':v}</b></button>`}
 function tkBtn(on,act,lbl){return `<button class="tk2 ${on?'on':''}" ${act} aria-label="${lbl}">✓</button>`}
 function sealRows(sorted,P,lg){const tg=P.tgt;
   const row=l=>{const p=Math.min(...l.pages),on=!!lg.conn[l.n],d=Math.min(tg-1,ccBefore(l.n,lg))+1;
