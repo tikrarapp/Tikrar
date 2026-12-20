@@ -1362,6 +1362,36 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app:has(.nxbar:not(:empty))>main.stack{flex:1}
 #app .nxbar .nxt,#app .nxbar .nxq{font-size:16px!important;min-height:48px;box-shadow:none!important}
 #app .tdock .tgo{font-size:16px;min-height:48px}
+
+/* v127 Progress */
+#app .pgb{grid-template-columns:32px 1fr}
+#app .pg1 .pgr{display:flex;align-items:center;gap:14px}
+#app .pg1 svg{width:76px;height:76px;flex:none}
+#app .pg1 .bg{fill:none;stroke:var(--track);stroke-width:7}
+#app .pg1 .fg{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round}
+#app .pg1 text{font:600 17px var(--f-display);fill:var(--ink)}
+#app .pg1 .num{font-size:28px;font-weight:500;font-family:var(--f-display)}
+#app .pg1 .pgr span{font-size:14px;color:var(--muted)}
+#app .pg1 .pgr span b{color:var(--ink);font-weight:600}
+#app .pgs{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+#app .pgs b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+#app .pgs .mo b{color:var(--gold)}
+#app .pgw .stk{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px}
+#app .pgw .stk i{display:block;min-width:4px}
+#app .pgw .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+#app .pgw .lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+#app .jzr em.due{color:var(--s-weak);font-weight:600}
+#app .jzr em{font-style:normal;font-size:12.5px;color:var(--muted);white-space:nowrap}
+#app .pgln .pln{display:grid;grid-template-columns:88px 1fr;gap:10px;align-items:start;padding:7px 0;border-top:1px solid var(--line)}
+#app .pgln .pln:first-child{border-top:0;padding-top:0}
+#app .pgln .pln>b{font-size:14px;font-weight:600;color:var(--k)}
+#app .pgln .pp{display:flex;flex-wrap:wrap;gap:4px}
+#app .pgln .pp span{white-space:nowrap;font-size:12px;padding:2px 7px;border-radius:7px;background:color-mix(in srgb,var(--k) 13%,var(--surface));color:var(--ink)}
+#app .pgn{margin:8px 0 0;font-size:13px;color:var(--muted)}
+#app .rdt{font-size:13px;color:var(--muted);white-space:nowrap;margin-left:4px}
+#app .jzr{grid-template-columns:52px 1fr minmax(48px,auto)}
+#app .jzr em{text-align:right}
+:root[data-eff="dark"] #app .pgln .pln>b{color:color-mix(in srgb,var(--k) 50%,#fff)}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1953,14 +1983,31 @@ function revRows(ps,P,key='rev'){return foldList(key,ps,p=>!!S.revTicks[p],p=>{c
 function vProgress(){
   const P=plan(),mem=memorizedSet(),tp=todaysPages();
   const fresh=new Set([...[].concat(...P.recent.map(x=>x.l.pages)),...(tp.done?tp.pages:[])]);
-  const JZ=[];for(let j=0;j<30;j++){const a=JUZ[j],b=j<29?JUZ[j+1]-1:TOTAL;let m=0;for(let p=a;p<=b;p++)if(mem.has(p))m++;const n=b-a+1;if(m>0)JZ.push(`<div class="jzr ${m===n?'full':''}"><span>Juz ${j+1}</span><div class="bar"><i style="width:${(100*m/n).toFixed(1)}%"></i></div><em>${m===n?'✓':m+'/'+n}</em></div>`)}
+  const half=x=>{const w=Math.floor(x+1e-9),f=x-w;return f>=.75?String(w+1):f>=.25?(w?w:'')+'½':String(w)};
+  const amt=l=>l.lines?(l.lines[1]-l.lines[0]+1)/PL(l.pages[0]):l.pages.length;
+  const mo=TODAY().slice(0,7),month=S.lessons.filter(l=>!l.manual&&l.date&&l.date.slice(0,7)===mo).reduce((a,l)=>a+amt(l),0);
+  /* when each juz comes up in the current revision cycle */
+  const R=P.R,partOf=new Map();(R.parts||[]).forEach((c,i)=>c.forEach(q=>{if(!partOf.has(q))partOf.set(q,i)}));
+  const revTxt=(a,b)=>{let mn=1e9,any=false,allDone=true;for(let q=a;q<=b;q++){if(!partOf.has(q))continue;any=true;const i=partOf.get(q);if(i>=R.done){allDone=false;mn=Math.min(mn,i-R.done)}}if(!any)return null;if(allDone)return['Revised this cycle',''];if(mn===0)return[P.rDone?'Revised today':'Revise today',P.rDone?'':'due'];return[mn===1?'Revise tomorrow':'Revise in '+mn+' days','']};
+  let full=0;const JZ=[];for(let j=0;j<30;j++){const a=JUZ[j],b=j<29?JUZ[j+1]-1:TOTAL;let m=0;for(let q=a;q<=b;q++)if(mem.has(q))m++;const n=b-a+1;if(m===n)full++;if(m>0){const rv=m<n?['Memorizing · '+m+'/'+n,'']:(revTxt(a,b)||['✓','']);JZ.push(`<div class="jzr ${m===n?'full':''}"><span>Juz ${j+1}</span><div class="bar"><i style="width:${(100*m/n).toFixed(1)}%"></i></div><em class="${rv[1]}">${rv[0]}</em></div>`)}}
   if(!fwd())JZ.reverse();const jz=JZ.join('');
-  let h=`<h2 class="pt">Progress</h2><section class="card pc1"><div class="big"><b class="num">${mem.size}</b><span>of ${TOTAL} pages memorized</span></div><div class="bar"><i style="width:${(100*mem.size/TOTAL).toFixed(1)}%"></i></div><div class="meta"><span>${Math.round(100*mem.size/TOTAL)}%</span><span class="est">Est. finish ${projection()}</span></div></section>`;
-  h+=`<section class="card"><div class="card-h"><h2>By juz</h2><button class="lnk" data-act="gridTog">${ui.grid?'Hide pages':'See all pages'}</button></div>${jz?`<div class="jzl">${jz}</div>`:'<div class="empty">Nothing memorized yet.</div>'}</section>`;
-  if(ui.grid){let rows='';for(let j=0;j<30;j++){const a=JUZ[j],b=j<29?JUZ[j+1]-1:TOTAL;let c='';for(let p=a;p<=b;p++){const cls=fresh.has(p)?'new':mem.has(p)?'conn':'';c+=`<span class="cell ${cls} ${S.wk[p]?'weak w3':''}" title="p. ${p} · ${esc(surahOf(p))}"></span>`}rows+=`<div class="juz"><span class="jl num">Juz ${j+1}</span><div class="cells">${c}</div></div>`}
+  const pct=mem.size/TOTAL,r=32,C=2*Math.PI*r;
+  let h=`<section class="bnd pgb" style="--band:var(--green)"><span class="bn">★</span><div class="bt"><h1>Progress</h1><p>Your hifz so far</p></div></section>`;
+  h+=`<section class="card pg1"><div class="pgr"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="bg" cx="38" cy="38" r="${r}"/>${pct>0?`<circle class="fg" cx="38" cy="38" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-pct)).toFixed(1)}" transform="rotate(-90 38 38)"/>`:''}<text x="38" y="44" text-anchor="middle">${Math.round(100*pct)}%</text></svg><div><b class="num">${mem.size}</b> <span>of ${TOTAL} pages</span><br><span>${projection()==='Complete'?'<b>All pages memorized</b>':'Finish around <b>'+projection()+'</b>'}</span></div></div>
+  <div class="pgs"><div><b>${full}</b>juz complete</div><div><b>${TOTAL-mem.size}</b>pages to go</div><div class="mo"><b>${half(month)} page${month>0&&month<=1?'':'s'}</b>this month</div></div></section>`;
+  const nM=tp.pages&&tp.pages.length?1:0,nS=P.recent.length,nC=P.conn.length,nR=P.old.length;
+  if(nM+nS+nC+nR)h+=`<div class="ash"><h2>Where your pages are today</h2></div><section class="card pgw"><div class="stk">${[[nM,'memorize'],[nS,'recent'],[nC,'connection'],[nR,'revision']].filter(x=>x[0]).map(x=>`<i style="flex:${x[0]};background:var(--b-${x[1]})"></i>`).join('')}</div><div class="lg">${[[nM,'memorize','Memorize'],[nS,'recent','Strengthen'],[nC,'connection','Seal'],[nR,'revision','Revise']].filter(x=>x[0]).map(x=>`<span><i style="background:var(--b-${x[1]})"></i>${x[2]} ${x[0]}</span>`).join('')}</div></section>`;
+  h+=`<div class="ash"><h2>By juz</h2><div class="acts"><button data-act="gridTog">${ui.grid?'Hide pages':'All pages'}</button></div></div><section class="card">${jz?`<div class="jzl">${jz}</div>`:'<div class="empty">Nothing memorized yet.</div>'}</section>`;
+  if(ui.grid){let rows='';for(let j=0;j<30;j++){const a=JUZ[j],b=j<29?JUZ[j+1]-1:TOTAL;let c='';for(let q=a;q<=b;q++){const cls=fresh.has(q)?'new':mem.has(q)?'conn':'';c+=`<span class="cell ${cls} ${S.wk[q]?'weak w3':''}" title="p. ${q} · ${esc(surahOf(q))}"></span>`}rows+=`<div class="juz"><span class="jl num">Juz ${j+1}</span><div class="cells">${c}</div></div>`}
     h+=`<section class="card"><div class="card-h"><h2>Every page</h2></div><div style="overflow-x:auto">${rows}</div><div class="legend"><span><i style="background:var(--c-conn)"></i>Memorized</span><span><i style="background:var(--c-new)"></i>Learning</span><span><i style="background:var(--c-none)"></i>Not yet</span><span><i class="cell weak w3" style="display:inline-block"></i>Weak</span></div></section>`}
-  const recent=S.lessons.slice(-8).reverse();
-  h+=`<section class="card"><div class="card-h"><h2>Recent</h2></div>${recent.length?recent.map(l=>`<div class="li2"><div><b>${ql(Math.min(...l.pages),'Page '+connLabel(l))}</b><span>${esc(pageMeta(l.pages[0]))}</span></div><span>${fmt(fromKey(l.date),{month:'short',day:'numeric'})}</span></div>`).join(''):'<div class="empty">Pages you memorize appear here.</div>'}</section>`;
+  /* portions still on their way to Revise */
+  const tag=l=>`<span>${Math.min(...l.pages)}${l.lines?' · L'+l.lines[0]+'–'+l.lines[1]:''}</span>`;
+  const lanes=[['memorize','Memorize',tp.pages&&tp.pages.length&&!tp.done?[tp]:[]],['recent','Strengthen',P.recent.map(x=>x.l)],['connection','Seal',P.conn]].filter(x=>x[2].length);
+  if(lanes.length)h+=`<div class="ash"><h2>On their way · <b>${lanes.reduce((a,x)=>a+x[2].length,0)}</b></h2></div><section class="card pgln">${lanes.map(x=>`<div class="pln" style="--k:var(--b-${x[0]})"><b>${x[1]}</b><div class="pp">${x[2].slice(0,6).map(tag).join('')}${x[2].length>6?`<span>+${x[2].length-6}</span>`:''}</div></div>`).join('')}${P.graduating?`<p class="pgn">${P.graduating} move${P.graduating===1?'s':''} to Revise tomorrow</p>`:''}</section>`;
+  const recent=S.lessons.filter(l=>!l.manual).slice(-6).reverse();
+  h+=`<div class="ash"><h2>Recently memorized</h2></div>${recent.length?`<div class="prl">${recent.map(l=>{const q=Math.min(...l.pages);return pRow({gl:l.lines||[1,PL(q)],pl:PL(q),t:PT(l.pages,l.lines),sub:SN(surahOf(q))+' · Juz '+juzOf(q),end:mvIcon(q,l.lines)+`<span class="rdt">${fmt(fromKey(l.date),{month:'short',day:'numeric'})}</span>`})}).join('')}</div>`:'<section class="card"><div class="empty">Pages you memorize appear here.</div></section>'}`;
+  const nw=Object.keys(S.wk||{}).length;
+  if(nw)h+=`<button class="wkq ${nw?'due':''}" data-act="tab" data-v="weak"><span class="av">${FLAGSVG}</span><span class="tx"><b>Weak pages</b><em>${nw} active</em></span><span class="chev" aria-hidden="true">›</span></button>`;
   return h;
 }
 function priorFields(st){
