@@ -168,7 +168,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=125;
+const APPV=126;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -394,7 +394,7 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
   const dayN=i=>i===0?'The next day':i===1?'The day after':'Day '+(i+2);
   const count='Count only recitations completed without mistakes.';
   if(k==='all')return{t:'How it works',all:1};
-  if(k==='new')return{t:'Memorize',sk:'memorize',step:'Step 1',why:'Learn a new portion.',cy:{b:'1 day',d:reps?[['Day 1',reps+'×']]:[['Day 1','✓']]},
+  if(k==='new')return{t:'Memorize',sk:'memorize',step:'Step 1',why:'Learn a new portion.',cy:{b:'1-day cycle',d:reps?[['Day 1',reps+'×']]:[['Day 1','✓']]},
     steps:['Memorize your new portion for the day (e.g. one page).'].concat(reps?['Once memorized, recite the portion from memory '+tm(reps)+'.']:[])};
   if(k==='recent')return{t:'Strengthen',sk:'recent',step:'Step 2',why:'Reinforce recently memorized portions.',cy:{b:lad.length+'-day cycle',d:lad.map((c,i)=>['Day '+(i+1),c+'×'])},
     steps:lad.map((c,i)=>'<b>Day '+(i+1)+':</b> Recite the portion from memory '+tm(c)+'.')};
@@ -410,7 +410,7 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
 function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakLadder(),tot=1+L+tg,D=helpData(),ex=604;
   const dr=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b,tx=n=>n===1?'once':n+' times';
   const s2=2+L,s3=1+L+tg,day=(d,t)=>`<li><b>Day ${d}</b><span>${t}</span></li>`;
-  let seal='';if(tg<=4){for(let d=s2;d<=s3;d++)seal+=day(d,`Recite page ${ex} from memory once.`)}else{for(let d=s2;d<s2+3;d++)seal+=day(d,`Recite page ${ex} from memory once.`);seal+=`<li><b>Days ${s2+3}–${s3}</b><span>Recite page ${ex} from memory once each day.</span></li>`}
+  const seal=`<li><b>${dr(s2,s3)}</b><span>Recite page ${ex} from memory once ${s2===s3?'':'each day'}.</span></li>`.replace(' .','.');
   const blk=(k,t,d,body)=>`<div class="hx" style="--c:var(--s-${k})"><div class="hx-h"><b>${t}</b><span>${d}</span></div><ul>${body}</ul></div>`;
   const rev=D.full==='daily'?'every day':D.full;
   return `${hiwRibbon()}<p class="hs-note hs-lead">Every page you memorize goes through a ${tot}-day system before it counts as memorized.</p>

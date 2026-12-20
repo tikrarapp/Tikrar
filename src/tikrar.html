@@ -1355,6 +1355,13 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app:has(.tdock){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box}
 #app:has(.tdock)>main.stack{flex:1}
 #app .tile .tgo2{width:100%;box-sizing:border-box;text-align:center}
+
+/* v126: Next in the page flow, not floating */
+#app .nxbar:not(:empty){position:static!important;transform:none!important;width:auto!important;margin-top:auto!important;padding:16px 0 4px!important;background:none!important}
+#app:has(.nxbar:not(:empty)){display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+#app:has(.nxbar:not(:empty))>main.stack{flex:1}
+#app .nxbar .nxt,#app .nxbar .nxq{font-size:16px!important;min-height:48px;box-shadow:none!important}
+#app .tdock .tgo{font-size:16px;min-height:48px}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1756,7 +1763,7 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
   const dayN=i=>i===0?'The next day':i===1?'The day after':'Day '+(i+2);
   const count='Count only recitations completed without mistakes.';
   if(k==='all')return{t:'How it works',all:1};
-  if(k==='new')return{t:'Memorize',sk:'memorize',step:'Step 1',why:'Learn a new portion.',cy:{b:'1 day',d:reps?[['Day 1',reps+'×']]:[['Day 1','✓']]},
+  if(k==='new')return{t:'Memorize',sk:'memorize',step:'Step 1',why:'Learn a new portion.',cy:{b:'1-day cycle',d:reps?[['Day 1',reps+'×']]:[['Day 1','✓']]},
     steps:['Memorize your new portion for the day (e.g. one page).'].concat(reps?['Once memorized, recite the portion from memory '+tm(reps)+'.']:[])};
   if(k==='recent')return{t:'Strengthen',sk:'recent',step:'Step 2',why:'Reinforce recently memorized portions.',cy:{b:lad.length+'-day cycle',d:lad.map((c,i)=>['Day '+(i+1),c+'×'])},
     steps:lad.map((c,i)=>'<b>Day '+(i+1)+':</b> Recite the portion from memory '+tm(c)+'.')};
@@ -1772,7 +1779,7 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
 function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakLadder(),tot=1+L+tg,D=helpData(),ex=604;
   const dr=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b,tx=n=>n===1?'once':n+' times';
   const s2=2+L,s3=1+L+tg,day=(d,t)=>`<li><b>Day ${d}</b><span>${t}</span></li>`;
-  let seal='';if(tg<=4){for(let d=s2;d<=s3;d++)seal+=day(d,`Recite page ${ex} from memory once.`)}else{for(let d=s2;d<s2+3;d++)seal+=day(d,`Recite page ${ex} from memory once.`);seal+=`<li><b>Days ${s2+3}–${s3}</b><span>Recite page ${ex} from memory once each day.</span></li>`}
+  const seal=`<li><b>${dr(s2,s3)}</b><span>Recite page ${ex} from memory once ${s2===s3?'':'each day'}.</span></li>`.replace(' .','.');
   const blk=(k,t,d,body)=>`<div class="hx" style="--c:var(--s-${k})"><div class="hx-h"><b>${t}</b><span>${d}</span></div><ul>${body}</ul></div>`;
   const rev=D.full==='daily'?'every day':D.full;
   return `${hiwRibbon()}<p class="hs-note hs-lead">Every page you memorize goes through a ${tot}-day system before it counts as memorized.</p>

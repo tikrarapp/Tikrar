@@ -1367,6 +1367,13 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app:has(.tdock){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box}
 #app:has(.tdock)>main.stack{flex:1}
 #app .tile .tgo2{width:100%;box-sizing:border-box;text-align:center}
+
+/* v126: Next in the page flow, not floating */
+#app .nxbar:not(:empty){position:static!important;transform:none!important;width:auto!important;margin-top:auto!important;padding:16px 0 4px!important;background:none!important}
+#app:has(.nxbar:not(:empty)){display:flex;flex-direction:column;min-height:100dvh;box-sizing:border-box;padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}
+#app:has(.nxbar:not(:empty))>main.stack{flex:1}
+#app .nxbar .nxt,#app .nxbar .nxq{font-size:16px!important;min-height:48px;box-shadow:none!important}
+#app .tdock .tgo{font-size:16px;min-height:48px}
 </style>
 
 <div class="wrap" id="app"></div>
