@@ -1439,6 +1439,22 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app .rcalc .calc-x{font-size:13px;color:var(--muted);padding-top:18px}
 #app .flwc{padding:12px 10px}
 .flw.fsm .flb .fld{font-size:12px}.flw.fsm .flb .flt{font-size:13px;padding:3px 8px 4px}
+
+/* v129 Settings + Repetitions */
+#app .sgt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 4px -6px}
+#app .sgl{font-size:13.5px;color:var(--muted);margin:0 0 8px}
+#app .sgc .seg button{font-size:13px}
+#app .rpl{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#app .rpi{border-top:1px solid var(--line)}#app .rpi:first-child{border-top:0}
+#app .rph{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;font-family:var(--f-body)}
+#app .rph .dot{width:28px;height:28px;border-radius:50%;background:var(--k);color:#F6F3EC;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+#app .rph .dot svg{width:13px;height:13px}
+#app .rpt{flex:1;min-width:0;display:flex;flex-direction:column}
+#app .rpt b{font-size:16px;font-weight:600;color:var(--ink)}
+#app .rpt span{font-size:13px;color:var(--muted)}
+#app .rph .chev{color:var(--muted);transition:transform .15s}#app .rph .chev.dw{transform:rotate(90deg)}
+#app .rpi.open .rph{background:color-mix(in srgb,var(--k) 7%,var(--surface))}
+#app .rpb{padding:4px 14px 12px 54px;background:color-mix(in srgb,var(--k) 7%,var(--surface))}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -2120,27 +2136,38 @@ function vSettings(){
    ${ui.pendingImport?`<div class="confirm" style="margin-top:10px">Replace everything here with the backup from ${esc(ui.pendingImport.when)} (${ui.pendingImport.pages} pages memorized)?<div class="row"><button class="btn warn" data-act="importYes">Replace with backup</button><button class="btn" data-act="importNo">Cancel</button></div></div>`:''}
    ${ui.msg?`<p class="small" style="margin:10px 0 0">${esc(ui.msg)}</p>`:''}`)
    +card('Reset',`${ui.confirmReset?`<div class="confirm">Choose what to reset. Neither can be undone.<div class="row"><button class="btn" data-act="defaults">Settings only</button><button class="btn warn" data-act="resetYes">Erase everything</button><button class="btn" data-act="resetNo">Cancel</button></div><p class="small" style="margin:8px 0 0">Settings only restores the default counts and checklist and keeps your pages. Erase everything removes all progress.</p></div>`:`<div class="row" style="margin-top:0"><button class="btn warn" data-act="reset">Reset…</button></div>`}`);
-  // main page: plan, the chart, every step's controls, then app settings
+  // main page: plan, then one Repetitions row (its own page), then app settings
   const item=(k,t,sub,act)=>`<button class="mrow" data-act="${act||'sset'}" data-v="${k}"><span><b>${t}</b><span>${sub}</span></span><span class="chev">›</span></button>`;
   const sw=(t,sub,on,a)=>`<button class="mrow" data-act="${a}" aria-pressed="${on}"><span><b>${t}</b><span>${sub}</span></span><span class="sw ${on?'on':''}" aria-hidden="true"></span></button>`;
   const ctl=(id,attr,val,min,max,suf)=>`<span class="nctl"><button class="nb" data-act="nudge" data-for="${id}" data-d="-1" aria-label="One less">−</button><label><input type="number" id="${id}" ${attr} min="${min}" max="${max}" value="${val}" inputmode="numeric">${suf||''}</label><button class="nb" data-act="nudge" data-for="${id}" data-d="1" aria-label="One more">+</button></span>`;
-  const blk=(k,t,meta,body)=>`<section class="stb" style="--k:var(--b-${k})"><div class="stb-h"><b>${t}</b><span>${meta}</span></div>${body}</section>`;
-  const P=plan(),pz=!!(S.pause&&S.pause.on),cur=normAmt(st.ppd),ik=intKey();
-  const AM=['3L','quarter','half','1','2'];if(!AM.includes(cur))AM.splice(AM.findIndex(a=>AMTS.indexOf(a)>AMTS.indexOf(cur))<0?AM.length:AM.findIndex(a=>AMTS.indexOf(a)>AMTS.indexOf(cur)),0,cur);
-  const aS=k=>({'3L':'3 lines',quarter:'¼',half:'½ page','1':'1 page','2':'2 pages'})[k]||amtLabel(k);
-  const startName=fwd()?'Al-Fatiha':'An-Nas';
+  const P=plan(),pz=!!(S.pause&&S.pause.on),cur=normAmt(st.ppd),ik=intKey(),F=fwd();
   const lad=pageLadder(),wl=weakLadder(),N=P.old.length,pp=revPpd();
-  const dayRows=(arr,attr,rm,add,max)=>arr.map((c,i)=>`<div class="str"><span>Day ${i+1}</span><span class="strc">${ctl(attr+'-'+i,`data-${attr}="${i}"`,c,1,500,'×')}<button class="rmb" data-act="${rm}" data-i="${i}" ${arr.length<=1?'disabled':''} aria-label="Remove day ${i+1}">×</button></span></div>`).join('')+`<button class="addd" data-act="${add}" ${arr.length>=max?'disabled':''}>+ Add a day</button>`;
-  return `<section class="bnd sgb" style="--band:var(--b-settings,#4a4f4c)"><span class="bn">⚙</span><div class="bt"><h1>Settings</h1><p>Your plan and each step</p></div></section>`
-   +`<section class="card splan"><p class="sent">Each day I memorize <b>${amtLabel(cur)}</b>, starting from <button class="lnk" data-act="sset" data-v="start">${startName}</button>.</p><div class="seg">${AM.map(k=>`<button class="${k===cur?'on':''}" data-act="ppdSet" data-v="${k}" aria-pressed="${k===cur}">${aS(k)}</button>`).join('')}</div><div class="fin"><span>Estimated finish</span><b>${projection()}</b></div></section>`
-   +`<div class="ash"><h2>How each page moves</h2></div><section class="card flwc">${flowChart()}</section>`
-   +`<div class="ash"><h2>Repetitions</h2></div><div class="seg seg2">${['light','standard','strong','custom'].map(k=>`<button class="${ik===k?'on':''}" data-act="intSet" data-v="${k}" aria-pressed="${ik===k}">${INT_N[k]}</button>`).join('')}</div>`
-   +blk('memorize','Memorize','Day 1',st.steps.filter(z=>z.on!==false).map(z=>`<div class="str"><span>${esc(z.label||STEP_NAMES[z.id]||'Step')}</span>${ctl('cnt-'+z.id,`data-stepcount="${z.id}"`,z.count,1,500,'×')}</div>`).join('')+`<button class="lnk stl" data-act="sset" data-v="steps">Edit memorize steps ›</button>`)
-   +blk('recent','Strengthen',lad.length+' day'+(lad.length===1?'':'s'),dayRows(lad,'lad','ladRm','ladAdd',7))
-   +blk('connection','Seal','Once a day',`<div class="str"><span>Days</span>${ctl('set-connTarget','data-set="connTarget"',st.connTarget,1,60)}</div>`)
-   +blk('revision','Revise',N+' page'+(N===1?'':'s')+' memorized',`<div class="calc rcalc" data-n="${N}"><label><span>Pages to revise each day</span><input type="number" id="calc-ppd" data-calc="ppd" min="1" max="604" value="${pp}" inputmode="numeric"></label><span class="calc-x" aria-hidden="true">or</span><label><span>Days to revise everything</span><input type="number" id="calc-days" data-calc="days" min="1" max="604" value="${revCyc(N)}" inputmode="numeric"></label></div><p class="stn">Type either one and the other updates.</p><button class="lnk stl" data-act="sset" data-v="full">Choose which juz to revise ›</button>`)
-   +blk('weak','⚑ Weak pages','Extra practice',dayRows(wl,'wlad','wladRm','wladAdd',7))
-   +`<div class="mgrp"><div class="mlist">`+sw('Pause Memorize',pz?'Paused · the other steps continue':'Keep the other steps going',pz,'pauseTog')
+  const band=(t,sub,ic)=>`<section class="bnd sgb" style="--band:#4a4f4c"><span class="bn">${ic}</span><div class="bt"><h1>${t}</h1><p>${sub}</p></div></section>`;
+  if(sec==='rep'){const O=ui.repOpen||'';
+    const dayRows=(arr,attr,rm,add,max,o0)=>arr.map((c,i)=>`<div class="str"><span>Day ${i+(o0||1)}</span><span class="strc">${ctl(attr+'-'+i,`data-${attr}="${i}"`,c,1,500,'×')}<button class="rmb" data-act="${rm}" data-i="${i}" ${arr.length<=1?'disabled':''} aria-label="Remove day ${i+1}">×</button></span></div>`).join('')+`<button class="addd" data-act="${add}" ${arr.length>=max?'disabled':''}>+ Add a day</button>`;
+    const row=(k,key,n,t,sum,body)=>{const o=O===k;return `<div class="rpi ${o?'open':''}" style="--k:var(--b-${key})"><button class="rph" data-act="repOpen" data-v="${k}" aria-expanded="${o}"><span class="dot">${n}</span><span class="rpt"><b>${t}</b><span>${sum}</span></span><span class="chev ${o?'dw':''}">›</span></button>${o?`<div class="rpb">${body}</div>`:''}</div>`};
+    const memRows=st.steps.filter(z=>z.on!==false).map(z=>`<div class="str"><span>${esc(z.label||STEP_NAMES[z.id]||'Step')}</span>${ctl('cnt-'+z.id,`data-stepcount="${z.id}"`,z.count,1,500,'×')}</div>`).join('')+`<button class="lnk stl" data-act="sset" data-v="steps">Edit memorize steps ›</button>`;
+    return `<div class="sbar2"><button class="back" data-act="sset" data-v="">‹ Settings</button></div>`+band('Repetitions','Pick a level, or fine-tune a step','↻')
+     +`<div class="ash"><h2>How each page moves</h2></div><section class="card flwc">${flowChart()}</section>`
+     +`<div class="ash"><h2>Level</h2></div><div class="seg seg2">${['light','standard','strong','custom'].map(k=>`<button class="${ik===k?'on':''}" data-act="intSet" data-v="${k}" aria-pressed="${ik===k}">${INT_N[k]}</button>`).join('')}</div>`
+     +`<div class="ash"><h2>Each step</h2></div><section class="rpl">`
+     +row('m','memorize','1','Memorize',dayOneReps()+'× on day 1',memRows)
+     +row('s','recent','2','Strengthen',lad.map(c=>c+'×').join(' then ')+' · '+lad.length+' day'+(lad.length===1?'':'s'),dayRows(lad,'lad','ladRm','ladAdd',7,2))
+     +row('c','connection','3','Seal','Once a day · '+sealDays()+' days',`<div class="str"><span>Days</span>${ctl('set-connTarget','data-set="connTarget"',st.connTarget,1,60)}</div>`)
+     +row('r','revision','4','Revise',pp+' pages a day · all '+N+' every '+revCyc(N)+' days',`<div class="calc rcalc" data-n="${N}"><label><span>Pages to revise each day</span><input type="number" id="calc-ppd" data-calc="ppd" min="1" max="604" value="${pp}" inputmode="numeric"></label><span class="calc-x" aria-hidden="true">or</span><label><span>Days to revise everything</span><input type="number" id="calc-days" data-calc="days" min="1" max="604" value="${revCyc(N)}" inputmode="numeric"></label></div><p class="stn">Type either one and the other updates.</p><button class="lnk stl" data-act="sset" data-v="full">Choose which juz to revise ›</button>`)
+     +row('w','weak','⚑','Weak pages',wl.map(c=>c+'×').join(' then '),dayRows(wl,'wlad','wladRm','wladAdd',7))
+     +`</section>`}
+  const AM=['3L','quarter','half','1','2'];if(!AM.includes(cur)){const at=AM.findIndex(a=>AMTS.indexOf(a)>AMTS.indexOf(cur));AM.splice(at<0?AM.length:at,0,cur)}
+  const aS=k=>({'3L':'3 lines',quarter:'¼',half:'½ page','1':'1 page','2':'2 pages'})[k]||amtLabel(k);
+  const known=st.priorTo>0?(F?'Al-Fatiha':'An-Nas')+' → '+surahName(st.priorTo):(st.prior?'Some pages':'Nothing yet');
+  const kn=priorSet().size;
+  return band('Settings','Your plan and the app','⚙')
+   +`<div class="sgt">Your plan</div>`
+   +`<section class="card sgc"><div class="sgl">Memorization order</div><div class="seg">${[['nas','An-Nas → Al-Baqarah'],['baqarah','Al-Baqarah → An-Nas']].map(q=>`<button class="${(F?'baqarah':'nas')===q[0]?'on':''}" data-act="selSet" data-for="set-seqDir" data-v="${q[0]}" aria-pressed="${(F?'baqarah':'nas')===q[0]}">${q[1]}</button>`).join('')}</div><select id="set-seqDir" data-set="seqDir" hidden><option value="nas" ${F?'':'selected'}>nas</option><option value="baqarah" ${F?'selected':''}>baqarah</option></select></section>`
+   +`<section class="card sgc"><div class="sgl">Daily memorization amount</div><div class="seg">${AM.map(k=>`<button class="${k===cur?'on':''}" data-act="ppdSet" data-v="${k}" aria-pressed="${k===cur}">${aS(k)}</button>`).join('')}</div><div class="fin"><span>Estimated finish</span><b>${projection()}</b></div></section>`
+   +`<div class="mgrp"><div class="mlist">`+item('start','Already memorized',esc(known)+(kn?' · '+kn+' page'+(kn===1?'':'s'):''))
+     +item('rep','Repetitions',INT_N[ik]+' · '+[dayOneReps()].concat(lad).map(c=>c+'×').join(' · ')+' · Seal '+sealDays()+' days')+`</div></div>`
+   +`<div class="sgt">App</div><div class="mgrp"><div class="mlist">`+sw('Pause Memorize',pz?'Paused · the other steps continue':'Keep the other steps going',pz,'pauseTog')
      +sw('Catch up first','Memorize waits until Strengthen is caught up',!!st.lockLate,'lockTog')
      +item('plan','Day starts at',dayStartH()===0?'Midnight':dayStartH()+':00 am')
      +item('look','Appearance',{light:'Light',dark:'Dark'}[st.theme]||'Match my phone')
@@ -2415,6 +2442,8 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'strOpen':if(d.cur==='1'&&d.pj){ui.pj=d.pj;render();return}ui.strOpen=d.k;render();return;
     case 'gridTog':ui.grid=!ui.grid;render();return;
     case 'wkOpen':if(d.cur==='1'&&d.pj){ui.pj=d.pj;render();return}ui.wkOpen=+d.p;render();return;
+    case 'repOpen':ui.repOpen=ui.repOpen===d.v?'':d.v;render();return;
+    case 'selSet':{const el=document.getElementById(d.for);if(el){el.value=d.v;el.dispatchEvent(new Event('change',{bubbles:true}))}return;}
     case 'ppdSet':S.settings.ppd=normAmt(d.v);refreshDone();save();render();return;
     case 'nudge':{const el=document.getElementById(d.for);if(el){const v=(parseInt(el.value,10)||0)+(+d.d);el.value=Math.max(+el.min||1,Math.min(+el.max||999,v));el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}return;}
     case 'sumTog':ui.sumOpen=!ui.sumOpen;render();return;
