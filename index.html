@@ -1404,6 +1404,53 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app .jzr{grid-template-columns:52px 1fr minmax(48px,auto)}
 #app .jzr em{text-align:right}
 :root[data-eff="dark"] #app .pgln .pln>b{color:color-mix(in srgb,var(--k) 50%,#fff)}
+
+/* v128 Settings + flow chart */
+.flwc{padding:14px}
+.flw{position:relative;width:100%;font-family:var(--f-body)}
+.flw svg{position:absolute;left:0;top:0;overflow:visible;font-family:var(--f-body)}
+.flb{position:absolute;white-space:nowrap;line-height:1.3}
+.flb .flt{display:inline-block;background:color-mix(in srgb,var(--c) 15%,var(--surface));color:color-mix(in srgb,var(--c) 85%,#000);border-radius:10px;padding:4px 9px 5px;font-size:14px;font-weight:700;line-height:1.15}
+.flb .flt small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.flb .fld{font-size:12.5px;color:var(--muted);margin-top:3px}.flb .fld b{font-weight:600;color:var(--ink)}
+.flb.r{text-align:right}
+:root[data-eff="dark"] .flb .flt{background:color-mix(in srgb,var(--c) 24%,var(--surface));color:color-mix(in srgb,var(--c) 45%,#fff)}
+:root[data-eff="dark"] .flb .flt small{color:color-mix(in srgb,var(--c) 60%,#fff)}
+#help .flwc{margin:6px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+#app .sgb{grid-template-columns:32px 1fr}
+#app .splan .sent{font-size:17px;line-height:1.5;margin:0 0 10px}
+#app .splan .sent b{border-bottom:2px solid var(--gold);font-weight:600}
+#app .splan .sent .lnk{font:inherit;font-weight:600;color:var(--ink);border-bottom:2px solid var(--gold);padding:0;min-height:0}
+#app .seg{display:flex;background:var(--track);border-radius:10px;padding:3px;gap:2px}
+#app .seg button{all:unset;flex:1;text-align:center;font-size:13.5px;padding:7px 0;border-radius:8px;color:var(--muted);cursor:pointer;font-family:var(--f-body)}
+#app .seg button.on{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+#app .fin{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 12%,var(--surface));font-size:14px}
+#app .fin b{font-size:16px;font-weight:600}
+#app .stb{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--k);border-radius:14px;padding:10px 12px}
+#app .stb-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+#app .stb-h b{font-size:17px;font-weight:600;color:var(--k);font-family:var(--f-display)}
+#app .stb-h span{font-size:13px;color:var(--muted)}
+:root[data-eff="dark"] #app .stb-h b{color:color-mix(in srgb,var(--k) 50%,#fff)}
+#app .str{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+#app .strc{display:flex;align-items:center;gap:8px}
+#app .nctl{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+#app .nctl .nb{all:unset;cursor:pointer;width:36px;height:34px;display:grid;place-items:center;color:var(--muted);font-size:18px}
+#app .nctl label{display:flex;align-items:center;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 6px;font-size:14px;color:var(--muted)}
+#app .nctl input{width:38px;border:0;background:none;text-align:center;font:600 16px var(--f-body);color:var(--ink);padding:6px 0;-moz-appearance:textfield}
+#app .nctl input::-webkit-inner-spin-button,#app .nctl input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#app .rmb{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:14px}
+#app .rmb:disabled{opacity:.35;cursor:default}
+#app .addd{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;border:1px dashed color-mix(in srgb,var(--k) 50%,var(--line));color:var(--k);border-radius:10px;padding:7px;font-size:14px;font-weight:600;margin-top:6px;font-family:var(--f-body)}
+#app .addd:disabled{opacity:.4}
+:root[data-eff="dark"] #app .addd{color:color-mix(in srgb,var(--k) 50%,#fff)}
+#app .stl{display:block;margin-top:6px;font-size:14px}
+#app .stn{font-size:13px;color:var(--muted);margin:6px 0 0}
+#app .rcalc{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--k) 7%,var(--surface));border-radius:12px;padding:10px;margin-top:4px}
+#app .rcalc label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+#app .rcalc input{width:100%;box-sizing:border-box;height:38px;border:1px solid var(--line);border-radius:9px;text-align:center;font:600 17px var(--f-body);background:var(--surface);color:var(--ink)}
+#app .rcalc .calc-x{font-size:13px;color:var(--muted);padding-top:18px}
+#app .flwc{padding:12px 10px}
+.flw.fsm .flb .fld{font-size:12px}.flw.fsm .flb .flt{font-size:13px;padding:3px 8px 4px}
 </style>
 
 <div class="wrap" id="app"></div>
