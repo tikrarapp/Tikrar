@@ -168,7 +168,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=131;
+const APPV=132;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -646,6 +646,8 @@ function priorFields(st){
   return `<div class="field full"><div class="fl"><b>Surahs memorized</b><span>Counting from ${F?'Al-Fatiha':'An-Nas'}</span></div><select id="set-priorTo" data-set="priorTo" style="width:100%">${opts}</select></div>
    ${part}
    ${(()=>{const toks=(st.prior||'').split(/[,\s]+/).filter(t=>/^\d+([-–]\d+)?$/.test(t));return toks.length?`<div class="field full"><div class="fl"><b>Also added</b><span>Pages added on their own, e.g. with + Add in Revise. They count as memorized.</span></div><div class="xtra">${toks.map(t=>`<span class="xchip">p. ${t.replace('-','–')}<button data-act="priorRm" data-v="${t}" aria-label="Remove page ${t}">×</button></span>`).join('')}</div></div>`:''})()}
+   ${(()=>{if(!np||!blk.length)return '';const pf=new Set(blk.slice(0,st.priorPart||0)),ix=blk.indexOf(np),sk=(ix<0?blk:blk.slice(0,ix)).filter(q=>!pf.has(q));const L=S.lessons.filter(l=>l.pages.some(q=>sk.includes(q)));if(!L.length)return '';
+     return `<div class="field full"><div class="fl"><b>Already in the app</b><span>These pages are skipped because they're already being tracked.</span></div><div class="xtra">${L.map(l=>`<span class="xchip">p. ${esc(range(l.pages))}${l.lines?' · L'+l.lines[0]+'–'+l.lines[1]:''} · ${l.manual?'added with + Add':'memorized '+(l.date?fmt(fromKey(l.date),{month:'short',day:'numeric'}):'')}${l.manual?`<button data-act="lessonRm" data-n="${l.n}" aria-label="Remove">×</button>`:''}</span>`).join('')}</div></div>`})()}
    ${np?`<p class="small muted" style="margin:2px 0 4px">Next new page: p. ${np} · ${esc(surahProgress(np,nk))}</p>`:''}`;
 }
 function vSettings(){
@@ -976,6 +978,7 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'strOpen':if(d.cur==='1'&&d.pj){ui.pj=d.pj;render();return}ui.strOpen=d.k;render();return;
     case 'gridTog':ui.grid=!ui.grid;render();return;
     case 'wkOpen':if(d.cur==='1'&&d.pj){ui.pj=d.pj;render();return}ui.wkOpen=+d.p;render();return;
+    case 'lessonRm':{const n=+d.n;S.lessons=S.lessons.filter(l=>+l.n!==n||!l.manual);delete S.cc[n];ITEMS=null;reviseReset();refreshDone();save();render();return;}
     case 'priorRm':{const st=S.settings;st.prior=(st.prior||'').split(/[,\s]+/).filter(t=>t&&t!==d.v).join(', ');ITEMS=null;refreshDone();save();render();return;}
     case 'repOpen':ui.repOpen=ui.repOpen===d.v?'':d.v;render();return;
     case 'selSet':{const el=document.getElementById(d.for);if(el){el.value=d.v;el.dispatchEvent(new Event('change',{bubbles:true}))}return;}
