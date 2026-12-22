@@ -167,7 +167,7 @@ function ccBefore(key,lg){return (S.cc[key]||0)-(lg&&lg.conn&&lg.conn[key]?1:0)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=136;
+const APPV=137;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -200,14 +200,14 @@ function mvCnt(){const el=document.getElementById('mv-cnt');if(!el||!ui.mv)retur
   const f=Math.min(1,c.n/Math.max(1,c.t));
   el.className='mv-cnt2';if(c.tick){el.innerHTML=`<button class="mvu" data-act="mvMinus" ${c.done||ui.mv.prev?'':'disabled'} aria-label="Undo">↶</button><button class="mvt ${c.done?'dn':''}" data-act="mvPlus" ${c.done?'disabled':''}><span class="num">✓ Recited · ${c.n} of ${c.t}</span><i style="width:${Math.round(f*100)}%"></i></button>`;ckFix(el);return}
   el.innerHTML=`<button class="mvu" data-act="mvMinus" ${c.n>0?'':'disabled'} aria-label="Undo">↶</button><button class="mvt ${c.done?'dn':''}" data-act="mvPlus" ${c.done?'disabled':''} aria-label="Add one, ${c.n} of ${c.t}"><span class="num"><b>${c.done?'✓ ':''}${c.n}</b> / ${c.t}</span><i style="width:${Math.round(f*100)}%"></i></button>`}
-function mvOpen(p,ln,ctx){ui.mv={p,orig:p,ln:ln||null,focus:!!ln,test:false,shown:0,ctx:ctx||null};document.documentElement.style.overflow='hidden';mvRender()}
-function mvClose(){ui.mv=null;document.documentElement.style.overflow='';const el=document.getElementById('mv');if(el){el.hidden=true;el.innerHTML=''}}
+function mvOpen(p,ln,ctx){const was=ui.mv;ui.mv={p,orig:p,ln:ln||null,focus:!!ln,test:false,shown:0,ctx:ctx||null};document.documentElement.style.overflow='hidden';mvRender();if(!was)fxMv('open');else if(was.p!==p)fxMv('page',p>was.p?-1:1)}
+function mvClose(){if(ui.mv)fxMv('close');ui.mv=null;document.documentElement.style.overflow='';const el=document.getElementById('mv');if(el){el.hidden=true;el.innerHTML=''}}
 function mvRange(m){return m.p===m.orig&&m.ln&&m.focus?m.ln:null}
 function mvEl(){let el=document.getElementById('mv');if(!el){el=document.createElement('div');el.id='mv';document.body.appendChild(el);
   let sx=0,sy=0;el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
   el.addEventListener('touchend',e=>{if(!ui.mv||mvZ()>1)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<50){mvGo(dx>0?1:-1)}},{passive:true});
   window.addEventListener('resize',()=>{if(ui.mv)mvFit()})}return el}
-function mvGo(dir){const m=ui.mv;if(!m)return;const np=m.p+dir;if(np<1||np>TOTAL)return;m.p=np;m.test=false;m.shown=0;mvRender()}
+function mvGo(dir){const m=ui.mv;if(!m)return;const np=m.p+dir;if(np<1||np>TOTAL)return;m.p=np;m.test=false;m.shown=0;mvRender();fxMv('page',dir>0?-1:1)}
 async function mvRender(){const m=ui.mv;if(!m)return;const el=mvEl();el.hidden=false;const p=m.p,rg=mvRange(m);
   el.innerHTML=`<div class="mv-top"><button class="mv-x" data-act="mvClose" aria-label="Close">✕</button><div class="tt"><b>Page ${p}</b><span>${esc(pageMeta(p))}</span></div><button class="mv-z" data-act="mvZoom" aria-label="Text size">${mvZ()===1?'A+':Math.round(mvZ()*100)+'%'}</button></div>
    <div class="mv-body" data-act="mvTap"><div class="mv-page" id="mv-page"><div class="mv-msg">Loading page ${p}…</div></div></div>
@@ -868,7 +868,58 @@ function PT(pages,ln){return (pages.length>1?'Pages ':'Page ')+range(pages)+(ln?
 function SN(n){return esc(n)}
 function dayTxt(d,tg){return d>=tg?'Last day':'Day '+d+' of '+tg}
 function jSegs(){return{L:pageLadder().length,tg:sealDays()}}
-function render(){if(ui.sim)return;try{document.documentElement.dataset.eff=appDark()?'dark':'light'}catch(e){}
+/* ---------- Motion ----------
+   render() swaps the whole screen at once. fxBefore notes where things were, fxAfter moves them from there.
+   Nothing here changes data, and any failure or "reduce motion" simply leaves the finished screen as is. */
+const FX_E='cubic-bezier(.22,.8,.24,1)',FX_ORD=['today','memorize','recent','connection','revision','weak','progress','settings'];
+let fxFirst=true;
+function fxOff(){try{return ui.sim||!Element.prototype.animate||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}}
+function fxGo(el,fr,ms,o){return el&&el.animate(fr,{duration:ms,easing:FX_E,...o})}
+function fxKeys(){const m=new Map(),ap=document.getElementById('app'),main=ap&&ap.querySelector('main');if(!main)return m;const c={};
+  const add=(k,e)=>{c[k]=(c[k]||0)+1;m.set(k+'#'+c[k],e)};
+  main.querySelectorAll('.tile').forEach(e=>{const h=e.querySelector('.th');add('tile:'+(h&&h.dataset.v),e)});
+  main.querySelectorAll('.pr2').forEach(e=>{const b=e.querySelector('.pr2-t b');add('row:'+(b?b.textContent:''),e)});
+  main.querySelectorAll('.rpi,.fold').forEach(e=>add(e.classList[0],e));
+  [...main.children].forEach(e=>{if(!e.matches('.prl,.tiles,.rpl,.tile,.pr2,.fold'))add('box:'+e.tagName+(e.classList[0]||''),e)});
+  const n=ap.querySelector('.nxbar');if(n&&n.childElementCount)add('next',n);return m}
+const FX_IN='.rpb,.tbd,.amtc2,.confirm,.gridp';
+function fxBefore(){if(fxOff())return null;try{const ap=document.getElementById('app');const rects=new Map();fxKeys().forEach((e,k)=>rects.set(k,{r:e.getBoundingClientRect(),e,big:e.classList.contains('big')}));
+  const ring=e=>e?getComputedStyle(e).strokeDashoffset:null,on=document.querySelector('#nav button.on');
+  return {scr:fxScr.at,rects,sheet:ap.querySelector('#help,#addsh'),bring:ring(ap.querySelector('.bring .fg')),sum:ring(ap.querySelector('.tsum .fg')),ins:ap.querySelectorAll(FX_IN).length,nav:on&&on.getBoundingClientRect().left,y:scrollY}}catch(e){return null}}
+function fxScr(){return ui.tab+'|'+(ui.sset||'')+(needsSetup()?'|ob'+(ui.ob||1):'')}
+function fxGhost(node,host){node.removeAttribute('data-act');node.querySelectorAll('[data-act]').forEach(e=>e.removeAttribute('data-act'));node.setAttribute('aria-hidden','true');node.inert=true;node.style.pointerEvents='none';host.appendChild(node);return node}
+function fxAfter(b){const scr=fxScr(),was=fxScr.at;fxScr.at=scr;if(fxFirst){fxFirst=false;return}if(!b||fxOff())return;try{
+  const ap=document.getElementById('app'),main=ap.querySelector('main'),sh=ap.querySelector('#help,#addsh');
+  // sheets: up when opened, back down when closed
+  if(sh&&!b.sheet){fxGo(sh,[{backgroundColor:'rgba(0,0,0,0)'},{}],240);fxGo(sh.firstElementChild,[{transform:'translateY(100%)'},{transform:'none'}],340)}
+  else if(!sh&&b.sheet){const g=fxGhost(b.sheet,ap);const st=b.sheet.firstElementChild;fxGo(st,[{transform:'none'},{transform:'translateY(100%)'}],240,{fill:'forwards',easing:'cubic-bezier(.4,0,.8,.4)'});const a=fxGo(g,[{},{backgroundColor:'rgba(0,0,0,0)'}],240,{fill:'forwards'});a.onfinish=()=>g.remove()}
+  // the gold line in the bottom bar slides to the new tab
+  const on=document.querySelector('#nav button.on');if(on&&b.nav!=null){const dx=b.nav-on.getBoundingClientRect().left;if(Math.abs(dx)>4)on.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:280,easing:FX_E,pseudoElement:'::before'})}
+  if(was!==scr){ // another screen: slide in from the side it lives on
+    const [t0,s0]=String(was).split('|'),[t1,s1]=scr.split('|');let d=1;if(t0===t1)d=s0&&(!s1||(s1==='rep'&&s0!=='rep'))?-1:1;else d=FX_ORD.indexOf(t1)>=FX_ORD.indexOf(t0)?1:-1;
+    [main,ap.querySelector('.nxbar')].forEach(e=>fxGo(e,[{transform:`translateX(${28*d}px)`,opacity:0},{transform:'none',opacity:1}],260));
+    if((t0==='today')!==(t1==='today'))fxGo(ap.firstElementChild,[{opacity:0},{opacity:1}],220);return}
+  // same screen: slide what moved, fade in what is new
+  const H=innerHeight,seen=r=>r.bottom>-40&&r.top<H+40;
+  fxKeys().forEach((e,k)=>{const o=b.rects.get(k),r=e.getBoundingClientRect();if(!seen(r)&&!(o&&seen(o.r)))return;
+    if(!o){if(b.rects.size)fxGo(e,[{opacity:0},{opacity:1}],220);return}
+    const dx=o.r.left-r.left,dy=o.r.top-r.top,big=e.classList.contains('big');
+    if(e.matches('.tile')&&big&&!o.big){ // a Today step grows from its square to full width
+      e.style.zIndex=2;const a=fxGo(e,[{transform:`translate(${dx}px,${dy}px)`,clipPath:`inset(0 ${Math.max(0,r.width-o.r.width)}px ${Math.max(0,r.height-o.r.height)}px 0 round 14px)`},{transform:'none',clipPath:'inset(0 0 0 0 round 14px)'}],340);a.onfinish=()=>{e.style.zIndex=''};
+      e.querySelectorAll('.tls,.tgo2').forEach(x=>fxGo(x,[{opacity:0},{opacity:0,offset:.3},{opacity:1}],340));return}
+    if(e.matches('.tile')&&!big&&o.big){ // and shrinks back into it
+      const g=fxGhost(o.e,ap),q=o.r;Object.assign(g.style,{position:'fixed',left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px',margin:0,zIndex:3});
+      const a=fxGo(g,[{transform:'none',clipPath:'inset(0 0 0 0 round 14px)',opacity:1},{opacity:1,offset:.9},{transform:`translate(${-dx}px,${-dy}px)`,clipPath:`inset(0 ${Math.max(0,q.width-r.width)}px ${Math.max(0,q.height-r.height)}px 0 round 14px)`,opacity:0}],300,{fill:'forwards'});a.onfinish=()=>g.remove();g.querySelectorAll('.tls,.tgo2').forEach(x=>fxGo(x,[{opacity:1},{opacity:0}],140,{fill:'forwards'}));return}
+    if(Math.abs(dx)>1||Math.abs(dy)>1)fxGo(e,[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],e.matches('.tile,.box')?320:e.matches('.pr2,.fold')?200:300)});
+  if(ap.querySelectorAll(FX_IN).length>b.ins)ap.querySelectorAll(FX_IN).forEach(e=>fxGo(e,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],260));
+  [['.bring .fg',b.bring],['.tsum .fg',b.sum]].forEach(([q,v])=>{const e=ap.querySelector(q);if(e&&v!=null){const n=getComputedStyle(e).strokeDashoffset;if(n!==v)fxGo(e,[{strokeDashoffset:v},{strokeDashoffset:n}],260)}});
+  }catch(e){}}
+function fxMv(kind,dir){if(fxOff())return;try{const el=document.getElementById('mv');if(!el)return;
+  if(kind==='open')fxGo(el,[{transform:'translateY(100%)'},{transform:'none'}],340);
+  else if(kind==='close'){const g=fxGhost(el.cloneNode(true),document.body);const a=fxGo(g,[{transform:'none'},{transform:'translateY(100%)'}],240,{fill:'forwards',easing:'cubic-bezier(.4,0,.8,.4)'});a.onfinish=()=>g.remove()}
+  else fxGo(document.getElementById('mv-page'),[{transform:`translateX(${28*dir}px)`,opacity:0},{transform:'none',opacity:1}],260)}catch(e){}}
+function render(){const b=fxBefore();render0();if(!ui.sim)fxAfter(b)}
+function render0(){if(ui.sim)return;try{document.documentElement.dataset.eff=appDark()?'dark':'light'}catch(e){}
   const isStep=['memorize','recent','connection','revision'].includes(ui.tab);
   const v={weak:vWeakP,today:vToday,memorize:vMemorize,recent:vRecent,connection:vConnection,revision:vRevision,progress:vProgress,settings:vSettings}[ui.tab]||vToday,lost=LOST&&!DEMO&&ui.tab!=='settings';
   const nx=isStep&&!lost?nextStep(ui.tab):'';
