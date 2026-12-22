@@ -1462,6 +1462,23 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app .xchip button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
 #app .tdock{margin-bottom:16px!important}
 #app .nxbar:not(:empty){padding-bottom:16px!important}
+.flb{z-index:1}.flb.fop .flt{box-shadow:0 0 0 4px var(--fbg,var(--surface))}.flb.fop .fld{background:var(--fbg,var(--surface));box-shadow:0 0 0 3px var(--fbg,var(--surface))}
+.flw svg{z-index:0}
+#help .hx-h{align-items:center}
+#help .hx-h b{flex:none}
+#help .hxt{flex:1;display:flex;gap:2px;margin:0 8px;min-width:0}
+#help .hxt i{font-style:normal;flex:0 1 18px;min-width:0;height:20px;display:grid;place-items:center;background:var(--tc);color:#F4F1EA;font-size:10px;font-family:var(--f-body);border-radius:2px}
+#help .hxt i:first-child{border-top-left-radius:5px;border-bottom-left-radius:5px}#help .hxt i:last-child{border-top-right-radius:5px;border-bottom-right-radius:5px}
+#help .hx-h span:last-child{flex:none}
+.flb.fc .flt{text-align:center}
+.flb.fop .flt{box-shadow:0 0 0 4px var(--fbg,var(--surface))}
+#help .hxf{display:flex;gap:5px;margin:2px 0 10px}
+#help .hxf .g{display:flex;gap:1.5px;flex:var(--n) 1 0;min-width:0}
+#help .hxf .g.lp{flex:1.2 1 0}
+#help .hxf i{font-style:normal;flex:1;min-width:0;height:18px;display:grid;place-items:center;background:var(--tc);color:#F4F1EA;font-size:9.5px;font-family:var(--f-body);border-radius:2px;overflow:hidden}
+#help .hxf .g i:first-child{border-top-left-radius:5px;border-bottom-left-radius:5px}#help .hxf .g i:last-child{border-top-right-radius:5px;border-bottom-right-radius:5px}
+#help .hxf .g:not(.on){opacity:.22}
+:root[data-eff="dark"] #help .hxf .g:not(.on){opacity:.3}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1880,42 +1897,42 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
 function flowChart(){const D=helpData(),L=D.lad.length,tg=D.tgt,r=dayOneReps(),tot=1+L+tg;
   const dd=(a,b)=>a===b?'Day '+a+':':'Days '+a+'–'+b+':';
   const det=[[['Day 1:','Recite '+(r||1)+'×']],D.lad.map((c,i)=>['Day '+(i+2)+':','Recite '+c+'×']),[[dd(2+L,1+L+tg),'Recite 1×']],[['Day '+(tot+1)+'+:',''],['',D.full==='daily'?'Review every day':'Review '+D.full]]];
-  return `<div class="flw" data-g="${[1,L,tg,1].join(',')}">${['Memorize','Strengthen','Seal','Revise'].map((t,i)=>`<div class="flb" style="--c:var(--b-${['memorize','recent','connection','revision'][i]})"><span class="flt"><small>Step ${i+1}</small>${t}</span>${det[i].map(q=>`<div class="fld">${q[0]?`<b>${q[0]}</b> `:''}${q[1]}</div>`).join('')}</div>`).join('')}</div>`}
+  return `<div class="flw" data-g="${[1,L,tg,1].join(',')}">${['Memorize','Strengthen','Seal','Revise'].map((t,i)=>`<div class="flb" style="--c:var(--b-${['memorize','recent','connection','revision'][i]})"><span class="flt"><small>Step ${i+1}</small>${t}</span></div>`).join('')}</div>`}
 function layoutFlows(){document.querySelectorAll('.flw:not(.fdone)').forEach(ch=>{const W=ch.clientWidth;if(!W)return;ch.classList.add('fdone');
   const groups=ch.dataset.g.split(',').map(Number),cs=getComputedStyle(ch),C=['memorize','recent','connection','revision'].map(k=>cs.getPropertyValue('--b-'+k).trim()||'#556');
-  const many=groups[2]>10,nt=groups[0]+groups[1]+(many?7:groups[2])+1,gin=2,gstep=13,tw=(W-(nt-4)*gin-3*gstep)/nt,th=24;
+  const IN=Math.min(32,W*.1),many=groups[2]>10,nt=groups[0]+groups[1]+(many?7:groups[2])+1,gin=2,gstep=13,tw=(W-2*IN-(nt-4)*gin-3*gstep)/nt,th=24;
   const tl=[];let k=1;groups.forEach((n,gi)=>{const a=[];if(gi===3)a.push('↻');else if(gi===2&&many){for(let i=0;i<3;i++)a.push(String(k+i));a.push('⋯');for(let i=n-3;i<n;i++)a.push(String(k+i))}else for(let i=0;i<n;i++)a.push(String(k+i));k+=n;tl.push(a)});
-  let x=0;const gx=[];tl.forEach(a=>{const st=x;x+=a.length*tw+(a.length-1)*gin;gx.push([st,x]);x+=gstep});
+  let x=IN;const gx=[];tl.forEach(a=>{const st=x;x+=a.length*tw+(a.length-1)*gin;gx.push([st,x]);x+=gstep});
   const lbs=[...ch.querySelectorAll('.flb')];lbs[3].classList.add('r');if(W<300)ch.classList.add('fsm');
-  const by=th+6,brk=8,row1=by+brk+26,h1=Math.max(lbs[1].offsetHeight,lbs[3].offsetHeight),row2=row1+h1+16,dot=7;
-  const xs=[(gx[0][0]+gx[0][1])/2,gx[1][0]+6,0,(gx[3][0]+gx[3][1])/2];
-  lbs[1].style.left=(xs[1]+dot)+'px';lbs[3].style.right=(W-(xs[3]-dot))+'px';
-  const sR=xs[1]+dot+lbs[1].offsetWidth,rL=xs[3]-dot-lbs[3].offsetWidth;
-  xs[2]=Math.max(Math.max(gx[2][0]+6,sR+10),Math.min(gx[2][1]-6,(sR+rL)/2));
-  lbs[0].style.left=(xs[0]+dot)+'px';lbs[2].style.left=(xs[2]+dot)+'px';
-  const ty=[row2,row1,row2,row1];lbs.forEach((l,i)=>{l.style.top=(ty[i]-11)+'px'});
-  const H=Math.max(row2+Math.max(lbs[0].offsetHeight,lbs[2].offsetHeight),row1+h1)+2;ch.style.height=H+'px';
+  const by=th+6,brk=8,H0=lbs.map(l=>l.offsetHeight);
+  /* each line drops from the middle of its bracket, one step lower than the last, into the middle of its tag */
+  const xs=gx.map(([a,b])=>(a+b)/2),gap=20;
+  lbs.forEach((l,i)=>{const w=l.offsetWidth;l.style.left=Math.max(-8,Math.min(W-w+8,xs[i]-w/2))+'px';l.classList.add('fc')});lbs[0].classList.add('fop');lbs[1].classList.add('fop');
+  const ty=[];let yy=by+brk+gap;for(let i=0;i<4;i++){ty.push(yy);lbs[i].style.top=yy+'px';yy+=H0[i]+gap}
+  const H=ty[3]+H0[3]+2;ch.style.height=H+'px';
   let s=`<svg width="${W}" height="${H}" aria-hidden="true">`;
   tl.forEach((a,gi)=>a.forEach((lab,i)=>{const xx=gx[gi][0]+i*(tw+gin),f=i===0,l=i===a.length-1,r=6,R=tw+xx;
     const d=f&&l?`M${xx+r} 0H${R-r}Q${R} 0 ${R} ${r}V${th-r}Q${R} ${th} ${R-r} ${th}H${xx+r}Q${xx} ${th} ${xx} ${th-r}V${r}Q${xx} 0 ${xx+r} 0Z`:f?`M${xx+r} 0H${R}V${th}H${xx+r}Q${xx} ${th} ${xx} ${th-r}V${r}Q${xx} 0 ${xx+r} 0Z`:l?`M${xx} 0H${R-r}Q${R} 0 ${R} ${r}V${th-r}Q${R} ${th} ${R-r} ${th}H${xx}Z`:`M${xx} 0H${R}V${th}H${xx}Z`;
     s+=`<path d="${d}" fill="${C[gi]}"/><text x="${xx+tw/2}" y="16.5" text-anchor="middle" font-size="${lab==='↻'?13:11}" fill="#F4F1EA">${lab}</text>`}));
-  gx.forEach(([a,b],i)=>{s+=`<path d="M${a-2} ${by-2}V${by+brk}H${b+2}V${by-2}" fill="none" stroke="${C[i]}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${xs[i]} ${by+brk}V${ty[i]}" stroke="${C[i]}" stroke-width="1.5"/><circle cx="${xs[i]}" cy="${ty[i]}" r="2.8" fill="${C[i]}"/>`});
+  gx.forEach(([a,b],i)=>{s+=`<path d="M${a-2} ${by-2}V${by+brk}H${b+2}V${by-2}" fill="none" stroke="${C[i]}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${xs[i]} ${by+brk}V${ty[i]}" stroke="${C[i]}" stroke-width="1.5"/>`});
   ch.insertAdjacentHTML('afterbegin',s+'</svg>')})}
 try{new MutationObserver(()=>requestAnimationFrame(layoutFlows)).observe(document.documentElement,{childList:true,subtree:true});if(document.fonts)document.fonts.ready.then(()=>{document.querySelectorAll('.flw.fdone').forEach(e=>{e.classList.remove('fdone');const v=e.querySelector('svg');if(v)v.remove()});layoutFlows()})}catch(e){}
 function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakLadder(),tot=1+L+tg,D=helpData(),ex=604;
   const dr=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b,tx=n=>n===1?'once':n+' times';
   const s2=2+L,s3=1+L+tg,day=(d,t)=>`<li><b>Day ${d}</b><span>${t}</span></li>`;
   const seal=`<li><b>${dr(s2,s3)}</b><span>Recite page ${ex} from memory once ${s2===s3?'':'each day'}.</span></li>`.replace(' .','.');
-  const blk=(k,t,d,body)=>`<div class="hx" style="--c:var(--s-${k})"><div class="hx-h"><b>${t}</b><span>${d}</span></div><ul>${body}</ul></div>`;
+  const tl=(a,b,lp)=>lp?['↻']:Array.from({length:b-a+1},(_,i)=>String(a+i));const KS=['memorize','recent','connection','revision'],GR=[tl(1,1),tl(2,1+L),tg>10?tl(s2,s2+2).concat(['⋯'],tl(s3-1,s3)):tl(s2,s3),['↻']];
+  const strip=on=>`<div class="hxf" aria-hidden="true">${GR.map((a,gi)=>`<div class="g ${gi===on?'on':''} ${gi===3?'lp':''}" style="--n:${a.length};--tc:var(--b-${KS[gi]})">${a.map(x=>`<i>${x}</i>`).join('')}</div>`).join('')}</div>`;
+  const blk=(k,t,d,body)=>`<div class="hx" style="--c:var(--s-${k})"><div class="hx-h"><b>${t}</b><span>${d}</span></div>${strip(KS.indexOf(k))}<ul>${body}</ul></div>`;
   const rev=D.full==='daily'?'every day':D.full;
   return `<div class="flwc">${flowChart()}</div><p class="hs-note hs-lead">Every page you memorize goes through a ${tot}-day system before it counts as memorized.</p>
   <p class="hs-note">There are four steps: <b>Memorize</b> (${dr(1,1)}), <b>Strengthen</b> (${dr(2,1+L)}), <b>Seal</b> (${dr(s2,s3)}) and <b>Revise</b> (Day ${tot+1} onward).</p>
   <h3 class="hx-t">Example: Memorizing Page ${ex}</h3>
   <div class="hxs">
-  ${blk('memorize','Memorize','Day 1',`<li><b>Day 1</b><span>Memorize page ${ex}, then recite it from memory ${r?tx(r):'until it is solid'}.</span></li>`)}
-  ${blk('recent','Strengthen',dr(2,1+L),lad.map((c,i)=>day(2+i,`Recite page ${ex} from memory ${tx(c)}.`)).join(''))}
-  ${blk('connection','Seal',dr(s2,s3),seal)}
-  ${blk('revision','Revise','Day '+(tot+1)+' onward',`<li><b>Day ${tot+1}</b><span>Page ${ex} now counts as memorized and joins your revision cycle, where you review everything you have memorized ${rev}.</span></li>`)}
+  ${blk('memorize','Memorize','Day 1',`<li><b>Day 1</b><span>Memorize page ${ex}, then recite it from memory ${r?tx(r):'until it is solid'}.</span></li>`,tl(1,1))}
+  ${blk('recent','Strengthen',dr(2,1+L),lad.map((c,i)=>day(2+i,`Recite page ${ex} from memory ${tx(c)}.`)).join(''),tl(2,1+L))}
+  ${blk('connection','Seal',dr(s2,s3),seal,tg>10?tl(s2,s2+2).concat(['⋯'],tl(s3-1,s3)):tl(s2,s3))}
+  ${blk('revision','Revise','Day '+(tot+1)+' onward',`<li><b>Day ${tot+1}</b><span>Page ${ex} now counts as memorized and joins your revision cycle, where you review everything you have memorized ${rev}.</span></li>`,tl(0,0,1))}
   </div>
   <p class="hs-note">Each page moves along on its own. On any day you may be memorizing one page, strengthening another and sealing others. Today shows exactly what to do.</p>
   <p class="hs-note"><b>⚑ Weak pages</b> are extra practice on top of the four steps. Tap ⚑ on any page you struggle with. Starting the next day, recite it from memory ${wl.map((c,i)=>tx(c)+' on day '+(i+1)).join(' and ')}. Then it leaves the list.</p>
