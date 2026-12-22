@@ -1395,15 +1395,16 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 
 /* v128 Settings + flow chart */
 .flwc{padding:14px}
+/* flow chart: two-tone bubbles hanging from stepped lines */
 .flw{position:relative;width:100%;font-family:var(--f-body)}
-.flw svg{position:absolute;left:0;top:0;overflow:visible;font-family:var(--f-body)}
-.flb{position:absolute;white-space:nowrap;line-height:1.3}
-.flb .flt{display:inline-block;background:color-mix(in srgb,var(--c) 15%,var(--surface));color:color-mix(in srgb,var(--c) 85%,#000);border-radius:10px;padding:4px 9px 5px;font-size:14px;font-weight:700;line-height:1.15}
-.flb .flt small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
-.flb .fld{font-size:12.5px;color:var(--muted);margin-top:3px}.flb .fld b{font-weight:600;color:var(--ink)}
-.flb.r{text-align:right}
-:root[data-eff="dark"] .flb .flt{background:color-mix(in srgb,var(--c) 24%,var(--surface));color:color-mix(in srgb,var(--c) 45%,#fff)}
-:root[data-eff="dark"] .flb .flt small{color:color-mix(in srgb,var(--c) 60%,#fff)}
+.flw svg{position:absolute;left:0;top:0;overflow:visible}
+.flb{position:absolute;z-index:1;white-space:nowrap;text-align:center;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 4px var(--surface)}
+.flt{background:var(--c);color:#F6F3EC;padding:4px 10px 5px;font-size:14px;font-weight:700;line-height:1.15}
+.flt small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.85}
+.fld{display:flex;flex-direction:column;padding:5px 10px 6px;font-size:12.5px;line-height:1.35;color:var(--ink);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+.fld b{font-weight:600}
+.fsm .flt{font-size:13px;padding:3px 8px 4px}.fsm .fld{font-size:12px;padding:4px 8px 5px}
+:root[data-eff="dark"] .fld{background:color-mix(in srgb,var(--c) 30%,var(--surface))}
 #help .flwc{margin:6px 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 #app .sgb{grid-template-columns:32px 1fr}
 #app .splan .sent{font-size:17px;line-height:1.5;margin:0 0 10px}
@@ -1438,7 +1439,6 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app .rcalc input{width:100%;box-sizing:border-box;height:38px;border:1px solid var(--line);border-radius:9px;text-align:center;font:600 17px var(--f-body);background:var(--surface);color:var(--ink)}
 #app .rcalc .calc-x{font-size:13px;color:var(--muted);padding-top:18px}
 #app .flwc{padding:12px 10px}
-.flw.fsm .flb .fld{font-size:12px}.flw.fsm .flb .flt{font-size:13px;padding:3px 8px 4px}
 
 /* v129 Settings + Repetitions */
 #app .sgt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:2px 4px -6px}
@@ -1462,16 +1462,12 @@ body[data-tab] #app .phc .pr2,body[data-tab] #app .phc .pr2.on:not(.dn){border:0
 #app .xchip button{all:unset;cursor:pointer;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
 #app .tdock{margin-bottom:16px!important}
 #app .nxbar:not(:empty){padding-bottom:16px!important}
-.flb{z-index:1}.flb.fop .flt{box-shadow:0 0 0 4px var(--fbg,var(--surface))}.flb.fop .fld{background:var(--fbg,var(--surface));box-shadow:0 0 0 3px var(--fbg,var(--surface))}
-.flw svg{z-index:0}
 #help .hx-h{align-items:center}
 #help .hx-h b{flex:none}
 #help .hxt{flex:1;display:flex;gap:2px;margin:0 8px;min-width:0}
 #help .hxt i{font-style:normal;flex:0 1 18px;min-width:0;height:20px;display:grid;place-items:center;background:var(--tc);color:#F4F1EA;font-size:10px;font-family:var(--f-body);border-radius:2px}
 #help .hxt i:first-child{border-top-left-radius:5px;border-bottom-left-radius:5px}#help .hxt i:last-child{border-top-right-radius:5px;border-bottom-right-radius:5px}
 #help .hx-h span:last-child{flex:none}
-.flb.fc .flt{text-align:center}
-.flb.fop .flt{box-shadow:0 0 0 4px var(--fbg,var(--surface))}
 #help .hxf{display:flex;gap:5px;margin:2px 0 10px}
 #help .hxf .g{display:flex;gap:1.5px;flex:var(--n) 1 0;min-width:0}
 #help .hxf .g.lp{flex:1.2 1 0}
@@ -1895,19 +1891,20 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
   return null}
 /* ---------- How each page moves: stepped-label chart, laid out once it is on screen ---------- */
 function flowChart(){const D=helpData(),L=D.lad.length,tg=D.tgt,r=dayOneReps(),tot=1+L+tg;
-  const dd=(a,b)=>a===b?'Day '+a+':':'Days '+a+'–'+b+':';
-  const det=[[['Day 1:','Recite '+(r||1)+'×']],D.lad.map((c,i)=>['Day '+(i+2)+':','Recite '+c+'×']),[[dd(2+L,1+L+tg),'Recite 1×']],[['Day '+(tot+1)+'+:',''],['',D.full==='daily'?'Review every day':'Review '+D.full]]];
-  return `<div class="flw" data-g="${[1,L,tg,1].join(',')}">${['Memorize','Strengthen','Seal','Revise'].map((t,i)=>`<div class="flb" style="--c:var(--b-${['memorize','recent','connection','revision'][i]})"><span class="flt"><small>Step ${i+1}</small>${t}</span></div>`).join('')}</div>`}
+  const dd=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b;
+  const det=[[['Day 1',(r||1)+'×']],D.lad.map((c,i)=>['Day '+(i+2),c+'×']),[[dd(2+L,tot),'1× a day']],[['Day '+(tot+1)+'+',''],['',D.full==='daily'?'every day':D.full]]];
+  return `<div class="flw" data-g="${[1,L,tg,1].join(',')}">${['Memorize','Strengthen','Seal','Revise'].map((t,i)=>`<div class="flb" style="--c:var(--b-${['memorize','recent','connection','revision'][i]})"><span class="flt"><small>Step ${i+1}</small>${t}</span><span class="fld">${det[i].map(q=>`<span>${q[0]?`<b>${q[0]}</b>`:''}${q[0]&&q[1]?' · ':''}${q[1]}</span>`).join('')}</span></div>`).join('')}</div>`}
 function layoutFlows(){document.querySelectorAll('.flw:not(.fdone)').forEach(ch=>{const W=ch.clientWidth;if(!W)return;ch.classList.add('fdone');
   const groups=ch.dataset.g.split(',').map(Number),cs=getComputedStyle(ch),C=['memorize','recent','connection','revision'].map(k=>cs.getPropertyValue('--b-'+k).trim()||'#556');
-  const IN=Math.min(32,W*.1),many=groups[2]>10,nt=groups[0]+groups[1]+(many?7:groups[2])+1,gin=2,gstep=13,tw=(W-2*IN-(nt-4)*gin-3*gstep)/nt,th=24;
-  const tl=[];let k=1;groups.forEach((n,gi)=>{const a=[];if(gi===3)a.push('↻');else if(gi===2&&many){for(let i=0;i<3;i++)a.push(String(k+i));a.push('⋯');for(let i=n-3;i<n;i++)a.push(String(k+i))}else for(let i=0;i<n;i++)a.push(String(k+i));k+=n;tl.push(a)});
-  let x=IN;const gx=[];tl.forEach(a=>{const st=x;x+=a.length*tw+(a.length-1)*gin;gx.push([st,x]);x+=gstep});
-  const lbs=[...ch.querySelectorAll('.flb')];lbs[3].classList.add('r');if(W<300)ch.classList.add('fsm');
+  const IN=Math.min(32,W*.1),gin=2,gstep=13,th=24,run=(a,n,cap)=>{const v=Array.from({length:n},(_,i)=>String(a+i));if(n<=cap)return v;const h=(cap-1)>>1;return v.slice(0,h).concat('⋯',v.slice(-h))};
+  const mk=(c1,c2)=>[['1'],run(2,groups[1],c1),run(2+groups[1],groups[2],c2),['↻']],wd=t=>{const n=t.reduce((a,g)=>a+g.length,0);return (W-2*IN-(n-4)*gin-3*gstep)/n};
+  const tl=[[9,10],[9,7],[5,7],[5,5],[3,5]].map(c=>mk(...c)).find(t=>wd(t)>=14)||mk(3,3),tw=Math.min(34,wd(tl));
+  let x=(W-tl.reduce((a,g)=>a+g.length*tw+(g.length-1)*gin,3*gstep))/2;const gx=[];tl.forEach(a=>{const st=x;x+=a.length*tw+(a.length-1)*gin;gx.push([st,x]);x+=gstep});
+  const lbs=[...ch.querySelectorAll('.flb')];if(W<300)ch.classList.add('fsm');
   const by=th+6,brk=8,H0=lbs.map(l=>l.offsetHeight);
   /* each line drops from the middle of its bracket, one step lower than the last, into the middle of its tag */
   const xs=gx.map(([a,b])=>(a+b)/2),gap=20;
-  lbs.forEach((l,i)=>{const w=l.offsetWidth;l.style.left=Math.max(-8,Math.min(W-w+8,xs[i]-w/2))+'px';l.classList.add('fc')});lbs[0].classList.add('fop');lbs[1].classList.add('fop');
+  lbs.forEach((l,i)=>{const w=l.offsetWidth;l.style.left=Math.max(-8,Math.min(W-w+8,xs[i]-w/2))+'px'});
   const ty=[];let yy=by+brk+gap;for(let i=0;i<4;i++){ty.push(yy);lbs[i].style.top=yy+'px';yy+=H0[i]+gap}
   const H=ty[3]+H0[3]+2;ch.style.height=H+'px';
   let s=`<svg width="${W}" height="${H}" aria-hidden="true">`;
@@ -1916,7 +1913,8 @@ function layoutFlows(){document.querySelectorAll('.flw:not(.fdone)').forEach(ch=
     s+=`<path d="${d}" fill="${C[gi]}"/><text x="${xx+tw/2}" y="16.5" text-anchor="middle" font-size="${lab==='↻'?13:11}" fill="#F4F1EA">${lab}</text>`}));
   gx.forEach(([a,b],i)=>{s+=`<path d="M${a-2} ${by-2}V${by+brk}H${b+2}V${by-2}" fill="none" stroke="${C[i]}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${xs[i]} ${by+brk}V${ty[i]}" stroke="${C[i]}" stroke-width="1.5"/>`});
   ch.insertAdjacentHTML('afterbegin',s+'</svg>')})}
-try{new MutationObserver(()=>requestAnimationFrame(layoutFlows)).observe(document.documentElement,{childList:true,subtree:true});if(document.fonts)document.fonts.ready.then(()=>{document.querySelectorAll('.flw.fdone').forEach(e=>{e.classList.remove('fdone');const v=e.querySelector('svg');if(v)v.remove()});layoutFlows()})}catch(e){}
+function relayFlows(){document.querySelectorAll('.flw.fdone').forEach(e=>{e.classList.remove('fdone','fsm');const v=e.querySelector('svg');if(v)v.remove()});layoutFlows()}
+try{new MutationObserver(()=>requestAnimationFrame(layoutFlows)).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',relayFlows);if(document.fonts)document.fonts.ready.then(relayFlows)}catch(e){}
 function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakLadder(),tot=1+L+tg,D=helpData(),ex=604;
   const dr=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b,tx=n=>n===1?'once':n+' times';
   const s2=2+L,s3=1+L+tg,day=(d,t)=>`<li><b>Day ${d}</b><span>${t}</span></li>`;

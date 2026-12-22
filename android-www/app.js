@@ -168,7 +168,7 @@ function connLabel(l){return lessonLabel(l)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=133;
+const APPV=134;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -409,19 +409,20 @@ function helpContent(k){const D=helpData(),lad=D.lad,reps=dayOneReps(),wl=weakLa
   return null}
 /* ---------- How each page moves: stepped-label chart, laid out once it is on screen ---------- */
 function flowChart(){const D=helpData(),L=D.lad.length,tg=D.tgt,r=dayOneReps(),tot=1+L+tg;
-  const dd=(a,b)=>a===b?'Day '+a+':':'Days '+a+'–'+b+':';
-  const det=[[['Day 1:','Recite '+(r||1)+'×']],D.lad.map((c,i)=>['Day '+(i+2)+':','Recite '+c+'×']),[[dd(2+L,1+L+tg),'Recite 1×']],[['Day '+(tot+1)+'+:',''],['',D.full==='daily'?'Review every day':'Review '+D.full]]];
-  return `<div class="flw" data-g="${[1,L,tg,1].join(',')}">${['Memorize','Strengthen','Seal','Revise'].map((t,i)=>`<div class="flb" style="--c:var(--b-${['memorize','recent','connection','revision'][i]})"><span class="flt"><small>Step ${i+1}</small>${t}</span></div>`).join('')}</div>`}
+  const dd=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b;
+  const det=[[['Day 1',(r||1)+'×']],D.lad.map((c,i)=>['Day '+(i+2),c+'×']),[[dd(2+L,tot),'1× a day']],[['Day '+(tot+1)+'+',''],['',D.full==='daily'?'every day':D.full]]];
+  return `<div class="flw" data-g="${[1,L,tg,1].join(',')}">${['Memorize','Strengthen','Seal','Revise'].map((t,i)=>`<div class="flb" style="--c:var(--b-${['memorize','recent','connection','revision'][i]})"><span class="flt"><small>Step ${i+1}</small>${t}</span><span class="fld">${det[i].map(q=>`<span>${q[0]?`<b>${q[0]}</b>`:''}${q[0]&&q[1]?' · ':''}${q[1]}</span>`).join('')}</span></div>`).join('')}</div>`}
 function layoutFlows(){document.querySelectorAll('.flw:not(.fdone)').forEach(ch=>{const W=ch.clientWidth;if(!W)return;ch.classList.add('fdone');
   const groups=ch.dataset.g.split(',').map(Number),cs=getComputedStyle(ch),C=['memorize','recent','connection','revision'].map(k=>cs.getPropertyValue('--b-'+k).trim()||'#556');
-  const IN=Math.min(32,W*.1),many=groups[2]>10,nt=groups[0]+groups[1]+(many?7:groups[2])+1,gin=2,gstep=13,tw=(W-2*IN-(nt-4)*gin-3*gstep)/nt,th=24;
-  const tl=[];let k=1;groups.forEach((n,gi)=>{const a=[];if(gi===3)a.push('↻');else if(gi===2&&many){for(let i=0;i<3;i++)a.push(String(k+i));a.push('⋯');for(let i=n-3;i<n;i++)a.push(String(k+i))}else for(let i=0;i<n;i++)a.push(String(k+i));k+=n;tl.push(a)});
-  let x=IN;const gx=[];tl.forEach(a=>{const st=x;x+=a.length*tw+(a.length-1)*gin;gx.push([st,x]);x+=gstep});
-  const lbs=[...ch.querySelectorAll('.flb')];lbs[3].classList.add('r');if(W<300)ch.classList.add('fsm');
+  const IN=Math.min(32,W*.1),gin=2,gstep=13,th=24,run=(a,n,cap)=>{const v=Array.from({length:n},(_,i)=>String(a+i));if(n<=cap)return v;const h=(cap-1)>>1;return v.slice(0,h).concat('⋯',v.slice(-h))};
+  const mk=(c1,c2)=>[['1'],run(2,groups[1],c1),run(2+groups[1],groups[2],c2),['↻']],wd=t=>{const n=t.reduce((a,g)=>a+g.length,0);return (W-2*IN-(n-4)*gin-3*gstep)/n};
+  const tl=[[9,10],[9,7],[5,7],[5,5],[3,5]].map(c=>mk(...c)).find(t=>wd(t)>=14)||mk(3,3),tw=Math.min(34,wd(tl));
+  let x=(W-tl.reduce((a,g)=>a+g.length*tw+(g.length-1)*gin,3*gstep))/2;const gx=[];tl.forEach(a=>{const st=x;x+=a.length*tw+(a.length-1)*gin;gx.push([st,x]);x+=gstep});
+  const lbs=[...ch.querySelectorAll('.flb')];if(W<300)ch.classList.add('fsm');
   const by=th+6,brk=8,H0=lbs.map(l=>l.offsetHeight);
   /* each line drops from the middle of its bracket, one step lower than the last, into the middle of its tag */
   const xs=gx.map(([a,b])=>(a+b)/2),gap=20;
-  lbs.forEach((l,i)=>{const w=l.offsetWidth;l.style.left=Math.max(-8,Math.min(W-w+8,xs[i]-w/2))+'px';l.classList.add('fc')});lbs[0].classList.add('fop');lbs[1].classList.add('fop');
+  lbs.forEach((l,i)=>{const w=l.offsetWidth;l.style.left=Math.max(-8,Math.min(W-w+8,xs[i]-w/2))+'px'});
   const ty=[];let yy=by+brk+gap;for(let i=0;i<4;i++){ty.push(yy);lbs[i].style.top=yy+'px';yy+=H0[i]+gap}
   const H=ty[3]+H0[3]+2;ch.style.height=H+'px';
   let s=`<svg width="${W}" height="${H}" aria-hidden="true">`;
@@ -430,7 +431,8 @@ function layoutFlows(){document.querySelectorAll('.flw:not(.fdone)').forEach(ch=
     s+=`<path d="${d}" fill="${C[gi]}"/><text x="${xx+tw/2}" y="16.5" text-anchor="middle" font-size="${lab==='↻'?13:11}" fill="#F4F1EA">${lab}</text>`}));
   gx.forEach(([a,b],i)=>{s+=`<path d="M${a-2} ${by-2}V${by+brk}H${b+2}V${by-2}" fill="none" stroke="${C[i]}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M${xs[i]} ${by+brk}V${ty[i]}" stroke="${C[i]}" stroke-width="1.5"/>`});
   ch.insertAdjacentHTML('afterbegin',s+'</svg>')})}
-try{new MutationObserver(()=>requestAnimationFrame(layoutFlows)).observe(document.documentElement,{childList:true,subtree:true});if(document.fonts)document.fonts.ready.then(()=>{document.querySelectorAll('.flw.fdone').forEach(e=>{e.classList.remove('fdone');const v=e.querySelector('svg');if(v)v.remove()});layoutFlows()})}catch(e){}
+function relayFlows(){document.querySelectorAll('.flw.fdone').forEach(e=>{e.classList.remove('fdone','fsm');const v=e.querySelector('svg');if(v)v.remove()});layoutFlows()}
+try{new MutationObserver(()=>requestAnimationFrame(layoutFlows)).observe(document.documentElement,{childList:true,subtree:true});addEventListener('resize',relayFlows);if(document.fonts)document.fonts.ready.then(relayFlows)}catch(e){}
 function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakLadder(),tot=1+L+tg,D=helpData(),ex=604;
   const dr=(a,b)=>a===b?'Day '+a:'Days '+a+'–'+b,tx=n=>n===1?'once':n+' times';
   const s2=2+L,s3=1+L+tg,day=(d,t)=>`<li><b>Day ${d}</b><span>${t}</span></li>`;
