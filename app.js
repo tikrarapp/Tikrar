@@ -169,7 +169,7 @@ function ccBefore(key,lg){return (S.cc[key]||0)-(lg&&lg.conn&&lg.conn[key]?1:0)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=140;
+const APPV=141;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -537,7 +537,7 @@ function pgGlyph(ln,n,g){n=n||15;let r='';for(let i=1;i<=n;i++){const on=ln&&i>=
 function stepSub(k){const r=dayOneReps(),tm=n=>n+(n===1?' time':' times');
   const days=a=>a.map((c,i)=>`${tm(c)} on day ${i+1}`).join(', then ');
   if(k==='new')return r?`Memorize a new portion, then recite it from memory ${tm(r)}.`:'Memorize a new portion, then recite it from memory.';
-  if(k==='recent')return (`Recite from memory ${days(pageLadder())}.`);
+  if(k==='recent')return (`Recite from memory ${pageLadder().map((c,i)=>`${tm(c)} on day ${i+2}`).join(', then ')}.`);
   if(k==='short')return (sealDays()===1?'Recite each portion from memory once.':`Recite each portion from memory once a day for ${sealDays()} days.`);
   if(k==='long'){const c=plan().cyc;return (c>1?`Review all your memorized pages every ${c} days.`:'Review all your memorized pages every day.')}
   if(k==='weak')return (`Recite from memory ${days(weakLadder())}.`);
@@ -557,7 +557,7 @@ function vRecent(){const s=status();
   const when=x=>{const n=x.k+1;return 'Memorized '+(n===1?'yesterday':n+' days ago')+(x.k>=x.tr.lad.length-1&&x.tr.lad.length>1?' · last time':'')+(x.late?' · late':'')};
   const pgT=x=>PT(x.l.pages,lnOf(x));
   const sv=(ui.fold||{}).str?R:R.filter(x=>!x.doneToday),cur=sv.find(x=>x.key===ui.strOpen)||sv.find(x=>!x.doneToday)||sv[0];
-  h+=foldList('str',R,x=>x.doneToday,x=>{const xl=x.l,xp=xl.pages[0],xln=lnOf(x);return pRow({gl:xln||[1,PL(xp)],pl:PL(xp),t:pgT(x),sub:x.doneToday&&x.k+1>=x.tr.lad.length?'<b class="dy grad">Moves to Seal tomorrow</b>':SN(sur(x)),mb:{n:x.tr.lad.length,cur:x.k+1,done:x.doneToday},sel:R.length>1?`data-act="strOpen" data-k="${x.key}" aria-pressed="${x===cur}"`:'',on:R.length>1&&x===cur,end:mvIcon(xp,xln,'y:'+x.key)+misBtn(xl.pages),right:rgBtn(x.count,x.target,x.doneToday,`data-act="yFill" data-k="${x.key}"`,(x.doneToday?'Undo page ':'Mark page ')+range(xl.pages)+' done'),dn:x.doneToday})});
+  h+=foldList('str',R,x=>x.doneToday,x=>{const xl=x.l,xp=xl.pages[0],xln=lnOf(x);return pRow({gl:xln||[1,PL(xp)],pl:PL(xp),t:pgT(x),sub:x.doneToday&&x.k+1>=x.tr.lad.length?'<b class="dy grad">Moves to Seal tomorrow</b>':SN(sur(x)),j:{g:1,i:x.k+1,done:x.doneToday,k:'s'+x.key},sel:R.length>1&&x!==cur?`data-act="strOpen" data-k="${x.key}" aria-pressed="false"`:`data-act="jTog" data-k="s${x.key}" aria-expanded="${ui.jOpen==='s'+x.key}"`,on:R.length>1&&x===cur,end:mvIcon(xp,xln,'y:'+x.key)+misBtn(xl.pages),right:rgBtn(x.count,x.target,x.doneToday,`data-act="yFill" data-k="${x.key}"`,(x.doneToday?'Undo page ':'Mark page ')+range(xl.pages)+' done'),dn:x.doneToday})});
   if(!(ui.fold||{}).str&&R.every(x=>x.doneToday)){const mv=R.filter(x=>x.k+1>=x.tr.lad.length).map(x=>({pages:x.l.pages,lines:lnOf(x)||x.l.lines}));
     h+=doneCard('Strengthen done for today',mv.length?movesTo(mv,'Seal',' tomorrow'):(R.length>1?'These pages stay':'This page stays')+' in Strengthen tomorrow')}
   else if(cur){const at=`data-k="${cur.key}"`;h+=`<div class="mz-c">${bigRing(cur.doneToday?cur.target:cur.count,cur.target,`data-act="y" ${at}`)}${pmPair(`data-act="yUndo" ${at}`,`data-act="y" ${at}`,cur.count>0||cur.doneToday,!cur.doneToday)}<p class="cntg">Counting <b>${pgT(cur).replace(/<[^>]+>/g,'').replace(' Line',' · Line')}</b></p></div>`}
@@ -608,14 +608,25 @@ function vRevision(){
   return h;
 }
 function mBar(o){let h='';for(let i=1;i<=o.n;i++)h+=`<i class="${i<o.cur?'p':i===o.cur?'t':'f'}"></i>`;return `<span class="mbw"><span class="mb ${o.done?'on':''}" aria-hidden="true">${h}</span><small>Day ${o.cur}/${o.n}</small></span>`}
+/* ---------- Where a page is on its way: Memorize, Strengthen, Seal, Revise ----------
+   j = {g: step 0-2, i: day within that step (from 1), done: today's recitation finished, k: id for opening the details} */
+function jDay(j){return j.g===0?1:j.g===1?1+j.i:1+pageLadder().length+j.i}
+function jStrip(j){const n=[1,pageLadder().length,sealDays(),1],cap=[1,6,10,1],K=['memorize','recent','connection','revision'];
+  return `<span class="jst" aria-hidden="true">${n.map((len,g)=>{const c=Math.min(len,cap[g]);if(!c)return '';const at=j.g===g?Math.ceil(j.i/len*c):j.g>g?c+1:0;
+    return `<span style="flex:${c};--c:var(--b-${K[g]})">${Array.from({length:c},(_,i)=>`<i class="${i+1<at?'p':i+1===at?(j.done?'t dn':'t'):''}"></i>`).join('')}</span>`}).join('')}</span>`}
+function jMore(j){if(ui.jOpen!==j.k)return '';const L=pageLadder(),tg=sealDays(),dl=n=>n+(n===1?' day':' days'),tm=n=>n+(n===1?' time':' times');
+  const nx=j.g===0?(L.length?`Strengthen tomorrow, ${tm(L[0])}.`:'Seal tomorrow, once a day.'):j.g===1?(j.i<L.length?`${tm(L[j.i])} tomorrow${j.i+1===L.length?', then Seal':''}.`:'Seal from tomorrow, once a day.'):j.i<tg?`${tg-j.i} more ${tg-j.i===1?'day':'days'} in Seal, then Revise.`:'Moves to Revise.';
+  const bx=[['memorize','Memorize','Today'],['recent','Strengthen',j.g===1?j.i+' of '+L.length:dl(L.length)],['connection','Seal',j.g===2?j.i+' of '+tg:dl(tg)],['revision','Revise','Ongoing']].filter((q,i)=>i!==1||L.length||j.g===1);
+  const G={memorize:0,recent:1,connection:2,revision:3};
+  return `<div class="jd">${jStrip(j)}<div class="jbs">${bx.map(q=>{const g=G[q[0]];return `<div class="${g>j.g?'off':g===j.g?'cur':''}" style="--c:var(--b-${q[0]})"><b>${q[1]}</b><span>${g<j.g?'✓ Done':q[2]}</span></div>`}).join('')}</div><p><b>Next:</b> ${nx}</p></div>`}
 function pRow(o){const T=o.sel?'button':'span';let mv='';const end=(o.end||'').replace(/<button class="mini mvi" ([^>]*)>[\s\S]*?<\/button>/,(m,a)=>{mv=a;return ''}),g=mv?`<button class="mvg mvv" ${mv}>${pgGlyph(o.gl,o.pl)}<small>View</small></button>`:`<span class="mvg">${pgGlyph(o.gl,o.pl)}</span>`;
   const ta=o.sel||'';
-  return `<div class="pr2 ${o.dn?'dn':''} ${o.on?'on':''} ${o.big?'big':''} ${o.sel?'sel':''}" ${o.sel&&!o.on?o.sel.replace(/aria-pressed="[^"]*"/,''):''}>${g}<${T} class="pr2-t" ${ta}><b>${o.t}</b><em>${o.dn?'<span class="dnw">Done</span> · ':''}${o.sub}</em>${o.mb?mBar(o.mb):''}</${T}><span class="pr2-e">${end}</span>${o.right||''}</div>`}
+  return `<div class="pr2 ${o.dn?'dn':''} ${o.on?'on':''} ${o.big?'big':''} ${o.sel?'sel':''}" ${o.sel&&!o.on?o.sel.replace(/aria-pressed="[^"]*"/,''):''}>${g}<${T} class="pr2-t" ${ta}><b>${o.t}</b><em>${o.dn?'<span class="dnw">Done</span> · ':''}${o.sub}</em>${o.j?`<span class="jrw">${jStrip(o.j)}<small>Day ${jDay(o.j)} <i>${ui.jOpen===o.j.k?'▴':'▾'}</i></small></span>`:o.mb?mBar(o.mb):''}</${T}><span class="pr2-e">${end}</span>${o.right||''}</div>${o.j?jMore(o.j):''}`}
 function rgBtn(v,of,on,act,lbl){if(on)return tkBtn(on,act,lbl);const r=17,C=2*Math.PI*r,f=on?1:Math.min(1,v/Math.max(1,of));return `<button class="tk2 rgb ${on?'on':''}" ${act} aria-label="${lbl}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="${r}"/>${f>0?`<circle class="fg" cx="18" cy="18" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" transform="rotate(-90 18 18)"/>`:''}</svg><b>${on?'✓':v}</b></button>`}
 function tkBtn(on,act,lbl){return `<button class="tk2 ${on?'on':''}" ${act} aria-label="${lbl}">✓</button>`}
 function sealRows(sorted,P,lg){const tg=P.tgt;
   const row=l=>{const p=Math.min(...l.pages),on=!!lg.conn[l.n],d=Math.min(tg-1,ccBefore(l.n,lg))+1;
-    return pRow({gl:l.lines||[1,PL(p)],pl:PL(p),t:PT(l.pages,l.lines),sub:(on&&d>=tg?'<b class="dy grad">Seal complete · Moves to Revise</b>':SN(ownerSurah(p,l.keys&&l.keys[0]))),mb:{n:tg,cur:d,done:on},end:misBtn(l.pages)+mvIcon(p,l.lines||null,'c:'+l.n),right:tkBtn(on,`data-act="conn" data-n="${l.n}"`,'Mark page '+range(l.pages)+' recited'),dn:on})};
+    return pRow({gl:l.lines||[1,PL(p)],pl:PL(p),t:PT(l.pages,l.lines),sub:(on&&d>=tg?'<b class="dy grad">Seal complete · Moves to Revise</b>':SN(ownerSurah(p,l.keys&&l.keys[0]))),j:{g:2,i:d,done:on,k:'c'+l.n},sel:`data-act="jTog" data-k="c${l.n}" aria-expanded="${ui.jOpen==='c'+l.n}"`,end:misBtn(l.pages)+mvIcon(p,l.lines||null,'c:'+l.n),right:tkBtn(on,`data-act="conn" data-n="${l.n}"`,'Mark page '+range(l.pages)+' recited'),dn:on})};
   return foldList('seal',sorted,l=>!!lg.conn[l.n],row)}
 /* Page list where finished pages fold into one "✓ N done" line at the top (tap to show/hide). */
 function foldList(key,items,isDone,row){const done=items.filter(isDone),open=items.filter(x=>!isDone(x)),O=ui.fold||{},show=!!O[key];
@@ -775,9 +786,9 @@ function mzHead(w,st,amt){const p0=w.pages[0];const names=[...new Set(w.pages.ma
   const mv=mvIcon(p0,w.lines,'inc:'+p0+':reps');
   const dl=mzToday(),many=dl.length+(S.mx||[]).length>1||(dl.length>0&&!w.dn)||(S.mx||[]).length>(w.extra?1:0),rest=(S.mx||[]).slice(w.extra?1:0);
   const items=many?[...dl.map(l=>({l})),...(w.dn?[]:[{w:1}]),...rest.map((q,i)=>({q,i:i+(w.extra?1:0)}))]:[{w:1}];
-  const oth=x=>{const l=x.l||x.q,p=l.pages[0];return pRow({gl:l.lines||[1,PL(p)],pl:PL(p),t:PT(l.pages,l.lines),sub:SN(ownerSurah(p,l.keys&&l.keys[0])),mb:{n:1,cur:1,done:!!x.l},end:mvIcon(p,l.lines||null),dn:!!x.l,right:x.l?tkBtn(true,`data-act="mzUn" data-n="${l.n}"`,'Undo page '+p):`<button class="rmb" data-act="mxRm" data-i="${x.i}" aria-label="Remove page ${p}">✕</button>`})};
+  const oth=x=>{const l=x.l||x.q,p=l.pages[0];return pRow({gl:l.lines||[1,PL(p)],pl:PL(p),t:PT(l.pages,l.lines),sub:SN(ownerSurah(p,l.keys&&l.keys[0])),j:{g:0,i:1,done:!!x.l,k:'m'+p},sel:`data-act="jTog" data-k="m${p}" aria-expanded="${ui.jOpen==='m'+p}"`,end:mvIcon(p,l.lines||null),dn:!!x.l,right:x.l?tkBtn(true,`data-act="mzUn" data-n="${l.n}"`,'Undo page '+p):`<button class="rmb" data-act="mxRm" data-i="${x.i}" aria-label="Remove page ${p}">✕</button>`})};
   amt=amt&&!w.extra;
-  const info=foldList('mz',items,x=>!!x.l||(!!x.w&&!!w.dn),x=>!x.w?oth(x):pRow({gl:w.pages.length===1?(w.lines||[1,PL(p0)]):[1,PL(p0)],pl:PL(p0),t:PT(w.pages,w.pages.length===1?w.lines:null),sub:esc(names.join(' – ')),mb:{n:1,cur:1,done:!!w.dn},end:mv,dn:!!w.dn,on:!w.dn,right:rgBtn(zc,zt,!!w.dn,w.dn?'data-act="mzClear"':'data-act="mzDone"',w.dn?'Undo memorized':'Mark memorized')}))+(amt?`<div class="amtl"><span>Amount <b>${amtOpt(per)}</b></span><button class="lnk amtch" data-act="amtTog" aria-expanded="${!!ui.amtOpen}">${ui.amtOpen?'Cancel':'Change'}</button></div>${ui.amtOpen?`<label class="amtc2"><select id="day-amt" aria-label="Amount for today">${amtList(per).map(k=>`<option value="${k}" ${per===k?'selected':''}>${amtOpt(k)}${k===normAmt(st.ppd)?' · usual':''}</option>`).join('')}</select><i aria-hidden="true">▾</i></label>`:''}`:'')
+  const info=foldList('mz',items,x=>!!x.l||(!!x.w&&!!w.dn),x=>!x.w?oth(x):pRow({gl:w.pages.length===1?(w.lines||[1,PL(p0)]):[1,PL(p0)],pl:PL(p0),t:PT(w.pages,w.pages.length===1?w.lines:null),sub:esc(names.join(' – ')),j:{g:0,i:1,done:!!w.dn,k:'m0'},sel:`data-act="jTog" data-k="m0" aria-expanded="${ui.jOpen==='m0'}"`,end:mv,dn:!!w.dn,on:!w.dn,right:rgBtn(zc,zt,!!w.dn,w.dn?'data-act="mzClear"':'data-act="mzDone"',w.dn?'Undo memorized':'Mark memorized')}))+(amt?`<div class="amtl"><span>Amount <b>${amtOpt(per)}</b></span><button class="lnk amtch" data-act="amtTog" aria-expanded="${!!ui.amtOpen}">${ui.amtOpen?'Cancel':'Change'}</button></div>${ui.amtOpen?`<label class="amtc2"><select id="day-amt" aria-label="Amount for today">${amtList(per).map(k=>`<option value="${k}" ${per===k?'selected':''}>${amtOpt(k)}${k===normAmt(st.ppd)?' · usual':''}</option>`).join('')}</select><i aria-hidden="true">▾</i></label>`:''}`:'')
 ;
   return topCard('Memorize','new',dl.length,Math.max(1,dl.length+(w.dn?0:1)+rest.length),w.dn?`<button class="all" data-act="mzClear">Clear all</button>`:w.done||!w.pages.length?'':`<button class="all" data-act="mzDone">Mark all</button>`,'','',1)+info+`${it&&itemShared(it)&&!w.lines?`<p class="mz-note">Only the ${esc(itemName(it))} part of this page.</p>`:''}
 `}
@@ -828,7 +839,7 @@ function addSheet(){const a=ui.add;if(!a)return '';const lad=pageLadder(),tgt=se
   let q='',tx='';
   if(a.to==='new'){tx=`Memorize ${ps.length>1?'these pages':'this page'} today: recite ${tm(dayOneReps()||DEF_REPS)}. Strengthen starts tomorrow.`}
   else if(a.to==='lock'){const r=lad.slice(k-1);tx=`Recite ${tm(r[0])} today${r[1]?', '+tm(r[1])+' tomorrow':''}${r.length>2?', and so on for '+dl(r.length):''}. Then it moves to Seal.`;
-    q=`<div class="label">Which day is it on?</div><div class="seg3">${lad.map((c,i)=>`<button class="${k===i+1?'on':''}" data-act="addSet" data-k="k" data-v="${i+1}" aria-pressed="${k===i+1}">Day ${i+1}</button>`).join('')}</div>`}
+    q=`<div class="label">Which day is it on?</div><div class="seg3">${lad.map((c,i)=>`<button class="${k===i+1?'on':''}" data-act="addSet" data-k="k" data-v="${i+1}" aria-pressed="${k===i+1}">Day ${i+1} · ${c}×</button>`).join('')}</div>`}
   else if(a.to==='recent'){tx=`Recite once a day for ${dl(tgt-d+1)}, starting today. Then it moves to Revise.`;
     q=`<div class="label">Which day is it on?</div><div class="ad-st"><button class="pm mn" data-act="addSet" data-k="day" data-v="${d-1}" ${d<=1?'disabled':''} aria-label="Earlier day">−</button><b>Day ${d}</b><button class="pm mn" data-act="addSet" data-k="day" data-v="${d+1}" ${d>=tgt?'disabled':''} aria-label="Later day">+</button><span>of ${tgt}</span></div>`}
   else tx='For pages you already know well. They join your Revise cycle.';
@@ -917,7 +928,7 @@ function fxKeys(){const m=new Map(),ap=document.getElementById('app'),main=ap&&a
   main.querySelectorAll('.rpi,.fold').forEach(e=>add(e.classList[0],e));
   [...main.children].forEach(e=>{if(!e.matches('.prl,.tiles,.rpl,.tile,.pr2,.fold'))add('box:'+e.tagName+(e.classList[0]||''),e)});
   const n=ap.querySelector('.nxbar');if(n&&n.childElementCount)add('next',n);return m}
-const FX_IN='.rpb,.tbd,.amtc2,.confirm,.gridp';
+const FX_IN='.jd,.rpb,.tbd,.amtc2,.confirm,.gridp';
 function fxBefore(){if(fxOff())return null;try{const ap=document.getElementById('app');const rects=new Map();fxKeys().forEach((e,k)=>rects.set(k,{r:e.getBoundingClientRect(),e,big:e.classList.contains('big')}));
   const ring=e=>e?getComputedStyle(e).strokeDashoffset:null,on=document.querySelector('#nav button.on');
   return {scr:fxScr.at,rects,sw:[...ap.querySelectorAll('.sw')].map(e=>e.classList.contains('on')),seg:[...ap.querySelectorAll('.seg')].map(e=>{const o=e.querySelector('.on');return o?o.textContent:null}),sheet:ap.querySelector('#help,#addsh'),bring:ring(ap.querySelector('.bring .fg')),sum:ring(ap.querySelector('.tsum .fg')),ins:ap.querySelectorAll(FX_IN).length,nav:on&&on.getBoundingClientRect().left,y:scrollY}}catch(e){return null}}
@@ -999,7 +1010,7 @@ function act(a,d){const rBefore=a==='revChk'||a==='revAll'||a==='mis'?plan().por
     case 'lockTog':S.settings.lockLate=!S.settings.lockLate;refreshDone();save();render();return;
 
 case 'sset':ui.seqAsk=null;ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';render();window.scrollTo(0,0);return;
-    case 'tab':hideToast();ui.help=null;ui.seqAsk=null;ui.sset=null;ui.tab=d.v;ui.ahead=ui.amtOpen=ui.wkAdd=false;ui.confirmReset=false;ui.msg='';ui.pendingImport=null;changed=false;render();window.scrollTo(0,0);return;
+    case 'tab':hideToast();ui.help=null;ui.jOpen=null;ui.seqAsk=null;ui.sset=null;ui.tab=d.v;ui.ahead=ui.amtOpen=ui.wkAdd=false;ui.confirmReset=false;ui.msg='';ui.pendingImport=null;changed=false;render();window.scrollTo(0,0);return;
     case 'openStep':ui.openStep[p]=+d.i;render();return;
     case 'foldTog':ui.fold={...(ui.fold||{}),[d.v]:!(ui.fold||{})[d.v]};render();return;
     case 'amtTog':ui.amtOpen=!ui.amtOpen;render();return;
@@ -1018,7 +1029,8 @@ case 'sset':ui.seqAsk=null;ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';ren
     case 'stepAddStd':{const sd=STEP_STD.find(q=>q[0]===d.id);if(!sd||st.steps.some(z=>z.id===d.id))return;const z={id:d.id,on:true,req:true,count:sd[2]},ord=STEP_STD.map(q=>q[0]),oi=ord.indexOf(d.id),at=st.steps.findIndex(q=>ord.indexOf(q.id)>oi);if(at>=0)st.steps.splice(at,0,z);else st.steps.push(z);break}
 case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.value||'').trim();if(!v)return;st.steps.push({id:'c'+Date.now().toString(36),custom:true,label:v.slice(0,80),on:true,req:true,count:1});break}
     case 'complete':{const tp=workTarget();if(tp.done||!tp.pages.length)return;{if(status().locked)return}const L={n:Math.max(0,...S.lessons.map(l=>+l.n||0))+1,pages:tp.pages.slice(),date:tp.date,at:Date.now()};if(tp.keys&&tp.keys.length)L.keys=tp.keys.slice();if(tp.lines)L.lines=tp.lines.slice();if(tp.extra){L.manual=1;L.mx=1;S.mx.shift()}S.lessons.push(L);S.lessons.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.n-b.n));break}
-    case 'strOpen':ui.strOpen=d.k;render();return;
+    case 'strOpen':ui.strOpen=d.k;ui.jOpen=null;render();return;
+    case 'jTog':ui.jOpen=ui.jOpen===d.k?null:d.k;render();return;
     case 'gridTog':ui.grid=!ui.grid;render();return;
     case 'wkOpen':ui.wkOpen=+d.p;render();return;
     case 'lessonRm':{const n=+d.n;S.lessons=S.lessons.filter(l=>+l.n!==n||!l.manual);delete S.cc[n];ITEMS=null;reviseReset();refreshDone();save();render();return;}

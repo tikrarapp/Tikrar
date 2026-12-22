@@ -1144,6 +1144,21 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 .flb.off .flt{background:color-mix(in srgb,var(--c) 30%,var(--surface));color:color-mix(in srgb,var(--muted) 70%,var(--surface))}
 .flb.off .fld{background:color-mix(in srgb,var(--c) 5%,var(--surface));color:color-mix(in srgb,var(--muted) 60%,var(--surface))}
 #help .hs-next{margin:0;padding:12px 14px;border-radius:var(--r2);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--hc)}
+/* the strip on each page row, and its details */
+.jst{display:flex;gap:4px;flex:1;min-width:0}.jst>span{display:flex;gap:2px}.jst i{flex:1;height:8px;background:var(--c);opacity:.2}
+.jst i:first-child{border-top-left-radius:3px;border-bottom-left-radius:3px}.jst i:last-child{border-top-right-radius:3px;border-bottom-right-radius:3px}
+.jst i.p,.jst i.t{opacity:1}.jst i.t{background:var(--ring);border-radius:3px;box-shadow:0 0 0 1.5px var(--surface),0 0 0 3px var(--ring);position:relative}.jst i.t.dn{box-shadow:none}
+:root[data-eff="dark"] .jst i{background:color-mix(in srgb,var(--c) 70%,#fff);opacity:.22}:root[data-eff="dark"] .jst i.p{opacity:1}:root[data-eff="dark"] .jst i.t{opacity:1;background:var(--ring)}
+.jrw{display:flex;align-items:center;gap:10px;margin-top:8px}.jrw small{font-size:var(--t1);color:var(--muted);white-space:nowrap;min-width:52px;text-align:right}.jrw small i{font-style:normal;opacity:.7}.pr2.dn .jrw small{color:var(--done-ink)}
+.jd{border:1px solid var(--line);border-radius:var(--r1);background:var(--surface);padding:14px 12px 12px}.jd .jst i{height:18px}
+.jbs{display:flex;gap:6px;margin-top:14px}.jbs>div{flex:1;min-width:0;border-radius:var(--r2);overflow:hidden;text-align:center;font-size:var(--t1);line-height:1.3;background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+.jbs b{display:block;background:var(--c);color:#F6F3EC;padding:4px 1px}.jbs span{display:block;padding:4px 1px 5px}.jbs .cur{box-shadow:0 0 0 2px var(--ring)}
+.jbs .off b{background:color-mix(in srgb,var(--c) 34%,var(--surface));color:var(--ink)}.jbs .off span{color:var(--muted)}
+:root[data-eff="dark"] .jbs>div{background:color-mix(in srgb,var(--c) 30%,var(--surface))}
+.jd p{margin:12px 2px 0;font-size:var(--t1);color:var(--muted)}.jd p b{color:var(--ink)}
+/* today's breakdown: one font, one size */
+#app .tsum .tbd li span,#app .tsum .tbd li b{font-family:var(--f-body);font-size:var(--t2);font-weight:400;line-height:1.3;color:var(--ink);margin:0}
+#app .tsum .tbd li em{font-size:var(--t1);font-weight:400}#app .tsum .tbd li b{font-variant-numeric:tabular-nums}
 </style>
 
 <div class="wrap" id="app"></div>
