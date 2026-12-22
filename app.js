@@ -167,7 +167,7 @@ function ccBefore(key,lg){return (S.cc[key]||0)-(lg&&lg.conn&&lg.conn[key]?1:0)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=135;
+const APPV=136;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -185,10 +185,21 @@ function mvCtxInfo(c){if(!c)return null;const [ty,a,b]=String(c).split(':');try{
   if(ty==='y'){const x=plan().recent.find(q=>q.key===a);if(!x)return null;return{step:2,label:'Strengthen · '+itemTitle(x).replace(/^Page /,'p. '),n:x.count,t:x.target,done:x.doneToday,plus:['y',{k:a}],minus:['yUndo',{k:a}]}}
   if(ty==='inc'){const z=stepState(+a,S.settings).find(q=>q.id===b);if(!z)return null;return{step:1,label:'Memorize · '+(z.label||STEP_SHORT[z.id]||'Repeat'),n:z.val,t:z.count,done:z.done,plus:['inc',{p:a,id:b}],minus:['dec',{p:a,id:b}]}}
   if(ty==='wk'){const x=wkItems().find(q=>q.p===+a);if(!x)return null;return{step:0,label:'Weak · p. '+a,n:x.count,t:x.target,done:x.doneToday,plus:['wkClean',{p:a}],minus:['wkUndo',{p:a}]}}
+  const q=mvTicks(c);if(q){const i=q.findIndex(x=>x.ctx===c);if(i>=0)return{tick:1,n:q.filter(x=>x.done).length,t:q.length,done:q[i].done,plus:q[i].act,minus:q[i].act}}
   }catch(e){}return null}
-function mvCnt(){const el=document.getElementById('mv-cnt');if(!el||!ui.mv)return;const c=mvCtxInfo(ui.mv.ctx);if(!c){el.hidden=true;el.innerHTML='';return}el.hidden=false;
-  const r=17,C=2*Math.PI*r,f=Math.min(1,c.n/Math.max(1,c.t));
-  el.className='mv-cnt2';el.innerHTML=`<button class="mvu" data-act="mvMinus" ${c.n>0?'':'disabled'} aria-label="Undo">↶</button><button class="mvt ${c.done?'dn':''}" data-act="mvPlus" ${c.done?'disabled':''} aria-label="Add one, ${c.n} of ${c.t}"><span class="num"><b>${c.done?'✓ ':''}${c.n}</b> / ${c.t}</span><i style="width:${Math.round(f*100)}%"></i></button>`}
+/* Every Seal or Revise page due today, in list order, for ticking in the mushaf view. */
+function mvTicks(c){const ty=String(c).split(':')[0],P=plan();
+  if(ty==='c'){const lg=log();return P.conn.slice().sort((a,b)=>Math.min(...a.pages)-Math.min(...b.pages)||((a.lines||[0])[0]-(b.lines||[0])[0])).map(l=>({ctx:'c:'+l.n,p:Math.min(...l.pages),ln:l.lines||null,done:!!lg.conn[l.n],act:['conn',{n:String(l.n)}]}))}
+  if(ty==='r'&&(!P.rDone||ui.ahead))return P.portion.map(p=>({ctx:'r:'+p,p,ln:P.oln.get(p)||null,done:!!S.revTicks[p],act:['revChk',{p:String(p)}]}));
+  return null}
+/* Tick the page on screen, then open the next one still due; close when none is left. */
+function mvTick(){const c=ui.mv.ctx;if(Date.now()-(ui.mv.at||0)<450)return;const q=mvTicks(c),i=q.findIndex(x=>x.ctx===c),nx=q.slice(i+1).concat(q.slice(0,i)).find(x=>!x.done);if(!nx)mvClose();act(...q[i].act);
+  if(nx){mvOpen(nx.p,nx.ln&&!(nx.ln[0]<=1&&nx.ln[1]>=PL(nx.p))?nx.ln:null,nx.ctx);ui.mv.at=Date.now();ui.mv.prev=q[i];mvCnt()}}
+function mvUntick(){const c=ui.mv.ctx,q=mvTicks(c),me=q.find(x=>x.ctx===c),b=me.done?me:q.find(x=>ui.mv.prev&&x.ctx===ui.mv.prev.ctx&&x.done);if(!b)return;act(...b.act);if(b!==me)mvOpen(b.p,b.ln&&!(b.ln[0]<=1&&b.ln[1]>=PL(b.p))?b.ln:null,b.ctx);mvCnt()}
+function mvCnt(){const el=document.getElementById('mv-cnt');if(!el||!ui.mv)return;const c=mvCtxInfo(ui.mv.ctx);if(!c||(c.tick&&ui.mv.p!==ui.mv.orig)){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+  const f=Math.min(1,c.n/Math.max(1,c.t));
+  el.className='mv-cnt2';if(c.tick){el.innerHTML=`<button class="mvu" data-act="mvMinus" ${c.done||ui.mv.prev?'':'disabled'} aria-label="Undo">↶</button><button class="mvt ${c.done?'dn':''}" data-act="mvPlus" ${c.done?'disabled':''}><span class="num">✓ Recited · ${c.n} of ${c.t}</span><i style="width:${Math.round(f*100)}%"></i></button>`;ckFix(el);return}
+  el.innerHTML=`<button class="mvu" data-act="mvMinus" ${c.n>0?'':'disabled'} aria-label="Undo">↶</button><button class="mvt ${c.done?'dn':''}" data-act="mvPlus" ${c.done?'disabled':''} aria-label="Add one, ${c.n} of ${c.t}"><span class="num"><b>${c.done?'✓ ':''}${c.n}</b> / ${c.t}</span><i style="width:${Math.round(f*100)}%"></i></button>`}
 function mvOpen(p,ln,ctx){ui.mv={p,orig:p,ln:ln||null,focus:!!ln,test:false,shown:0,ctx:ctx||null};document.documentElement.style.overflow='hidden';mvRender()}
 function mvClose(){ui.mv=null;document.documentElement.style.overflow='';const el=document.getElementById('mv');if(el){el.hidden=true;el.innerHTML=''}}
 function mvRange(m){return m.p===m.orig&&m.ln&&m.focus?m.ln:null}
@@ -587,13 +598,13 @@ function rgBtn(v,of,on,act,lbl){if(on)return tkBtn(on,act,lbl);const r=17,C=2*Ma
 function tkBtn(on,act,lbl){return `<button class="tk2 ${on?'on':''}" ${act} aria-label="${lbl}">✓</button>`}
 function sealRows(sorted,P,lg){const tg=P.tgt;
   const row=l=>{const p=Math.min(...l.pages),on=!!lg.conn[l.n],d=Math.min(tg-1,ccBefore(l.n,lg))+1;
-    return pRow({gl:l.lines||[1,PL(p)],pl:PL(p),t:PT(l.pages,l.lines),sub:(on&&d>=tg?'<b class="dy grad">Joins Revise Tomorrow ↻</b>':SN(ownerSurah(p,l.keys&&l.keys[0]))),mb:{n:tg,cur:d,done:on},end:misBtn(l.pages)+mvIcon(p,l.lines||null),right:tkBtn(on,`data-act="conn" data-n="${l.n}"`,'Mark page '+range(l.pages)+' recited'),dn:on})};
+    return pRow({gl:l.lines||[1,PL(p)],pl:PL(p),t:PT(l.pages,l.lines),sub:(on&&d>=tg?'<b class="dy grad">Seal complete · Moves to Revise</b>':SN(ownerSurah(p,l.keys&&l.keys[0]))),mb:{n:tg,cur:d,done:on},end:misBtn(l.pages)+mvIcon(p,l.lines||null,'c:'+l.n),right:tkBtn(on,`data-act="conn" data-n="${l.n}"`,'Mark page '+range(l.pages)+' recited'),dn:on})};
   return foldList('seal',sorted,l=>!!lg.conn[l.n],row)}
 /* Page list where finished pages fold into one "✓ N done" line at the top (tap to show/hide). */
 function foldList(key,items,isDone,row){const done=items.filter(isDone),open=items.filter(x=>!isDone(x)),O=ui.fold||{},show=!!O[key];
   const head=done.length?`<button class="fold" data-act="foldTog" data-v="${key}" aria-expanded="${show}"><b class="gk">✓</b><span>${done.length} done</span><i>${show?'Hide ▴':'Show ▾'}</i></button>`:'';
   return `<div class="prl">${head}${show?done.map(row).join(''):''}${open.map(row).join('')}</div>`}
-function revRows(ps,P,key='rev'){return foldList(key,ps,p=>!!S.revTicks[p],p=>{const ol=P.oln.get(p)||null,on=!!S.revTicks[p];return pRow({gl:ol||[1,PL(p)],pl:PL(p),t:PT([p],ol),sub:SN(surahOf(p)),end:mvIcon(p,ol)+misBtn([p]),right:tkBtn(on,`data-act="revChk" data-p="${p}"`,'Mark page '+p+' recited'),dn:on})})}
+function revRows(ps,P,key='rev'){return foldList(key,ps,p=>!!S.revTicks[p],p=>{const ol=P.oln.get(p)||null,on=!!S.revTicks[p];return pRow({gl:ol||[1,PL(p)],pl:PL(p),t:PT([p],ol),sub:SN(surahOf(p)),end:mvIcon(p,ol,'r:'+p)+misBtn([p]),right:tkBtn(on,`data-act="revChk" data-p="${p}"`,'Mark page '+p+' recited'),dn:on})})}
 function vProgress(){
   const P=plan(),mem=memorizedSet(),tp=todaysPages();
   const fresh=new Set([...[].concat(...P.recent.map(x=>x.l.pages)),...(tp.done?tp.pages:[])]);
@@ -681,7 +692,7 @@ function vSettings(){
   const kn=priorSet().size;
   return band('Settings','Your plan and the app','⚙')
    +`<div class="sgt">Your plan</div>`
-   +`<section class="card sgc"><div class="sgl">Memorization order</div><div class="seg">${[['nas','An-Nas → Al-Baqarah'],['baqarah','Al-Baqarah → An-Nas']].map(q=>`<button class="${(F?'baqarah':'nas')===q[0]?'on':''}" data-act="selSet" data-for="set-seqDir" data-v="${q[0]}" aria-pressed="${(F?'baqarah':'nas')===q[0]}">${q[1]}</button>`).join('')}</div><select id="set-seqDir" data-set="seqDir" hidden><option value="nas" ${F?'':'selected'}>nas</option><option value="baqarah" ${F?'selected':''}>baqarah</option></select></section>`
+   +`<section class="card sgc"><div class="sgl">Memorization order</div><div class="seg">${[['nas','An-Nas → Al-Baqarah'],['baqarah','Al-Baqarah → An-Nas']].map(q=>`<button class="${(F?'baqarah':'nas')===q[0]?'on':''}" data-act="seqAsk" data-v="${q[0]}" aria-pressed="${(F?'baqarah':'nas')===q[0]}">${q[1]}</button>`).join('')}</div><select id="set-seqDir" data-set="seqDir" hidden><option value="nas" ${F?'':'selected'}>nas</option><option value="baqarah" ${F?'selected':''}>baqarah</option></select>${ui.seqAsk?`<div class="confirm" style="margin-top:12px">Change to ${ui.seqAsk==='baqarah'?'Al-Baqarah → An-Nas':'An-Nas → Al-Baqarah'}? Your next page to memorize will change.<div class="row"><button class="btn warn" data-act="seqYes">Change order</button><button class="btn" data-act="seqNo">Cancel</button></div></div>`:''}</section>`
    +`<section class="card sgc"><div class="sgl">Daily memorization amount</div><div class="seg">${AM.map(k=>`<button class="${k===cur?'on':''}" data-act="ppdSet" data-v="${k}" aria-pressed="${k===cur}">${aS(k)}</button>`).join('')}</div><div class="efin"><span>Estimated finish</span><b>${projection()}</b></div></section>`
    +`<div class="mgrp"><div class="mlist">`+item('start','Already memorized',esc(known)+(kn?' · '+kn+' page'+(kn===1?'':'s'):''))
      +item('rep','Repetitions',INT_N[ik]+' · '+[dayOneReps()].concat(lad).map(c=>c+'×').join(' · ')+' · Seal '+sealDays()+(sealDays()===1?' day':' days'))+`</div></div>`
@@ -879,8 +890,8 @@ function act(a,d){const rBefore=a==='revChk'||a==='revAll'||a==='mis'?plan().por
   switch(a){
     case 'lockTog':S.settings.lockLate=!S.settings.lockLate;refreshDone();save();render();return;
 
-case 'sset':ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';render();window.scrollTo(0,0);return;
-    case 'tab':hideToast();ui.help=null;ui.sset=null;ui.tab=d.v;ui.ahead=ui.amtOpen=ui.wkAdd=false;ui.confirmReset=false;ui.msg='';ui.pendingImport=null;changed=false;render();window.scrollTo(0,0);return;
+case 'sset':ui.seqAsk=null;ui.sset=d.v||null;ui.confirmReset=false;ui.msg='';render();window.scrollTo(0,0);return;
+    case 'tab':hideToast();ui.help=null;ui.seqAsk=null;ui.sset=null;ui.tab=d.v;ui.ahead=ui.amtOpen=ui.wkAdd=false;ui.confirmReset=false;ui.msg='';ui.pendingImport=null;changed=false;render();window.scrollTo(0,0);return;
     case 'openStep':ui.openStep[p]=+d.i;render();return;
     case 'foldTog':ui.fold={...(ui.fold||{}),[d.v]:!(ui.fold||{})[d.v]};render();return;
     case 'amtTog':ui.amtOpen=!ui.amtOpen;render();return;
@@ -905,6 +916,9 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'lessonRm':{const n=+d.n;S.lessons=S.lessons.filter(l=>+l.n!==n||!l.manual);delete S.cc[n];ITEMS=null;reviseReset();refreshDone();save();render();return;}
     case 'priorRm':{const st=S.settings;st.prior=(st.prior||'').split(/[,\s]+/).filter(t=>t&&t!==d.v).join(', ');ITEMS=null;refreshDone();save();render();return;}
     case 'repOpen':ui.repOpen=ui.repOpen===d.v?'':d.v;render();return;
+    case 'seqAsk':ui.seqAsk=d.v===(st.seqDir||'nas')?null:d.v;render();return;
+    case 'seqNo':ui.seqAsk=null;render();return;
+    case 'seqYes':{const v=ui.seqAsk;ui.seqAsk=null;if(v)act('selSet',{for:'set-seqDir',v});return}
     case 'selSet':{const el=document.getElementById(d.for);if(el){el.value=d.v;el.dispatchEvent(new Event('change',{bubbles:true}))}return;}
     case 'ppdSet':S.settings.ppd=normAmt(d.v);refreshDone();save();render();return;
     case 'nudge':{const el=document.getElementById(d.for);if(el){const v=(parseInt(el.value,10)||0)+(+d.d);el.value=Math.max(+el.min||1,Math.min(+el.max||999,v));el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}return;}
@@ -920,7 +934,7 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'ladRm':{const a=st.ladder||(st.ladder=DEF_LADDER.slice());if(a.length>1){freezeGraduates();a.splice(+d.i,1)}break}
     case 'wladRm':{const a=st.weakLad||(st.weakLad=DEF_WEAK.slice());if(a.length>1)a.splice(+d.i,1);break}
     case 'wladAdd':{const a=st.weakLad||(st.weakLad=DEF_WEAK.slice());if(a.length<7)a.push(Math.max(1,Math.ceil(a[a.length-1]/2)));break}
-    case 'conn':{const lg=log();const n=d.n;if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}else{const P0=plan(),l0=P0.conn.find(x=>String(x.n)===String(n));if(l0&&Math.min(P0.tgt-1,ccBefore(l0.n,lg))+1>=P0.tgt)setTimeout(()=>toast((l0.pages.length>1?'Pages ':'Page ')+range(l0.pages)+' · Joins Revise Tomorrow ↻'),30);lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}break}
+    case 'conn':{const lg=log();const n=d.n;if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}else{const P0=plan(),l0=P0.conn.find(x=>String(x.n)===String(n));if(l0&&Math.min(P0.tgt-1,ccBefore(l0.n,lg))+1>=P0.tgt)setTimeout(()=>toast((l0.pages.length>1?'Pages ':'Page ')+range(l0.pages)+' · Seal complete · Moves to Revise'),30);lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}break}
     case 'connAll':{const lg=log(),P=plan();const all=P.conn.every(l=>lg.conn[l.n]);P.conn.forEach(l=>{const n=l.n;if(all){if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}}else if(!lg.conn[n]){lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}});break}
 case 'help':ui.help=d.v;render();return;
 case 'helpClose':ui.help=null;render();return;
@@ -945,7 +959,7 @@ case 'helpClose':ui.help=null;render();return;
     case 'revJuzMode':{if(d.v==='all')delete st.revJuz;else if(!Array.isArray(st.revJuz)){const mem=memorizedSet();st.revJuz=JUZ.map((_,i)=>i+1).filter(j=>[...mem].some(p=>juzOf(p)===j))}reviseReset();refreshDone();save();render();return}
     case 'revJuzTog':{const j=+d.v;if(!Array.isArray(st.revJuz))return;st.revJuz=st.revJuz.includes(j)?st.revJuz.filter(x=>x!==j):st.revJuz.concat(j).sort((x,y)=>x-y);reviseReset();refreshDone();save();render();return}
     case 'mv':{const ln=d.ln?d.ln.split('-').map(Number):null;mvOpen(p,ln&&ln.length===2&&!(ln[0]<=1&&ln[1]>=PL(p))?ln:null,d.ctx||null);return}
-    case 'mvPlus':case 'mvMinus':{const c=ui.mv&&mvCtxInfo(ui.mv.ctx);if(!c)return;const [aa,dd]=a==='mvPlus'?c.plus:c.minus;if(a==='mvPlus'&&c.done)return;act(aa,dd);mvCnt();return}
+    case 'mvPlus':case 'mvMinus':{const c=ui.mv&&mvCtxInfo(ui.mv.ctx);if(!c)return;if(c.tick){if(a==='mvPlus'){if(!c.done)mvTick()}else mvUntick();return}const [aa,dd]=a==='mvPlus'?c.plus:c.minus;if(a==='mvPlus'&&c.done)return;act(aa,dd);mvCnt();return}
     case 'mvClose':mvClose();return;
     case 'mvZoom':{const zs=[1,1.25,1.5,1.75];st.mvZoom=zs[(zs.indexOf(mvZ())+1)%zs.length];save();mvRender();return}
     case 'mvGo':mvGo(+d.dir);return;
@@ -1034,7 +1048,7 @@ document.addEventListener('change',e=>{
   if(el.dataset.set==='ppd'){S.settings.ppd=normAmt(el.value);refreshDone();save();render();return}const k=el.dataset.set,st=S.settings;
   if(k==='mvTheme')st.mvTheme=['light','dark'].includes(el.value)?el.value:'auto';
   else if(k==='theme'){st.theme=['light','dark'].includes(el.value)?el.value:'auto';applyTheme()}
-  else if(k==='seqDir'){const nv=el.value==='baqarah'?'baqarah':'nas';if(nv!==(st.seqDir||'nas')){const ps=[...priorSet()].sort((x,y)=>x-y),rg=[];ps.forEach(q=>{const r=rg[rg.length-1];if(r&&r[1]===q-1)r[1]=q;else rg.push([q,q])});st.prior=rg.map(r=>r[0]===r[1]?''+r[0]:r[0]+'-'+r[1]).join(', ');st.priorTo=0;st.priorPart=0;st.seqDir=nv;ITEMS=null;if(nv==='baqarah'&&!priorSet().has(1)&&!S.lessons.length)st.priorTo=1}}
+  else if(k==='seqDir'){const nv=el.value==='baqarah'?'baqarah':'nas';const bk=S.seqBack;if(nv!==(st.seqDir||'nas')&&bk&&bk.dir===nv&&bk.a===(st.prior||'')+'|'+(st.priorTo||0)+'|'+(st.priorPart||0)){Object.assign(st,{seqDir:nv,prior:bk.prior,priorTo:bk.priorTo,priorPart:bk.priorPart});delete S.seqBack;ITEMS=null}else if(nv!==(st.seqDir||'nas')){const was={dir:st.seqDir||'nas',prior:st.prior||'',priorTo:st.priorTo||0,priorPart:st.priorPart||0};const ps=[...priorSet()].sort((x,y)=>x-y),rg=[];ps.forEach(q=>{const r=rg[rg.length-1];if(r&&r[1]===q-1)r[1]=q;else rg.push([q,q])});st.prior=rg.map(r=>r[0]===r[1]?''+r[0]:r[0]+'-'+r[1]).join(', ');st.priorTo=0;st.priorPart=0;st.seqDir=nv;ITEMS=null;if(nv==='baqarah'&&!priorSet().has(1)&&!S.lessons.length)st.priorTo=1;S.seqBack={...was,a:(st.prior||'')+'|'+(st.priorTo||0)+'|'+(st.priorPart||0)}}}
   else{if(k==='priorTo')st.priorPart=0;
   const lim={dayStart:[0,6],priorTo:[0,114],priorPart:[0,300],connTarget:[1,60]}[k];if(!lim)return;let v=parseInt(el.value,10);if(isNaN(v))v=DEF[k];v=Math.max(lim[0],Math.min(lim[1],v));if(k==='connTarget')freezeGraduates();st[k]=v}
   refreshDone();save();render();
