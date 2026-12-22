@@ -36,7 +36,7 @@
   --bg:#0B1410; --surface:#12201A; --sunk:#0E1A15; --ink:#F3F0E9; --muted:#A3ADA7; --line:#1C2E26;
   --green:#A2D1BD; --green-ink:#0B1410; --green-soft:#17291F; --gold:#D4AF37; --gold-soft:#2A2414;
   --pri:#2F6E58; --pri-ink:#F4F1EA; --tick:#D4AF37; --tick-ink:#1A1405;
-  --ring:#D4AF37; --track:#182A22; --done-bg:rgba(212,175,55,.12); --done-ink:#D4AF37; --done-line:rgba(212,175,55,.4);
+  --ring:#D4AF37; --track:#2A4337; --done-bg:rgba(212,175,55,.12); --done-ink:#D4AF37; --done-line:rgba(212,175,55,.4);
   --help-bg:#F4F1EA; --help-ink:#1C1C18; --help-muted:#5E6661; --help-line:#E5E0D5; 
   --danger:#FFB4AB; --danger-soft:#3A1F1C; --ok:#A2D1BD;
   --c-none:#182A22;  --c-conn:#A2D1BD; --c-new:#D4AF37;
@@ -47,7 +47,7 @@
   --bg:#0B1410; --surface:#12201A; --sunk:#0E1A15; --ink:#F3F0E9; --muted:#A3ADA7; --line:#1C2E26;
   --green:#A2D1BD; --green-ink:#0B1410; --green-soft:#17291F; --gold:#D4AF37; --gold-soft:#2A2414;
   --pri:#2F6E58; --pri-ink:#F4F1EA; --tick:#D4AF37; --tick-ink:#1A1405;
-  --ring:#D4AF37; --track:#182A22; --done-bg:rgba(212,175,55,.12); --done-ink:#D4AF37; --done-line:rgba(212,175,55,.4);
+  --ring:#D4AF37; --track:#2A4337; --done-bg:rgba(212,175,55,.12); --done-ink:#D4AF37; --done-line:rgba(212,175,55,.4);
   --help-bg:#F4F1EA; --help-ink:#1C1C18; --help-muted:#5E6661; --help-line:#E5E0D5; 
   --danger:#FFB4AB; --danger-soft:#3A1F1C; --ok:#A2D1BD;
   --c-none:#182A22;  --c-conn:#A2D1BD; --c-new:#D4AF37;
@@ -1115,6 +1115,19 @@ b,strong,h1,h2,h3,h4{font-weight:600}
 #app .btn,#app .go,#app .tile,#app .tk2,#app .pm,#app .mrow,#app .wkq,#app .hiw,.mv-cnt2 .mvt{transition:transform .12s ease-out}
 #app .btn:active,#app .go:active,#app .tile:not(.big):active,#app .wkq:active,#app .hiw:active,.mv-cnt2 .mvt:active{transform:scale(.98)}
 #app .tk2:active,#app .pm:active{transform:scale(.93)}
+/* v138: controls you can see, every tap answers, leftovers matched */
+#app .sw{background:var(--cb-line)}#app .sw::after{background:#fff}#app .sw.on{background:var(--pri)}
+#app .mz-pm .pm.mn,#addsh .pm.mn{border-color:var(--cb-line)}
+:root[data-eff="dark"] #app .seg button.on,:root[data-eff="dark"] #addsh .seg3 button.on,:root[data-eff="dark"] #app .seg3 button.on{background:var(--pri);color:var(--pri-ink);box-shadow:none}
+:root[data-eff="dark"] #app .wkq.due .av svg{color:#0B1410}
+.mv-cnt2 .mvt{background:var(--pri);color:var(--pri-ink)}.mv-cnt2 .mvt.dn{background:var(--done-bg);color:var(--done-ink)}
+#app .card .empty{border:0;background:none;padding:2px 0}
+#addsh .sheet2{padding-left:20px;padding-right:20px}
+#addsh .sh-h .mini{border:1px solid var(--line);background:var(--surface);border-radius:var(--r2)}
+#addsh .btn.block,.ob .btn{min-height:48px;height:48px;padding-top:0;padding-bottom:0;font-size:var(--t2);border-radius:var(--r1)}
+#app .fxr{background:linear-gradient(var(--done-bg),var(--done-bg)),var(--surface)!important;border:1px solid var(--done-line)!important;border-radius:var(--r1)!important;box-shadow:inset 4px 0 0 var(--gold)!important;overflow:hidden}
+#app .bring{transition:transform .12s ease-out}#app .bring:active:not(:disabled),#app .fold:active,#app .tsum:active{transform:scale(.98)}
+#nav button:active,#app .all:active,#app .addl:active,#app .lnk:active,#app .back:active,#app .qbtn:active,#app .mis:active,#app .mrow:active,#app .seg button:active,#app .icon-btn:active,.mv-x:active,.mv-z:active,.mv-cnt2 .mvu:active{opacity:.6}
 </style>
 
 <div class="wrap" id="app"></div>

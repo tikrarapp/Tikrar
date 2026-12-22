@@ -100,8 +100,8 @@ function hideToast(){const el=document.getElementById('toast');if(el)el.classNam
 function nextStep(tab){const s=status(),L=todaySteps(s),me=L.find(x=>x.tab===tab);if(!me)return '';const i=L.indexOf(me);
   if(me.st==='todo'){const nx=L.slice(i+1).find(x=>x.st!=='empty');return nx?`<button class="nxq" data-act="tab" data-v="${nx.tab}">Next · ${esc(nx.t)} ›</button>`:''}
   const nx=me.st==='empty'?L.slice(i+1).find(x=>x.st==='todo'):L.slice(i+1).concat(L.slice(0,i)).find(x=>x.st==='todo');
-  if(!nx&&me.st==='empty')return `<button class="btn block nxt" data-act="tab" data-v="today">Back to Today ›</button>`;
-  return nx?`<button class="btn pri block nxt" data-act="tab" data-v="${nx.tab}">Next · ${esc(nx.t)} ›</button>`:`<button class="btn pri block nxt" data-act="tab" data-v="today">Done · Back to Today ›</button>`}
+  if(!nx&&me.st==='empty')return `<button class="btn block nxt" data-act="tab" data-v="today">‹ Back to Today</button>`;
+  return nx?`<button class="btn pri block nxt" data-act="tab" data-v="${nx.tab}">Next · ${esc(nx.t)} ›</button>`:`<button class="btn pri block nxt" data-act="tab" data-v="today">Done · Back to Today</button>`}
 function ql(p,txt,ln,ctx){return `<button class="ql" data-act="mv" data-p="${p}"${ln?` data-ln="${ln[0]}-${ln[1]}"`:''}${ctx?` data-ctx="${esc(ctx)}"`:''} title="Open page ${p}">${txt}</button>`}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -167,7 +167,7 @@ function ccBefore(key,lg){return (S.cc[key]||0)-(lg&&lg.conn&&lg.conn[key]?1:0)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=137;
+const APPV=138;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -460,7 +460,7 @@ function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakL
   ${blk('revision','Revise','Day '+(tot+1)+' onward',`<li><b>Day ${tot+1}</b><span>Page ${ex} now counts as memorized and joins your revision cycle, where you review everything you have memorized ${rev}.</span></li>`,tl(0,0,1))}
   </div>
   <p class="hs-note">Each page moves along on its own. On any day you may be memorizing one page, strengthening another and sealing others. Today shows exactly what to do.</p>
-  <p class="hs-note"><b>⚑ Weak pages</b> are extra practice on top of the four steps. Tap ⚑ on any page you struggle with. Starting the next day, recite it from memory ${wl.map((c,i)=>tx(c)+' on day '+(i+1)).join(' and ')}. Then it leaves the list.</p>
+  <p class="hs-note"><b>⚑ Weak pages</b> are extra practice on top of the four steps. In Revise, tap ⚑ on any page you struggle with. Starting the next day, recite it from memory ${wl.map((c,i)=>tx(c)+' on day '+(i+1)).join(' and ')}. Then it leaves the list.</p>
   <p class="tip jtip"><span aria-hidden="true">💡</span><span><b>Tip:</b> Count only recitations completed without mistakes.</span></p>`}
 function helpSheet(){const h=ui.help&&helpContent(ui.help);if(!h)return '';
   const cur=['Memorize','Strengthen','Seal','Revise'].indexOf(h.t);
@@ -660,7 +660,7 @@ function vSettings(){
   if(sec==='full')return head('Revise','Choose which juz to revise, and where the next part starts.','long')+card('',revRange(st));
   if(sec==='look')return head('Appearance')+card('',`<div class="field"><div class="fl"><b>App theme</b></div><select id="set-theme" data-set="theme"><option value="auto" ${(st.theme||'auto')==='auto'?'selected':''}>Match my phone</option><option value="light" ${st.theme==='light'?'selected':''}>Light</option><option value="dark" ${st.theme==='dark'?'selected':''}>Dark</option></select></div><div class="field"><div class="fl"><b>Mushaf pages</b><span>Madinah mushaf · page images from the quran.com images project, as used by Quran for Android</span></div><select id="set-mvTheme" data-set="mvTheme"><option value="auto" ${(st.mvTheme||'auto')==='auto'?'selected':''}>Match the app</option><option value="light" ${st.mvTheme==='light'?'selected':''}>Light</option><option value="dark" ${st.mvTheme==='dark'?'selected':''}>Dark</option></select></div>`);
   if(sec==='demo')return head('Try a demo','Fills the app with about 2–3 weeks of sample pages so you can see how every step looks. Your own progress isn’t touched, and nothing is saved.')+card('',`<div class="row" style="margin-top:0;flex-direction:column;align-items:stretch"><button class="btn pri" data-act="demo" data-v="half">½ page a day</button><button class="btn" data-act="demo" data-v="3L">3 lines a day</button><button class="btn" data-act="demo" data-v="1">1 page a day</button></div>`);
-  if(sec==='data')return head('Backup and data','Your progress is saved on this device. Save a backup now and then so you never lose it.')+(rescueInfo()?card('Earlier progress found',`<p class="small muted" style="margin:-4px 0 10px">A copy with ${rescueInfo().pages} pages memorized was kept on this device when an update could not load it.</p><div class="row" style="margin-top:0"><button class="btn pri" data-act="rescueUse">Restore it</button></div>`):'')+card('Backup',`
+  if(sec==='data')return head('Backup and reset','Your progress is saved on this device. Save a backup now and then so you never lose it.')+(rescueInfo()?card('Earlier progress found',`<p class="small muted" style="margin:-4px 0 10px">A copy with ${rescueInfo().pages} pages memorized was kept on this device when an update could not load it.</p><div class="row" style="margin-top:0"><button class="btn pri" data-act="rescueUse">Restore it</button></div>`):'')+card('Backup',`
    <div class="row" style="margin-top:0"><button class="btn pri" data-act="exportBk">Save a backup</button><button class="btn" data-act="importPick">Restore from backup</button><input type="file" id="importFile" accept=".json,application/json" hidden></div>
    ${ui.pendingImport?`<div class="confirm" style="margin-top:10px">Replace everything here with the backup from ${esc(ui.pendingImport.when)} (${ui.pendingImport.pages} pages memorized)?<div class="row"><button class="btn warn" data-act="importYes">Replace with backup</button><button class="btn" data-act="importNo">Cancel</button></div></div>`:''}
    ${ui.msg?`<p class="small" style="margin:10px 0 0">${esc(ui.msg)}</p>`:''}`)
@@ -733,7 +733,7 @@ function wkAddSheet(){if(!ui.wkAdd)return '';const mem=memorizedSet();const ss=[
   <button class="btn pri block" data-act="wkRange">Add surah</button></div></div>`}
 function vWeakP(){const W=wkItems(TODAY(),true),t=TODAY(),now=W.filter(x=>!x.pending);
   let h=topCard('Weak pages','weak',now.filter(x=>x.doneToday).length,now.length,now.length?`<button class="all" data-act="weakAll">${now.every(x=>x.doneToday)?'Clear all':'Mark all'}</button>`:'');
-  if(!W.length)return h+`<section class="card"><div class="empty">No weak pages. Tap ⚑ on a page in Seal or Revise to add it.</div></section>`;
+  if(!W.length)return h+`<section class="card"><div class="empty">No weak pages. Tap ⚑ on a page in Revise to add it.</div></section>`;
   const tm=W.filter(x=>x.pending&&S.wk[x.p].since<=t),later=W.filter(x=>x.pending&&S.wk[x.p].since>t);
   const L=now.slice().sort((a,b)=>b.target-a.target||a.p-b.p),wv=(ui.fold||{}).wk?L:L.filter(x=>!x.doneToday),cur=wv.find(x=>x.p===ui.wkOpen)||wv.find(x=>!x.doneToday)||wv[0];
   if(L.length){h+=foldList('wk',L,x=>x.doneToday,x=>pRow({gl:[1,PL(x.p)],pl:PL(x.p),t:PT([x.p]),sub:SN(surahOf(x.p)),sel:L.length>1?`data-act="wkOpen" data-p="${x.p}" aria-pressed="${x===cur}"`:'',on:L.length>1&&x===cur,end:mvIcon(x.p,null,'wk:'+x.p)+misBtn([x.p]),right:rgBtn(x.count,x.target,x.doneToday,`data-act="wkFill" data-p="${x.p}"`,(x.doneToday?'Undo page ':'Mark page ')+x.p+' done'),dn:x.doneToday}));
@@ -872,7 +872,7 @@ function jSegs(){return{L:pageLadder().length,tg:sealDays()}}
    render() swaps the whole screen at once. fxBefore notes where things were, fxAfter moves them from there.
    Nothing here changes data, and any failure or "reduce motion" simply leaves the finished screen as is. */
 const FX_E='cubic-bezier(.22,.8,.24,1)',FX_ORD=['today','memorize','recent','connection','revision','weak','progress','settings'];
-let fxFirst=true;
+let fxFirst=true,fxTicked=null;
 function fxOff(){try{return ui.sim||!Element.prototype.animate||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}}
 function fxGo(el,fr,ms,o){return el&&el.animate(fr,{duration:ms,easing:FX_E,...o})}
 function fxKeys(){const m=new Map(),ap=document.getElementById('app'),main=ap&&ap.querySelector('main');if(!main)return m;const c={};
@@ -885,7 +885,7 @@ function fxKeys(){const m=new Map(),ap=document.getElementById('app'),main=ap&&a
 const FX_IN='.rpb,.tbd,.amtc2,.confirm,.gridp';
 function fxBefore(){if(fxOff())return null;try{const ap=document.getElementById('app');const rects=new Map();fxKeys().forEach((e,k)=>rects.set(k,{r:e.getBoundingClientRect(),e,big:e.classList.contains('big')}));
   const ring=e=>e?getComputedStyle(e).strokeDashoffset:null,on=document.querySelector('#nav button.on');
-  return {scr:fxScr.at,rects,sheet:ap.querySelector('#help,#addsh'),bring:ring(ap.querySelector('.bring .fg')),sum:ring(ap.querySelector('.tsum .fg')),ins:ap.querySelectorAll(FX_IN).length,nav:on&&on.getBoundingClientRect().left,y:scrollY}}catch(e){return null}}
+  return {scr:fxScr.at,rects,sw:[...ap.querySelectorAll('.sw')].map(e=>e.classList.contains('on')),seg:[...ap.querySelectorAll('.seg')].map(e=>{const o=e.querySelector('.on');return o?o.textContent:null}),sheet:ap.querySelector('#help,#addsh'),bring:ring(ap.querySelector('.bring .fg')),sum:ring(ap.querySelector('.tsum .fg')),ins:ap.querySelectorAll(FX_IN).length,nav:on&&on.getBoundingClientRect().left,y:scrollY}}catch(e){return null}}
 function fxScr(){return ui.tab+'|'+(ui.sset||'')+(needsSetup()?'|ob'+(ui.ob||1):'')}
 function fxGhost(node,host){node.removeAttribute('data-act');node.querySelectorAll('[data-act]').forEach(e=>e.removeAttribute('data-act'));node.setAttribute('aria-hidden','true');node.inert=true;node.style.pointerEvents='none';host.appendChild(node);return node}
 function fxAfter(b){const scr=fxScr(),was=fxScr.at;fxScr.at=scr;if(fxFirst){fxFirst=false;return}if(!b||fxOff())return;try{
@@ -911,6 +911,11 @@ function fxAfter(b){const scr=fxScr(),was=fxScr.at;fxScr.at=scr;if(fxFirst){fxFi
       const g=fxGhost(o.e,ap),q=o.r;Object.assign(g.style,{position:'fixed',left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px',margin:0,zIndex:3});
       const a=fxGo(g,[{transform:'none',clipPath:'inset(0 0 0 0 round 14px)',opacity:1},{opacity:1,offset:.9},{transform:`translate(${-dx}px,${-dy}px)`,clipPath:`inset(0 ${Math.max(0,q.width-r.width)}px ${Math.max(0,q.height-r.height)}px 0 round 14px)`,opacity:0}],300,{fill:'forwards'});a.onfinish=()=>g.remove();g.querySelectorAll('.tls,.tgo2').forEach(x=>fxGo(x,[{opacity:1},{opacity:0}],140,{fill:'forwards'}));return}
     if(Math.abs(dx)>1||Math.abs(dy)>1)fxGo(e,[{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],e.matches('.tile,.box')?320:e.matches('.pr2,.fold')?200:300)});
+  const now=fxKeys();b.rects.forEach((o,k)=>{if(!k.startsWith('row:')||now.has(k)||!fxTicked||!o.e.contains(fxTicked)||!seen(o.r))return;
+    const t=o.e.querySelector('.tk2');if(t){t.classList.add('on');if(!t.textContent.trim())t.textContent='✓'}const g=fxGhost(o.e,ap),q=o.r;g.classList.add('dn','fxr');Object.assign(g.style,{position:'fixed',left:q.left+'px',top:q.top+'px',width:q.width+'px',height:q.height+'px',margin:0,zIndex:3,boxSizing:'border-box'});
+    const a=fxGo(g,[{opacity:1},{opacity:1,offset:.5},{opacity:0}],300,{easing:'linear'});a.onfinish=()=>g.remove()});fxTicked=null;
+  document.querySelectorAll('#app .sw').forEach((e,i)=>{const o=b.sw[i];if(o!=null&&b.sw.length===document.querySelectorAll('#app .sw').length&&o!==e.classList.contains('on'))e.animate([{left:o?'21px':'3px'},{left:o?'3px':'21px'}],{duration:180,easing:FX_E,pseudoElement:'::after'})});
+  document.querySelectorAll('#app .seg').forEach((e,i)=>{const on=e.querySelector('.on'),o=b.seg[i];if(on&&o!=null&&o!==on.textContent)fxGo(on,[{backgroundColor:'rgba(0,0,0,0)'},{}],180)});
   if(ap.querySelectorAll(FX_IN).length>b.ins)ap.querySelectorAll(FX_IN).forEach(e=>fxGo(e,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],260));
   [['.bring .fg',b.bring],['.tsum .fg',b.sum]].forEach(([q,v])=>{const e=ap.querySelector(q);if(e&&v!=null){const n=getComputedStyle(e).strokeDashoffset;if(n!==v)fxGo(e,[{strokeDashoffset:v},{strokeDashoffset:n}],260)}});
   }catch(e){}}
@@ -918,12 +923,20 @@ function fxMv(kind,dir){if(fxOff())return;try{const el=document.getElementById('
   if(kind==='open')fxGo(el,[{transform:'translateY(100%)'},{transform:'none'}],340);
   else if(kind==='close'){const g=fxGhost(el.cloneNode(true),document.body);const a=fxGo(g,[{transform:'none'},{transform:'translateY(100%)'}],240,{fill:'forwards',easing:'cubic-bezier(.4,0,.8,.4)'});a.onfinish=()=>g.remove()}
   else fxGo(document.getElementById('mv-page'),[{transform:`translateX(${28*dir}px)`,opacity:0},{transform:'none',opacity:1}],260)}catch(e){}}
-function render(){const b=fxBefore();render0();if(!ui.sim)fxAfter(b)}
+let fxHoldT=0,tapLock=0;
+function fxFlush(){if(!fxHoldT)return;clearTimeout(fxHoldT);fxHoldT=0;render(true)}
+/* The last count of a page: fill the ring where it is, show it for a moment, then draw the next screen.
+   The count itself is saved straight away; only the drawing waits. Extra taps are ignored so they can't land on the next page. */
+function fxFinish(b){const r=document.querySelector('#app .bring'),n=r&&r.querySelector('.num'),of=r&&+((r.getAttribute('aria-label')||'').match(/of (\d+)/)||[])[1];if(!n||+n.textContent+1<of)return false;
+  tapLock=Date.now()+480;if(fxOff())return false;n.textContent=of;const l=r.querySelector('.c>span'),f=r.querySelector('.fg');if(l)l.textContent='Done';if(f){f.getAnimations().forEach(x=>x.cancel());f.setAttribute('stroke-dashoffset','0')}fxHoldT=setTimeout(fxFlush,320);return true}
+function render(held){if(fxHoldT)return;const b=fxBefore();if(b&&held===true)b.bring=null;render0();
+  if(ui.tTop){ui.tTop=0;const t=document.querySelector('#app .tile.big');if(t){const y=t.getBoundingClientRect().top;if(y<0)scrollTo(0,Math.max(0,scrollY+y-16))}}
+  if(!ui.sim)fxAfter(b)}
 function render0(){if(ui.sim)return;try{document.documentElement.dataset.eff=appDark()?'dark':'light'}catch(e){}
   const isStep=['memorize','recent','connection','revision'].includes(ui.tab);
   const v={weak:vWeakP,today:vToday,memorize:vMemorize,recent:vRecent,connection:vConnection,revision:vRevision,progress:vProgress,settings:vSettings}[ui.tab]||vToday,lost=LOST&&!DEMO&&ui.tab!=='settings';
   const nx=isStep&&!lost?nextStep(ui.tab):'';
-  document.getElementById('app').innerHTML=(DEMO?`<div class="demo-bar"><span><b>Demo</b> · ${esc(amtLabel(ui.demo))} a day · nothing is saved</span><button data-act="demoExit">Exit demo</button></div>`:'')+(ui.tab==='today'?(needsSetup()?'':header()):isStep||ui.tab==='weak'?stepBar(ui.tab):ui.sset?'':`<div class="sbar2"><button class="back" data-act="tab" data-v="today">‹ Today</button></div>`)+`<main class="stack">${lost?`<section class="card"><div class="card-h"><h2>Your progress couldn’t be opened</h2></div><p class="muted">It’s still saved on this phone, and nothing has been erased. Close the app and open it again later, or restore a backup.</p><div class="row"><button class="btn pri" data-act="tab" data-v="settings">Open Settings</button></div></section>`:v()}</main>`+(isStep?`<div class="nxbar">${nx}</div>`:ui.tab==='weak'?`<div class="nxbar"><button class="btn pri block nxt" data-act="tab" data-v="today">Back to Today ›</button></div>`:'')+helpSheet()+addSheet()+wkAddSheet();
+  document.getElementById('app').innerHTML=(DEMO?`<div class="demo-bar"><span><b>Demo</b> · ${esc(amtLabel(ui.demo))} a day · nothing is saved</span><button data-act="demoExit">Exit demo</button></div>`:'')+(ui.tab==='today'?(needsSetup()?'':header()):isStep||ui.tab==='weak'?stepBar(ui.tab):ui.sset?'':`<div class="sbar2"><button class="back" data-act="tab" data-v="today">‹ Today</button></div>`)+`<main class="stack">${lost?`<section class="card"><div class="card-h"><h2>Your progress couldn’t be opened</h2></div><p class="muted">It’s still saved on this phone, and nothing has been erased. Close the app and open it again later, or restore a backup.</p><div class="row"><button class="btn pri" data-act="tab" data-v="settings">Open Settings</button></div></section>`:v()}</main>`+(isStep?`<div class="nxbar">${nx}</div>`:ui.tab==='weak'?`<div class="nxbar"><button class="btn pri block nxt" data-act="tab" data-v="today">‹ Back to Today</button></div>`:'')+helpSheet()+addSheet()+wkAddSheet();
   {const nv=document.getElementById('nav');nv.hidden=ui.tab==='today'&&needsSetup();nv.innerHTML=navHtml();ckFix(nv)}{const ap=document.getElementById('app');ap.classList.add('dnU','dk19');document.body.dataset.tab=ui.tab;ckFix(ap)}
   pushWidget();
 }
@@ -931,7 +944,7 @@ function render0(){if(ui.sim)return;try{document.documentElement.dataset.eff=app
 /* ---------- Actions ---------- */
 let wake=null;
 function keepAwake(){if(wake||!navigator.wakeLock)return;navigator.wakeLock.request('screen').then(w=>{wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}
-function buzz(){try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
+function buzz(){if(ui.sim)return;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}
 /* Finishes the part once every page in it is ticked. `before` = the ticks to go back to on Undo. */
 function revDoneCheck(before){const P=plan(),lb='Part '+P.partNo+' of '+P.nParts,all=P.portion.length&&P.portion.every(q=>S.revTicks[q]);
   if(!all||(P.rDone&&!ui.ahead))return '';act(P.rDone?'revAheadFinish':'revFinish',{});const top=S.revStack[S.revStack.length-1];if(top){top.before=before;save()}return lb}
@@ -974,7 +987,7 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'ppdSet':S.settings.ppd=normAmt(d.v);refreshDone();save();render();return;
     case 'nudge':{const el=document.getElementById(d.for);if(el){const v=(parseInt(el.value,10)||0)+(+d.d);el.value=Math.max(+el.min||1,Math.min(+el.max||999,v));el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}return;}
     case 'sumTog':ui.sumOpen=!ui.sumOpen;render();return;
-    case 'tOpen':ui.tOpen={[d.v]:!(ui.tOpen||{})[d.v]};render();return;
+    case 'tOpen':ui.tOpen={[d.v]:!(ui.tOpen||{})[d.v]};ui.tTop=1;render();return;
     case 'mzDone':{const w=workTarget();if(w.done||!w.pages.length)return;{if(status().locked)return}w.pages.forEach(p=>stepState(p,st).forEach(q=>setCount(pst(p),q.id,q.count)));act('complete',{});return}
     case 'y':{const x=plan().recent.find(q=>q.key===d.k);if(!x||x.doneToday)return;const lg=log();if(!lg.yc)lg.yc={};lg.yc[x.key]=Math.min(x.target,(lg.yc[x.key]||0)+1);
       if(lg.yc[x.key]>=x.target){const l=x.l;l.psd=l.sd||null;l.st=tSt(l,x.tr)+1;l.sd=t;ui.strOpen=null;if(x.k+1>=x.tr.lad.length)setTimeout(()=>toast((l.pages.length>1?'Pages ':'Page ')+range(l.pages)+' · Joins Seal Tomorrow'),30)}buzz();keepAwake();break}
@@ -985,7 +998,7 @@ case 'stepAdd':{const inp=document.getElementById('new-step');const v=(inp&&inp.
     case 'ladRm':{const a=st.ladder||(st.ladder=DEF_LADDER.slice());if(a.length>1){freezeGraduates();a.splice(+d.i,1)}break}
     case 'wladRm':{const a=st.weakLad||(st.weakLad=DEF_WEAK.slice());if(a.length>1)a.splice(+d.i,1);break}
     case 'wladAdd':{const a=st.weakLad||(st.weakLad=DEF_WEAK.slice());if(a.length<7)a.push(Math.max(1,Math.ceil(a[a.length-1]/2)));break}
-    case 'conn':{const lg=log();const n=d.n;if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}else{const P0=plan(),l0=P0.conn.find(x=>String(x.n)===String(n));if(l0&&Math.min(P0.tgt-1,ccBefore(l0.n,lg))+1>=P0.tgt)setTimeout(()=>toast((l0.pages.length>1?'Pages ':'Page ')+range(l0.pages)+' · Seal complete · Moves to Revise'),30);lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}break}
+    case 'conn':{const lg=log();const n=d.n;if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}else{const P0=plan(),l0=P0.conn.find(x=>String(x.n)===String(n));if(l0&&Math.min(P0.tgt-1,ccBefore(l0.n,lg))+1>=P0.tgt)setTimeout(()=>toast((l0.pages.length>1?'Pages ':'Page ')+range(l0.pages)+' · Seal complete · Moves to Revise'),30);lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1;buzz()}break}
     case 'connAll':{const lg=log(),P=plan();const all=P.conn.every(l=>lg.conn[l.n]);P.conn.forEach(l=>{const n=l.n;if(all){if(lg.conn[n]){delete lg.conn[n];S.cc[n]=Math.max(0,(S.cc[n]||0)-1)}}else if(!lg.conn[n]){lg.conn[n]=1;S.cc[n]=(S.cc[n]||0)+1}});break}
 case 'help':ui.help=d.v;render();return;
 case 'helpClose':ui.help=null;render();return;
@@ -1035,7 +1048,7 @@ case 'helpClose':ui.help=null;render();return;
     case 'mis':{const ps=String(d.ps).split(',').map(Number);const on=ps.some(q=>S.wk[q]);ps.forEach(q=>{if(on){delete S.wk[q]}else{S.wk[q]={since:wkSlot(t),k:0,c:0,cd:null,dn:null}}});
       if(!on){if(ui.tab==='connection'){const lg=log();P0().conn.filter(l=>l.pages.some(q=>ps.includes(q))).forEach(l=>{if(!lg.conn[l.n]){lg.conn[l.n]=1;S.cc[l.n]=(S.cc[l.n]||0)+1}})}else if(ui.tab==='revision'){const P=plan(),due=ps.filter(q=>P.portion.includes(q)&&(!P.rDone||ui.ahead));due.forEach(q=>{S.revTicks[q]=1});const m=revDoneCheck(rBefore);refreshDone();save();render();toast('Marked weak'+(due.length?' and recited':'')+(m?' · '+m+' done':''));return}refreshDone();save();render();toast('Marked weak');return}break}
     case 'revAll':{const P=plan();const all=P.portion.every(q=>S.revTicks[q]);P.portion.forEach(q=>{if(all)delete S.revTicks[q];else S.revTicks[q]=1});break}
-    case 'revChk':{if(S.revTicks[p])delete S.revTicks[p];else S.revTicks[p]=1;break}
+    case 'revChk':{if(S.revTicks[p])delete S.revTicks[p];else{S.revTicks[p]=1;buzz()}break}
     case 'revFinish':case 'revAheadFinish':{const P=plan();const extra=a==='revAheadFinish';
       if(extra?!P.rDone:P.rDone)return;if(!P.portion.length)return;
       const date=extra?t:P.owed[0];const label=P.partNo+' of '+P.nParts;
@@ -1068,7 +1081,10 @@ case 'helpClose':ui.help=null;render();return;
   render();
 }
 document.addEventListener('click',e=>{const r=e.target.closest&&e.target.closest('.pg-r,div.rw');if(r&&!e.target.closest('button,a,input,select,label')){const b=r.querySelector('.spl .pl')||(!r.querySelector('.spl')&&r.querySelector('.cb'));if(b){e.preventDefault();e.stopPropagation();b.click()}}},true);
-document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]:not([data-stop]):not(#help):not(#addsh)'))return;const b=e.target.closest('[data-act]');if(!b||b.disabled)return;act(b.dataset.act,b.dataset)});
+document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')&&!e.target.closest('[data-act]:not([data-stop]):not(#help):not(#addsh)'))return;const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const cnt=b.matches('.bring,.pm.mn')&&['inc','y','wkClean'].includes(b.dataset.act);if(cnt&&Date.now()<tapLock)return;
+  if(!cnt||!fxFinish(b)){fxFlush();if(!b.isConnected&&b.closest('main'))return}
+  fxTicked=b.matches('.pr2 .tk2')&&['conn','revChk'].includes(b.dataset.act)?b:null;act(b.dataset.act,b.dataset);fxTicked=null});
 /* A saved state that could not be loaded is kept under LS+'-rescue'. Offer it back when it holds
    more memorized pages than what is here now. */
 function rescueInfo(){if(DEMO)return null;if(ui.rescue!==undefined)return ui.rescue;ui.rescue=null;
