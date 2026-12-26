@@ -1,7 +1,7 @@
 {
   "name": "Tikrar",
   "short_name": "Tikrar",
-  "description": "Daily Quran memorization tracker following the Tikrar method.",
+  "description": "Quran memorization tracker following the Tikrar method.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,7 @@
   "theme_color": "#144234",
   "shortcuts": [
     {
-      "name": "Today\u2019s memorization",
+      "name": "Memorize",
       "short_name": "Memorize",
       "url": "./#memorize",
       "icons": [
@@ -21,8 +21,19 @@
       ]
     },
     {
-      "name": "Short revision",
-      "short_name": "Short",
+      "name": "Strengthen",
+      "short_name": "Strengthen",
+      "url": "./#recent",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Seal",
+      "short_name": "Seal",
       "url": "./#connection",
       "icons": [
         {
@@ -32,8 +43,8 @@
       ]
     },
     {
-      "name": "Long revision",
-      "short_name": "Long",
+      "name": "Revise",
+      "short_name": "Revise",
       "url": "./#revision",
       "icons": [
         {
