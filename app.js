@@ -174,7 +174,7 @@ function ccBefore(key,lg){return (S.cc[key]||0)-(lg&&lg.conn&&lg.conn[key]?1:0)}
 const SURAH_AR=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "ابراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبإ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الانسان", "المرسلات", "النبإ", "النازعات", "عبس", "التكوير", "الإنفطار", "المطففين", "الإنشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
 const MBASE=(typeof location!=='undefined'&&/github\.io$|^localhost$|^127\./.test(location.hostname)?'':'https://tikrarapp.github.io/Tikrar/')+'mushaf/';
 const mvFonts={};let mvLay=null,mvLayP=null;
-const APPV=142;
+const APPV=143;
 function sysDark(){try{return matchMedia('(prefers-color-scheme: dark)').matches}catch(e){return false}}
 function appDark(){const t=S.settings.theme;return t==='dark'?true:t==='light'?false:sysDark()}
 function applyTheme(){try{const r=document.documentElement,t=S.settings.theme;if(t==='light'||t==='dark')r.dataset.theme=t;else delete r.dataset.theme;r.dataset.eff=appDark()?'dark':'light';const c=appDark()?'#0B1410':'#F4F1EA';document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',c)});if(window.AndroidBridge&&AndroidBridge.setTheme)AndroidBridge.setTheme(appDark())}catch(e){}}
@@ -466,7 +466,7 @@ function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakL
   const strip=on=>`<div class="hxf" aria-hidden="true">${GR.map((a,gi)=>`<div class="g ${gi===on?'on':''} ${gi===3?'lp':''}" style="--n:${a.length};--tc:var(--b-${KS[gi]})">${a.map(x=>`<i>${x}</i>`).join('')}</div>`).join('')}</div>`;
   const blk=(k,t,d,body)=>`<div class="hx" style="--c:var(--s-${k})"><div class="hx-h"><b>${t}</b><span>${d}</span></div>${strip(KS.indexOf(k))}<ul>${body}</ul></div>`;
   const rev=D.full==='daily'?'every day':D.full;
-  return `<div class="flwc">${flowChart()}</div><p class="hs-note hs-lead">Every page you memorize goes through a ${tot}-day system before it counts as memorized.</p>
+  return `<div class="flwc">${flowChart()}</div><p class="flcap">Days in this chart count from the day you memorize.</p><p class="hs-note hs-lead">Every page you memorize goes through a ${tot}-day system before it counts as memorized.</p>
   <p class="hs-note">There are four steps: <b>Memorize</b> (${dr(1,1)}), <b>Strengthen</b> (${dr(2,1+L)}), <b>Seal</b> (${dr(s2,s3)}) and <b>Revise</b> (Day ${tot+1} onward).</p>
   <h3 class="hx-t">Example: Memorizing Page ${ex}</h3>
   <div class="hxs">
@@ -481,7 +481,7 @@ function helpAll(){const {L,tg}=jSegs(),r=dayOneReps(),lad=pageLadder(),wl=weakL
 function helpSheet(){const h=ui.help&&helpContent(ui.help);if(!h)return '';
   const cur=['Memorize','Strengthen','Seal','Revise'].indexOf(h.t);
   const cyH=h.cy?`<div class="hcy"><span class="hcb">${h.cy.b}</span><div class="hcr ${h.cy.d.length>4?'sm':''}">${h.cy.d.map(q=>`<div><small>${q[0]}</small>${q[1]?`<b>${q[1]}</b>`:''}</div>`).join('')}${h.cy.loop?'<div class="lp"><b>↻</b></div>':''}</div>${h.cy.cap?`<p class="hcc">${h.cy.cap}</p>`:''}</div>`:'';
-  const body=h.all?helpAll():`<p class="hs-why">${h.why}</p>${h.fl!=null?`<div class="flwc">${flowChart(h.fl)}</div>`:cyH}${h.lead?`<p>${h.lead}</p>`:''}${h.steps?`<ol class="hs-ol">${h.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${h.list?`<ul class="hs-ul">${h.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${h.next?`<p class="hs-next"><b>Next:</b> ${h.next}</p>`:''}${(h.notes||[]).map(x=>`<p class="hs-note">${x}</p>`).join('')}${h.tip?`<p class="tip">${/^<b>/.test(h.tip)?'':'<b>Tip:</b> '}${h.tip}</p>`:''}`;
+  const body=h.all?helpAll():`<p class="hs-why">${h.why}</p>${h.fl!=null?`<div class="flwc">${flowChart(h.fl)}</div><p class="flcap">Days in this chart count from the day you memorize.</p>`:cyH}${h.lead?`<p>${h.lead}</p>`:''}${h.steps?`<ol class="hs-ol">${h.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`:''}${h.list?`<ul class="hs-ul">${h.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${h.next?`<p class="hs-next"><b>Next:</b> ${h.next}</p>`:''}${(h.notes||[]).map(x=>`<p class="hs-note">${x}</p>`).join('')}${h.tip?`<p class="tip">${/^<b>/.test(h.tip)?'':'<b>Tip:</b> '}${h.tip}</p>`:''}`;
   return `<div id="help" data-act="helpClose"><div class="sheet ${h.sk?'hsc':''}" ${h.sk?`style="--hc:var(--s-${h.sk});--hb:var(--b-${h.sk})"`:''} role="dialog" aria-modal="true" aria-label="${esc(h.t)}" data-stop="1"><div class="sh-h"><h2>${h.sk?`<span class="hs-n">${h.step}</span>`:''}${h.t}</h2><button class="mini" data-act="helpClose" aria-label="Close">✕</button></div>${body}</div></div>`}
 function P0(){return plan()}
 /* First run: where to start, what is already known, how much a day. Then Today. */
@@ -544,7 +544,7 @@ function pgGlyph(ln,n,g){n=n||15;let r='';for(let i=1;i<=n;i++){const on=ln&&i>=
 function stepSub(k){const r=dayOneReps(),tm=n=>n+(n===1?' time':' times');
   const days=a=>a.map((c,i)=>`${tm(c)} on day ${i+1}`).join(', then ');
   if(k==='new')return r?`Memorize a new portion, then recite it from memory ${tm(r)}.`:'Memorize a new portion, then recite it from memory.';
-  if(k==='recent')return (`Recite from memory ${pageLadder().map((c,i)=>`${tm(c)} on day ${i+2}`).join(', then ')}.`);
+  if(k==='recent')return (`Recite from memory ${pageLadder().map((c,i)=>`${tm(c)} on day ${i+1}`).join(', then ')}.`);
   if(k==='short')return (sealDays()===1?'Recite each portion from memory once.':`Recite each portion from memory once a day for ${sealDays()} days.`);
   if(k==='long'){const c=plan().cyc;return (c>1?`Review all your memorized pages every ${c} days.`:'Review all your memorized pages every day.')}
   if(k==='weak')return (`Recite from memory ${days(weakLadder())}.`);
@@ -614,21 +614,22 @@ function vRevision(){
   }
   return h;
 }
-function mBar(o){let h='';for(let i=1;i<=o.n;i++)h+=`<i class="${i<o.cur?'p':i===o.cur?'t':'f'}"></i>`;return `<span class="mbw"><span class="mb ${o.done?'on':''}" aria-hidden="true">${h}</span><small>Day ${o.cur}/${o.n}</small></span>`}
 /* ---------- Where a page is on its way: Memorize, Strengthen, Seal, Revise ----------
    j = {g: step 0-2, i: day within that step (from 1), done: today's recitation finished, k: id for opening the details} */
-function jDay(j){return j.g===0?1:j.g===1?1+j.i:1+pageLadder().length+j.i}
+/* "Day 1 of 2": the day within the step, worded the same on every row, in the details and in the Add sheet. */
+function dayOf(i,n){return 'Day '+i+' of '+n}
+function jDay(j){return dayOf(j.i,j.g===0?1:j.g===1?pageLadder().length:sealDays())}
 function jStrip(j){const n=[1,pageLadder().length,sealDays(),1],cap=[1,6,10,1],K=['memorize','recent','connection','revision'];
   return `<span class="jst" aria-hidden="true">${n.map((len,g)=>{const c=Math.min(len,cap[g]);if(!c)return '';const at=j.g===g?Math.ceil(j.i/len*c):j.g>g?c+1:0;
     return `<span style="flex:${c};--c:var(--b-${K[g]})">${Array.from({length:c},(_,i)=>`<i class="${i+1<at?'p':i+1===at?(j.done?'t dn':'t'):''}"></i>`).join('')}</span>`}).join('')}</span>`}
 function jMore(j){if(ui.jOpen!==j.k)return '';const L=pageLadder(),tg=sealDays(),dl=n=>n+(n===1?' day':' days'),tm=n=>n+(n===1?' time':' times');
   const nx=j.g===0?(L.length?`Strengthen tomorrow, ${tm(L[0])}.`:'Seal tomorrow, once a day.'):j.g===1?(j.i<L.length?`${tm(L[j.i])} tomorrow${j.i+1===L.length?', then Seal':''}.`:'Seal from tomorrow, once a day.'):j.i<tg?`${tg-j.i} more ${tg-j.i===1?'day':'days'} in Seal, then Revise.`:'Moves to Revise.';
-  const bx=[['memorize','Memorize','Today'],['recent','Strengthen',j.g===1?j.i+' of '+L.length:dl(L.length)],['connection','Seal',j.g===2?j.i+' of '+tg:dl(tg)],['revision','Revise','Ongoing']].filter((q,i)=>i!==1||L.length||j.g===1);
+  const bx=[['memorize','Memorize',jDay({g:0,i:1})],['recent','Strengthen',j.g===1?jDay(j):dl(L.length)],['connection','Seal',j.g===2?jDay(j):dl(tg)],['revision','Revise','Ongoing']].filter((q,i)=>i!==1||L.length||j.g===1);
   const G={memorize:0,recent:1,connection:2,revision:3};
   return `<div class="jd">${jStrip(j)}<div class="jbs">${bx.map(q=>{const g=G[q[0]];return `<div class="${g>j.g?'off':g===j.g?'cur':''}" style="--c:var(--b-${q[0]})"><b>${q[1]}</b><span>${g<j.g?'✓ Done':q[2]}</span></div>`}).join('')}</div>${j.from?`<p><b>Tip:</b> Start from line ${j.from} so it joins the part before it.</p>`:''}<p><b>Next:</b> ${nx}</p></div>`}
 function pRow(o){const T=o.sel?'button':'span';let mv='';const end=(o.end||'').replace(/<button class="mini mvi" ([^>]*)>[\s\S]*?<\/button>/,(m,a)=>{mv=a;return ''}),g=mv?`<button class="mvg mvv" ${mv}>${pgGlyph(o.gl,o.pl)}<small>View</small></button>`:`<span class="mvg">${pgGlyph(o.gl,o.pl)}</span>`;
   const ta=o.sel||'';
-  return `<div class="pr2 ${o.dn?'dn':''} ${o.on?'on':''} ${o.big?'big':''} ${o.sel?'sel':''}" ${o.sel&&!o.on?o.sel.replace(/aria-pressed="[^"]*"/,''):''}>${g}<${T} class="pr2-t" ${ta}><b>${o.t}</b><em>${o.dn?'<span class="dnw">Done</span> · ':''}${o.sub}</em>${o.j?`<span class="jrw">${jStrip(o.j)}<small>Day ${jDay(o.j)} <i>${/jTog/.test(o.sel||'')?(ui.jOpen===o.j.k?'▴':'▾'):''}</i></small></span>`:o.mb?mBar(o.mb):''}</${T}><span class="pr2-e">${end}</span>${o.right||''}</div>${o.j?jMore(o.j):''}`}
+  return `<div class="pr2 ${o.dn?'dn':''} ${o.on?'on':''} ${o.big?'big':''} ${o.sel?'sel':''}" ${o.sel&&!o.on?o.sel.replace(/aria-pressed="[^"]*"/,''):''}>${g}<${T} class="pr2-t" ${ta}><b>${o.t}</b><em>${o.dn?'<span class="dnw">Done</span> · ':''}${o.sub}</em>${o.j||o.dy?`<span class="dyl">${o.dy||jDay(o.j)}${/jTog/.test(o.sel||'')?` <i aria-hidden="true">${ui.jOpen===o.j.k?'▴':'▾'}</i>`:''}</span>`:''}</${T}><span class="pr2-e">${end}</span>${o.right||''}</div>${o.j?jMore(o.j):''}`}
 function rgBtn(v,of,on,act,lbl){if(on)return tkBtn(on,act,lbl);const r=17,C=2*Math.PI*r,f=on?1:Math.min(1,v/Math.max(1,of));return `<button class="tk2 rgb ${on?'on':''}" ${act} aria-label="${lbl}"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="${r}"/>${f>0?`<circle class="fg" cx="18" cy="18" r="${r}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" transform="rotate(-90 18 18)"/>`:''}</svg><b>${on?'✓':v}</b></button>`}
 function tkBtn(on,act,lbl){return `<button class="tk2 ${on?'on':''}" ${act} aria-label="${lbl}">✓</button>`}
 function sealRows(sorted,P,lg){const tg=P.tgt;
@@ -708,19 +709,19 @@ function vSettings(){
   const lad=pageLadder(),wl=weakLadder(),N=P.old.length,pp=revPpd();
   const band=(t,sub,ic)=>`<section class="bnd sgb" style="--band:#4a4f4c"><span class="bn">${ic}</span><div class="bt"><h1>${t}</h1><p>${sub}</p></div></section>`;
   if(sec==='rep'){const O=ui.repOpen||'';
-    const dayRows=(arr,attr,rm,add,max,o0)=>arr.map((c,i)=>`<div class="str"><span>Day ${i+(o0||1)}</span><span class="strc">${ctl(attr+'-'+i,`data-${attr}="${i}"`,c,1,500,'×')}<button class="rmb" data-act="${rm}" data-i="${i}" ${arr.length<=1?'disabled':''} aria-label="Remove day ${i+1}">×</button></span></div>`).join('')+`<button class="addd" data-act="${add}" ${arr.length>=max?'disabled':''}>+ Add a day</button>`;
+    const dayRows=(arr,attr,rm,add,max)=>arr.map((c,i)=>`<div class="str"><span>Day ${i+1}</span><span class="strc">${ctl(attr+'-'+i,`data-${attr}="${i}"`,c,1,500,'×')}<button class="rmb" data-act="${rm}" data-i="${i}" ${arr.length<=1?'disabled':''} aria-label="Remove day ${i+1}">×</button></span></div>`).join('')+`<button class="addd" data-act="${add}" ${arr.length>=max?'disabled':''}>+ Add a day</button>`;
     const row=(k,key,n,t,sum,body)=>{const o=O===k;return `<div class="rpi ${o?'open':''}" style="--k:var(--b-${key})"><button class="rph" data-act="repOpen" data-v="${k}" aria-expanded="${o}"><span class="dot">${n}</span><span class="rpt"><b>${t}</b><span>${sum}</span></span><span class="chev ${o?'dw':''}">›</span></button>${o?`<div class="rpb">${body}</div>`:''}</div>`};
     const memRows=st.steps.filter(z=>z.on!==false).map(z=>`<div class="str"><span>${esc(z.label||STEP_NAMES[z.id]||'Step')}</span>${ctl('cnt-'+z.id,`data-stepcount="${z.id}"`,z.count,1,500,'×')}</div>`).join('')+`<button class="lnk stl" data-act="sset" data-v="steps">Edit memorize steps ›</button>`;
     return `<div class="sbar2"><button class="back" data-act="sset" data-v="">‹ Settings</button></div>`+band('Repetitions','Pick a level, or fine-tune a step','↻')
      +`<div class="ash"><h2>Level</h2></div><div class="seg seg2">${['light','standard','strong'].concat(ik==='custom'?['custom']:[]).map(k=>`<button class="${ik===k?'on':''}" data-act="intSet" data-v="${k}" aria-pressed="${ik===k}">${INT_N[k]}</button>`).join('')}</div>`
      +`<div class="ash"><h2>Each step</h2></div><section class="rpl">`
-     +row('m','memorize','1','Memorize',dayOneReps()+'× on day 1',memRows)
-     +row('s','recent','2','Strengthen',lad.map(c=>c+'×').join(' then ')+' · '+lad.length+' day'+(lad.length===1?'':'s'),dayRows(lad,'lad','ladRm','ladAdd',7,2))
+     +row('m','memorize','1','Memorize',dayOneReps()+'× · 1 day',memRows)
+     +row('s','recent','2','Strengthen',lad.map(c=>c+'×').join(' then ')+' · '+lad.length+' day'+(lad.length===1?'':'s'),dayRows(lad,'lad','ladRm','ladAdd',7))
      +row('c','connection','3','Seal','Once a day · '+sealDays()+(sealDays()===1?' day':' days'),`<div class="str"><span>Days</span>${ctl('set-connTarget','data-set="connTarget"',st.connTarget,1,60)}</div>`)
      +row('r','revision','4','Revise',pp+' pages a day · all '+N+(revCyc(N)===1?' every day':' every '+revCyc(N)+' days'),`<div class="calc rcalc" data-n="${N}"><label><span>Pages to revise each day</span><input type="number" id="calc-ppd" data-calc="ppd" min="1" max="604" value="${pp}" inputmode="numeric"></label><span class="calc-x" aria-hidden="true">or</span><label><span>Days to revise everything</span><input type="number" id="calc-days" data-calc="days" min="1" max="604" value="${revCyc(N)}" inputmode="numeric"></label></div><p class="stn">Type either one and the other updates.</p><button class="lnk stl" data-act="sset" data-v="full">Choose which juz to revise ›</button>`)
      +row('w','weak','⚑','Weak pages',wl.map(c=>c+'×').join(' then '),dayRows(wl,'wlad','wladRm','wladAdd',7))
      +`</section>`
-     +`<div class="ash"><h2>How each page moves</h2></div><section class="card flwc">${flowChart()}</section>`}
+     +`<div class="ash"><h2>How each page moves</h2></div><section class="card flwc">${flowChart()}</section><p class="flcap">Days in this chart count from the day you memorize.</p>`}
   const AM=['3L','quarter','half','1','2'];if(!AM.includes(cur)){const at=AM.findIndex(a=>AMTS.indexOf(a)>AMTS.indexOf(cur));AM.splice(at<0?AM.length:at,0,cur)}
   const aS=k=>({'3L':'3 lines',quarter:'¼',half:'½ page','1':'1 page','2':'2 pages'})[k]||amtLabel(k);
   const known=st.priorTo>0?(F?'Al-Fatiha':'An-Nas')+' → '+surahName(st.priorTo):(st.prior?'Some pages':'Nothing yet');
@@ -772,7 +773,7 @@ function vWeakP(){const W=wkItems(TODAY(),true),t=TODAY(),now=W.filter(x=>!x.pen
   if(!W.length)return h+`<section class="card"><div class="empty">No weak pages. Tap ⚑ on a page in Revise to add it.</div></section>`;
   const tm=W.filter(x=>x.pending&&S.wk[x.p].since<=t),later=W.filter(x=>x.pending&&S.wk[x.p].since>t);
   const L=now.slice().sort((a,b)=>b.target-a.target||a.p-b.p),wv=(ui.fold||{}).wk?L:L.filter(x=>!x.doneToday),cur=wv.find(x=>x.p===ui.wkOpen)||wv.find(x=>!x.doneToday)||wv[0];
-  if(L.length){h+=foldList('wk',L,x=>x.doneToday,x=>pRow({gl:[1,PL(x.p)],pl:PL(x.p),t:PT([x.p]),sub:SN(pgName(x.p)),sel:L.length>1?`data-act="wkOpen" data-p="${x.p}" aria-pressed="${x===cur}"`:'',on:L.length>1&&x===cur,end:mvIcon(x.p,null,'wk:'+x.p)+misBtn([x.p]),right:rgBtn(x.count,x.target,x.doneToday,`data-act="wkFill" data-p="${x.p}"`,(x.doneToday?'Undo page ':'Mark page ')+x.p+' done'),dn:x.doneToday}));
+  if(L.length){h+=foldList('wk',L,x=>x.doneToday,x=>pRow({gl:[1,PL(x.p)],pl:PL(x.p),t:PT([x.p]),sub:SN(pgName(x.p)),dy:dayOf(x.k+1,weakLadder().length),sel:L.length>1?`data-act="wkOpen" data-p="${x.p}" aria-pressed="${x===cur}"`:'',on:L.length>1&&x===cur,end:mvIcon(x.p,null,'wk:'+x.p)+misBtn([x.p]),right:rgBtn(x.count,x.target,x.doneToday,`data-act="wkFill" data-p="${x.p}"`,(x.doneToday?'Undo page ':'Mark page ')+x.p+' done'),dn:x.doneToday}));
     if(cur){const at=`data-p="${cur.p}"`;
     h+=`<div class="mz-c">${bigRing(cur.doneToday?cur.target:cur.count,cur.target,`data-act="wkClean" ${at}`)}${pmPair(`data-act="wkUndo" ${at}`,`data-act="wkClean" ${at}`,cur.count>0||cur.doneToday,!cur.doneToday)}<p class="cntg">Counting <b>Page ${cur.p}</b></p></div>`}}
   if(tm.length)h+=`<div class="ash"><h2>Tomorrow · <b>${tm.length}</b></h2></div><div class="prl">${tm.map(x=>pRow({gl:[1,PL(x.p)],pl:PL(x.p),t:PT([x.p]),sub:SN(pgName(x.p))+' · starts tomorrow',end:mvIcon(x.p,null,'wk:'+x.p)+misBtn([x.p])})).join('')}</div>`;
@@ -846,9 +847,9 @@ function addSheet(){const a=ui.add;if(!a)return '';const lad=pageLadder(),tgt=se
   let q='',tx='';
   if(a.to==='new'){tx=`Memorize ${ps.length>1?'these pages':'this page'} today: recite ${tm(dayOneReps()||DEF_REPS)}. Strengthen starts tomorrow.`}
   else if(a.to==='lock'){const r=lad.slice(k-1);tx=`Recite ${tm(r[0])} today${r[1]?', '+tm(r[1])+' tomorrow':''}${r.length>2?', and so on for '+dl(r.length):''}. Then it moves to Seal.`;
-    q=`<div class="label">Which day is it on?</div><div class="seg3">${lad.map((c,i)=>`<button class="${k===i+1?'on':''}" data-act="addSet" data-k="k" data-v="${i+1}" aria-pressed="${k===i+1}">Day ${i+2} · ${c}×</button>`).join('')}</div>`}
+    q=`<div class="label">Which day is it on?</div><div class="seg3">${lad.map((c,i)=>`<button class="${k===i+1?'on':''}" data-act="addSet" data-k="k" data-v="${i+1}" aria-pressed="${k===i+1}">Day ${i+1} · ${c}×</button>`).join('')}</div>`}
   else if(a.to==='recent'){tx=`Recite once a day for ${dl(tgt-d+1)}, starting today. Then it moves to Revise.`;
-    q=`<div class="label">Which day is it on?</div><div class="ad-st"><button class="pm mn" data-act="addSet" data-k="day" data-v="${d-1}" ${d<=1?'disabled':''} aria-label="Earlier day">−</button><b>Day ${1+lad.length+d}</b><button class="pm mn" data-act="addSet" data-k="day" data-v="${d+1}" ${d>=tgt?'disabled':''} aria-label="Later day">+</button><span>of ${1+lad.length+tgt}</span></div>`}
+    q=`<div class="label">Which day is it on?</div><div class="ad-st"><button class="pm mn" data-act="addSet" data-k="day" data-v="${d-1}" ${d<=1?'disabled':''} aria-label="Earlier day">−</button><b>Day ${d}</b><button class="pm mn" data-act="addSet" data-k="day" data-v="${d+1}" ${d>=tgt?'disabled':''} aria-label="Later day">+</button><span>of ${tgt}</span></div>`}
   else tx='For pages you already know well. They join your Revise cycle.';
   const what=U.length===1&&U[0].lines?linesTxt(U[0].lines):ps.length?ps.length+' page'+(ps.length>1?'s':''):'';
   const big=a.to==='new'&&U.length>10;
@@ -921,7 +922,6 @@ function ckFix(root){if(!root||!document.createTreeWalker)return;const w=documen
   L.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split('✓').forEach((t,i)=>{if(i){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('class','ck');sv.setAttribute('aria-hidden','true');sv.innerHTML='<path d="M4.5 12.5l5 5L19.5 7"/>';f.appendChild(sv)}if(t)f.appendChild(document.createTextNode(t))});n.parentNode.replaceChild(f,n)})}
 function PT(pages,ln){return (pages.length>1?'Pages ':'Page ')+range(pages)+(ln?` <span class="lnc">${ln[0]===ln[1]?'Line '+ln[0]:'Lines '+ln[0]+'–'+ln[1]}</span>`:'')}
 function SN(n){return esc(n)}
-function dayTxt(d,tg){return d>=tg?'Last day':'Day '+d+' of '+tg}
 function jSegs(){return{L:pageLadder().length,tg:sealDays()}}
 /* ---------- Motion ----------
    render() swaps the whole screen at once. fxBefore notes where things were, fxAfter moves them from there.
