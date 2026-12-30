@@ -1080,6 +1080,18 @@ p.flcap.flcap,#help p.flcap{font-size:var(--t1);color:var(--muted);text-align:ce
 #app .odc b{font-size:var(--t3);font-weight:600;color:var(--sc)}#app .odc small{font-size:var(--t2);font-weight:400;color:var(--muted)}#app .odc span{font-size:var(--t1);color:var(--muted)}
 #app:has(.odk){padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
 body:has(.odk) #toast{bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
+
+/* v148 */
+#app .oln{margin:12px 0 0;font-size:var(--t1);color:var(--muted)}
+#app .odk{transition:opacity .2s,visibility .2s}#app .odk.off{opacity:0;visibility:hidden;pointer-events:none}
+#app .odi>.odc:only-child{cursor:default}
+#app .jrm{display:block;margin:6px auto 0;color:var(--s-weak)}
+:root:not([data-eff="dark"]) #app .bnd p{color:#F4F1EA}
+#app .nctl .nb{width:44px;height:44px}
+#app .mvg.mvv{position:relative}#app .mvg.mvv::after{content:"";position:absolute;inset:-4px -7px}
+#toast button{min-height:44px}
+#app .str>span:first-child{white-space:nowrap}
+@media (max-width:350px){#app .nctl .nb{width:38px}#app .nctl label{padding:0 3px}}
 </style>
 
 <div class="wrap" id="app"></div>
