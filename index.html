@@ -1065,6 +1065,22 @@ p.flcap.flcap,#help p.flcap{font-size:var(--t1);color:var(--muted);text-align:ce
 #mv .mv-menu{position:absolute;top:calc(env(safe-area-inset-top) + 68px);right:12px;z-index:3;width:230px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r1);box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden}
 .mv-menu button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;font-size:var(--t2);color:var(--ink);border-bottom:1px solid var(--line)}.mv-menu b{font-weight:400;color:var(--muted)}
 .mv-pg{display:flex}.mv-pg button{border:0;justify-content:center}.mv-pg button+button{border-left:1px solid var(--line)}.mv-menu button:disabled{opacity:.35}
+
+/* v147: Old pages mode */
+#app .sdsw button{min-height:44px;font-size:var(--t2)}
+#app .olp{padding:16px 18px}
+#app .olh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#app .olh b{font-size:var(--t2);font-weight:600}#app .olh span{font-size:var(--t1);color:var(--muted);white-space:nowrap}
+#app .olb{height:6px;border-radius:99px;background:var(--track);margin-top:12px;overflow:hidden}#app .olb i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+#app .olg{display:flex;flex-direction:column;gap:14px;margin-top:6px}
+#app .olg .pr2.on:not(.dn){background:color-mix(in srgb,var(--sc) 12%,var(--surface))!important}
+#app .odk{position:fixed;z-index:4;left:50%;transform:translateX(-50%);width:min(528px,calc(100% - 32px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#app .odi .pm.mn:not(:disabled){border-color:var(--muted)}
+#app .odi{display:flex;align-items:center;gap:10px;background:linear-gradient(var(--surface),var(--surface)),var(--bg);border:1px solid var(--line);border-radius:var(--r1);padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#app .odi .pm.mn{width:56px;height:56px;flex:none}
+#app .odc{all:unset;flex:1;cursor:pointer;text-align:center;min-height:56px;display:flex;flex-direction:column;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app .odc b{font-size:var(--t3);font-weight:600;color:var(--sc)}#app .odc small{font-size:var(--t2);font-weight:400;color:var(--muted)}#app .odc span{font-size:var(--t1);color:var(--muted)}
+#app:has(.odk){padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))!important}
+body:has(.odk) #toast{bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
 </style>
 
 <div class="wrap" id="app"></div>
